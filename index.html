@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大家的日本語 初級 I — 旅遊日語互動課程總覽（T01–T16）</title>
+<style>
+  :root {
+    --bg: #FAF6F0;
+    --bg-pattern: rgba(44, 74, 112, 0.035);
+    --surface: #FFFFFF;
+    --surface-soft: #F3EDE3;
+    --ink: #262422;
+    --ink-muted: #665F57;
+    --border: #E2D9CC;
+    --indigo: #2C4A70;
+    --indigo-soft: #E8EEF5;
+    --vermilion: #C84B31;
+    --vermilion-soft: #FCEBE7;
+    --matcha: #3F704D;
+    --matcha-soft: #E6F2EA;
+    --shadow: 0 4px 16px rgba(38, 36, 34, 0.06);
+    --radius: 14px;
+    --font: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  }
+  [data-theme="dark"] {
+    --bg: #1B1917;
+    --bg-pattern: rgba(250, 246, 240, 0.03);
+    --surface: #25221F;
+    --surface-soft: #2E2A26;
+    --ink: #F2ECE4;
+    --ink-muted: #B0A69A;
+    --border: #3D3731;
+    --indigo: #7FA4D4;
+    --indigo-soft: #243040;
+    --vermilion: #E57A61;
+    --vermilion-soft: #3D2520;
+    --matcha: #6EB482;
+    --matcha-soft: #1F3326;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--bg-pattern) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--ink);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 18px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .header-inner {
+    max-width: 1020px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .title-wrap { display: flex; align-items: center; gap: 12px; }
+  .stamp {
+    background: var(--vermilion);
+    color: #FFF;
+    font-weight: 800;
+    font-size: 0.9rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+  }
+  h1 { font-size: 1.2rem; font-weight: 800; }
+  .sub { font-size: 0.82rem; color: var(--ink-muted); }
+  .theme-btn {
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  main { max-width: 1020px; margin: 0 auto; padding: 22px 16px; }
+  .summary-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .stat { font-size: 0.9rem; font-weight: 700; }
+  .stat strong { color: var(--indigo); font-size: 1.2rem; margin: 0 4px; }
+  .section-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--indigo);
+    margin: 22px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-badge {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--vermilion-soft);
+    color: var(--vermilion);
+    font-weight: 800;
+  }
+  .section-badge.p2 { background: var(--indigo-soft); color: var(--indigo); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+  }
+  a.lesson-card {
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  a.lesson-card:hover { transform: translateY(-2px); border-color: var(--indigo); }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .code {
+    font-weight: 800;
+    font-size: 0.85rem;
+    background: var(--indigo);
+    color: #FFF;
+    padding: 3px 9px;
+    border-radius: 7px;
+  }
+  [data-theme="dark"] .code { color: #1B1917; }
+  .code.p1 { background: var(--vermilion); color: #FFF; }
+  .quiz-pill {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+  }
+  .quiz-pill.done { background: var(--matcha-soft); color: var(--matcha); }
+  .card-title { font-size: 1rem; font-weight: 800; line-height: 1.35; }
+  .objs { font-size: 0.74rem; color: var(--ink-muted); }
+  .prog-row { display: flex; align-items: center; gap: 8px; margin-top: auto; font-size: 0.75rem; color: var(--ink-muted); font-weight: 700; }
+  .bar { flex: 1; height: 7px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--indigo), var(--matcha)); width: 0%; }
+  .tip { margin-top: 26px; font-size: 0.82rem; color: var(--ink-muted); text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="title-wrap">
+      <span class="stamp">全 16 課</span>
+      <div>
+        <h1>大家的日本語 初級 I — 旅遊互動課程總覽</h1>
+        <p class="sub">100% 離線可用｜涵蓋全部 110 項學習目標（含基線診斷 10 項強項＋T01–T16 共 100 項）</p>
+      </div>
+    </div>
+    <button class="theme-btn" id="themeBtn">🌙 切換深色模式</button>
+  </div>
+</header>
+<main>
+  <div class="summary-bar">
+    <div class="stat">已開始課程：<strong id="startedCount">0</strong> / 16</div>
+    <div class="stat">已完成課後測驗：<strong id="quizDoneCount">0</strong> / 16</div>
+    <div class="stat">熟記閃卡數：<strong id="cardsMasteredTotal">0</strong></div>
+  </div>
+
+  <h2 class="section-title">第一階段：基線診斷弱點補強 <span class="section-badge">優先推薦 · T01–T06</span></h2>
+  <div class="grid" id="phase1"></div>
+
+  <h2 class="section-title">第二階段：全冊完整延伸課程 <span class="section-badge p2">T07–T16</span></h2>
+  <div class="grid" id="phase2"></div>
+
+  <p class="tip">💡 提示：點擊任一課程卡片即可開啟。建議使用 <strong>Microsoft Edge</strong> 開啟以獲得最自然的日語語音（Nanami / Keita）。所有進度自動儲存於瀏覽器本機 <code>localStorage</code>。</p>
+</main>
+
+<script>
+const COURSES = [
+  { id: "T01", phase: 1, file: "T01_katakana_and_core_particles.html", key: "jp_study_T01_v1", cardKey: "kanaMastered", totalCards: 24, title: "旅遊片假名・助詞で・價錢・救援句", objs: "TRV-06 · L05-02 · L06-03 · L03-04 · TRV-08" },
+  { id: "T02", phase: 1, file: "T02_counters_and_restaurant.html", key: "jp_study_T02_v1", cardKey: "cardsMastered", totalCards: 16, title: "點餐數詞・餐廳實戰・購物免稅", objs: "L11-01 · L11-02 · TRV-02 · TRV-03" },
+  { id: "T03", phase: 1, file: "T03_te_form_and_requests.html", key: "jp_study_T03_v1", cardKey: "cardsMastered", totalCards: 16, title: "動詞て形・禮貌請求・拍照許可與飯店入住", objs: "L14-01 · L14-02 · L15-01 · TRV-04" },
+  { id: "T04", phase: 1, file: "T04_adjectives_likes_and_existence.html", key: "jp_study_T04_v1", cardKey: "cardsMastered", totalCards: 16, title: "い形容詞否定・飲食好惡・存在句與方位", objs: "L08-02 · L09-02 · L10-01 · L10-02 · L10-04" },
+  { id: "T05", phase: 1, file: "T05_nai_dict_ta_forms.html", key: "jp_study_T05_v1", cardKey: "cardsMastered", totalCards: 12, title: "ない形・辭書形・た形與旅遊實戰", objs: "L17-01 · L17-02 · L18-01 · L18-02 · L19-01 · L19-02" },
+  { id: "T06", phase: 1, file: "T06_directions_modifiers_conditionals.html", key: "jp_study_T06_v1", cardKey: "cardsMastered", totalCards: 14, title: "比較・名詞修飾・問路・致謝與條件句", objs: "L12-03 · L22-01 · L22-02 · L23-02 · L24-04 · L25-01 · L25-02" },
+  { id: "T07", phase: 2, file: "T07_locations_time_and_verbs.html", key: "jp_study_T07_v1", cardKey: "cardsMastered", totalCards: 14, title: "是非選擇問句・樓層地點・時刻與動詞四態", objs: "L01-03 · L01-05 · L02-03 · L02-04 · L03-01 · L03-02 · L04-01–03" },
+  { id: "T08", phase: 2, file: "T08_dates_movement_and_airport.html", key: "jp_study_T08_v1", cardKey: "cardsMastered", totalCards: 14, title: "日期移動・日常邀約與機場交通卡", objs: "L05-01 · L05-03 · L05-04 · L06-01 · L06-02 · L06-04 · TRV-01" },
+  { id: "T09", phase: 2, file: "T09_tools_languages_and_giving.html", key: "jp_study_T09_v1", cardKey: "cardsMastered", totalCards: 12, title: "語言工具・基礎授受・位置與時間長度", objs: "L07-01 · L07-02 · L07-03 · L07-04 · L10-03 · L11-03" },
+  { id: "T10", phase: 2, file: "T10_na_adjectives_reasons_and_frequency.html", key: "jp_study_T10_v1", cardKey: "cardsMastered", totalCards: 14, title: "な形容詞・程度副詞・理由與頻率", objs: "L08-01 · L08-03 · L08-04 · L09-01 · L09-03 · L09-04 · L11-04" },
+  { id: "T11", phase: 2, file: "T11_past_adjectives_and_wishes.html", key: "jp_study_T11_v1", cardKey: "cardsMastered", totalCards: 12, title: "過去形容詞・最高級與願望目的", objs: "L12-01 · L12-02 · L12-04 · L13-01 · L13-02 · L13-03 · L13-04" },
+  { id: "T12", phase: 2, file: "T12_te_sequence_and_transit.html", key: "jp_study_T12_v1", cardKey: "cardsMastered", totalCards: 14, title: "進行狀態・動作順序與電車轉乘", objs: "L14-03 · L14-04 · L15-03 · L16-01–04 · TRV-05" },
+  { id: "T13", phase: 2, file: "T13_rules_habits_and_itinerary.html", key: "jp_study_T13_v1", cardKey: "cardsMastered", totalCards: 12, title: "規定必須・不用做・時間先後與行程列舉", objs: "L17-03 · L17-04 · L18-03 · L18-04 · L19-03 · L19-04" },
+  { id: "T14", phase: 2, file: "T14_plain_form_and_quoting.html", key: "jp_study_T14_v1", cardKey: "cardsMastered", totalCards: 12, title: "普通形總整理・引用推測與活動資訊", objs: "L20-01–04 · L21-01–04" },
+  { id: "T15", phase: 2, file: "T15_descriptions_time_and_emergency.html", key: "jp_study_T15_v1", cardKey: "cardsMastered", totalCards: 14, title: "修飾描述・時間子句與藥妝緊急求助", objs: "L22-03 · L22-04 · L23-01 · L23-03 · L23-04 · TRV-07" },
+  { id: "T16", phase: 2, file: "T16_giving_receiving_and_capstone.html", key: "jp_study_T16_v1", cardKey: "cardsMastered", totalCards: 12, title: "授受恩惠・條件進階與全冊旅遊總實戰", objs: "L24-01 · L24-02 · L24-03 · L25-03 · L25-04" }
+];
+
+let theme = localStorage.getItem("jp_index_theme") || "light";
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", theme);
+  document.getElementById("themeBtn").textContent = theme === "dark" ? "☀️ 切換淺色模式" : "🌙 切換深色模式";
+}
+document.getElementById("themeBtn").addEventListener("click", () => {
+  theme = theme === "dark" ? "light" : "dark";
+  localStorage.setItem("jp_index_theme", theme);
+  applyTheme();
+});
+
+let started = 0, quizDone = 0, totalMastered = 0;
+function makeCard(c) {
+  let mastered = 0, qAnswered = 0, hasData = false;
+  try {
+    const raw = localStorage.getItem(c.key);
+    if (raw) {
+      hasData = true;
+      const st = JSON.parse(raw);
+      const map = st[c.cardKey] || {};
+      mastered = Object.values(map).filter(Boolean).length;
+      const qa = st.quizAns || {};
+      qAnswered = Object.keys(qa).length + (st.quizSelf !== null && st.quizSelf !== undefined ? 1 : 0);
+    }
+  } catch {}
+  if (hasData) started++;
+  if (qAnswered >= 6) quizDone++;
+  totalMastered += mastered;
+  const pct = Math.min(100, Math.round((mastered / c.totalCards) * 100));
+  return `
+    <a class="lesson-card" href="${c.file}">
+      <div class="card-head">
+        <span class="code ${c.phase === 1 ? "p1" : ""}">${c.id}</span>
+        <span class="quiz-pill ${qAnswered >= 6 ? "done" : ""}">${qAnswered >= 6 ? "✓ 測驗完成" : (qAnswered > 0 ? `測驗 ${qAnswered}/6` : "尚未作答")}</span>
+      </div>
+      <div class="card-title">${c.title}</div>
+      <div class="objs">${c.objs}</div>
+      <div class="prog-row">
+        <span>閃卡 ${mastered}/${c.totalCards}</span>
+        <div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <span>${pct}%</span>
+      </div>
+    </a>`;
+}
+
+document.getElementById("phase1").innerHTML = COURSES.filter(c => c.phase === 1).map(makeCard).join("");
+document.getElementById("phase2").innerHTML = COURSES.filter(c => c.phase === 2).map(makeCard).join("");
+document.getElementById("startedCount").textContent = started;
+document.getElementById("quizDoneCount").textContent = quizDone;
+document.getElementById("cardsMasteredTotal").textContent = totalMastered;
+applyTheme();
+</script>
+</body>
+</html>

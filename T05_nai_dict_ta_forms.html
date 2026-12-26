@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T05 — ない形・辭書形・た形與旅遊實戰｜互動日語課</title>
+<style>
+  :root {
+    --bg: #FAF6F0;
+    --bg-pattern: rgba(44, 74, 112, 0.035);
+    --surface: #FFFFFF;
+    --surface-soft: #F3EDE3;
+    --ink: #262422;
+    --ink-muted: #665F57;
+    --border: #E2D9CC;
+    --indigo: #2C4A70;
+    --indigo-soft: #E8EEF5;
+    --vermilion: #C84B31;
+    --vermilion-soft: #FCEBE7;
+    --matcha: #3F704D;
+    --matcha-soft: #E6F2EA;
+    --amber: #B07219;
+    --amber-soft: #FDF3E1;
+    --shadow: 0 4px 16px rgba(38, 36, 34, 0.06);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --font-sans: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    --font-jp: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", "Microsoft JhengHei", sans-serif;
+  }
+
+  [data-theme="dark"] {
+    --bg: #1B1917;
+    --bg-pattern: rgba(250, 246, 240, 0.03);
+    --surface: #25221F;
+    --surface-soft: #2E2A26;
+    --ink: #F2ECE4;
+    --ink-muted: #B0A69A;
+    --border: #3D3731;
+    --indigo: #7FA4D4;
+    --indigo-soft: #243040;
+    --vermilion: #E57A61;
+    --vermilion-soft: #3D2520;
+    --matcha: #6EB482;
+    --matcha-soft: #1F3326;
+    --amber: #E0A84B;
+    --amber-soft: #382D19;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--bg-pattern) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--ink);
+    line-height: 1.65;
+    min-height: 100vh;
+    padding-bottom: 64px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .jp { font-family: var(--font-jp); }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+  header.app-header {
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-inner { max-width: 960px; margin: 0 auto; padding: 14px 16px 12px; }
+  .header-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-stamp {
+    background: var(--vermilion); color: #FFF; font-weight: 800; font-size: 0.9rem;
+    padding: 5px 10px; border-radius: 8px; letter-spacing: 0.05em; flex-shrink: 0;
+  }
+  .brand h1 { font-size: 1.15rem; font-weight: 800; color: var(--ink); line-height: 1.25; }
+  .brand p { font-size: 0.78rem; color: var(--ink-muted); }
+  .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+  .pill-btn, .icon-btn, .voice-select {
+    font-family: inherit; font-size: 0.8rem; font-weight: 600;
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink);
+    padding: 6px 10px; border-radius: 999px; cursor: pointer;
+    transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .pill-btn:hover, .icon-btn:hover { border-color: var(--indigo); color: var(--indigo); }
+  .pill-btn.active { background: var(--indigo); border-color: var(--indigo); color: #FFF; }
+  [data-theme="dark"] .pill-btn.active { color: #1B1917; }
+  .voice-select { max-width: 150px; padding-right: 8px; }
+
+  .header-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+  .obj-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .obj-tag {
+    font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+    background: var(--indigo-soft); color: var(--indigo); border: 1px solid transparent;
+  }
+  .obj-tag.done { background: var(--matcha-soft); color: var(--matcha); border-color: var(--matcha); }
+  .progress-wrap { display: flex; align-items: center; gap: 8px; min-width: 180px; font-size: 0.78rem; color: var(--ink-muted); font-weight: 600; }
+  .progress-bar { flex: 1; height: 8px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--indigo), var(--matcha)); transition: width 0.3s ease; }
+
+  nav.tab-bar { display: flex; gap: 6px; overflow-x: auto; padding: 16px 0 6px; scrollbar-width: thin; }
+  .tab-btn {
+    font-family: inherit; font-size: 0.86rem; font-weight: 700; padding: 9px 14px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted);
+    cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .tab-btn:hover { color: var(--indigo); border-color: var(--indigo); }
+  .tab-btn.active { background: var(--indigo); color: #FFF; border-color: var(--indigo); box-shadow: var(--shadow); }
+  [data-theme="dark"] .tab-btn.active { color: #1B1917; }
+  .tab-badge { font-size: 0.7rem; padding: 1px 6px; border-radius: 999px; background: rgba(255,255,255,0.22); }
+  .tab-btn:not(.active) .tab-badge { background: var(--surface-soft); color: var(--ink-muted); }
+
+  .notice {
+    border-radius: var(--radius-sm); padding: 10px 14px; font-size: 0.85rem; margin-top: 12px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .notice.warn { background: var(--amber-soft); border: 1px solid var(--amber); color: var(--ink); }
+  .notice.quick { background: var(--vermilion-soft); border: 1px solid var(--vermilion); color: var(--ink); }
+  .notice.hidden { display: none; }
+  .timer-display {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; font-size: 0.95rem;
+    background: var(--surface); padding: 3px 10px; border-radius: 8px; border: 1px solid var(--border);
+  }
+
+  .panel { display: none; margin-top: 12px; }
+  .panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 16px;
+  }
+  .card h2 { font-size: 1.12rem; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .card h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 8px; color: var(--indigo); }
+  .card-sub { font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 14px; }
+
+  .speak-btn {
+    font-family: inherit; border: 1px solid var(--border); background: var(--indigo-soft); color: var(--indigo);
+    border-radius: 999px; padding: 4px 10px; font-size: 0.8rem; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease; flex-shrink: 0;
+  }
+  .speak-btn:hover { background: var(--indigo); color: #FFF; }
+  [data-theme="dark"] .speak-btn:hover { color: #1B1917; }
+  .speak-btn.speaking { background: var(--vermilion); border-color: var(--vermilion); color: #FFF; }
+
+  .btn {
+    font-family: inherit; font-size: 0.88rem; font-weight: 700; border-radius: 10px; padding: 9px 16px;
+    cursor: pointer; border: 1px solid transparent; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease;
+  }
+  .btn-primary { background: var(--indigo); color: #FFF; }
+  [data-theme="dark"] .btn-primary { color: #1B1917; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-accent { background: var(--vermilion); color: #FFF; }
+  .btn-accent:hover { filter: brightness(1.08); }
+  .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border); }
+  .btn-outline:hover { border-color: var(--indigo); color: var(--indigo); }
+  .btn-matcha { background: var(--matcha); color: #FFF; }
+  .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+
+  .warmup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .warmup-item {
+    border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px;
+    background: var(--surface-soft); display: flex; flex-direction: column; gap: 8px;
+  }
+  .warmup-item.checked { border-color: var(--matcha); background: var(--matcha-soft); }
+  .warmup-tag { font-size: 0.78rem; color: var(--vermilion); font-weight: 700; }
+  .warmup-right { font-size: 1.15rem; font-weight: 800; color: var(--ink); }
+  .warmup-romaji { font-size: 0.82rem; font-weight: 700; color: var(--indigo); }
+  .warmup-actions { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 6px; }
+  .check-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer; color: var(--ink-muted); }
+  .check-label input { width: 16px; height: 16px; accent-color: var(--matcha); }
+  .hidden-in-quick { opacity: 0.48; }
+
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px; }
+  .flip-card { perspective: 900px; height: 156px; cursor: pointer; }
+  .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.45s cubic-bezier(.22,.61,.36,1); transform-style: preserve-3d; }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 12px;
+    display: flex; flex-direction: column; justify-content: space-between; background: var(--surface);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .flip-front.mastered, .flip-back.mastered { border-color: var(--matcha); }
+  .flip-back { transform: rotateY(180deg); background: var(--surface-soft); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+  .cat-chip { font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--surface-soft); color: var(--ink-muted); }
+  .cat-chip.key { background: var(--vermilion-soft); color: var(--vermilion); }
+  .fc-word { font-size: 1.15rem; font-weight: 800; text-align: center; color: var(--ink); line-height: 1.3; }
+  .fc-hint { font-size: 0.72rem; color: var(--ink-muted); text-align: center; }
+  .fc-zh { font-size: 0.96rem; font-weight: 800; color: var(--indigo); text-align: center; }
+  .fc-sub { font-size: 0.76rem; color: var(--ink-muted); text-align: center; font-weight: 600; }
+  .master-btn {
+    font-family: inherit; font-size: 0.72rem; font-weight: 700; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted);
+    padding: 3px 8px; cursor: pointer; align-self: center;
+  }
+  .master-btn.on { background: var(--matcha); border-color: var(--matcha); color: #FFF; }
+
+  .drill-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; margin-top: 12px; }
+  .drill-prompt { font-size: 1.25rem; font-weight: 800; margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-top: 10px; }
+  .choice-btn {
+    font-family: inherit; font-size: 0.9rem; font-weight: 700; padding: 10px 12px; border-radius: 10px;
+    border: 1.5px solid var(--border); background: var(--surface); color: var(--ink);
+    cursor: pointer; text-align: left; transition: all 0.15s ease;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--indigo); background: var(--indigo-soft); }
+  .choice-btn.correct { border-color: var(--matcha); background: var(--matcha-soft); color: var(--matcha); }
+  .choice-btn.wrong { border-color: var(--vermilion); background: var(--vermilion-soft); color: var(--vermilion); }
+
+  .feedback { margin-top: 10px; font-size: 0.86rem; font-weight: 600; padding: 8px 12px; border-radius: 8px; display: none; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--matcha-soft); color: var(--matcha); }
+  .feedback.err { background: var(--vermilion-soft); color: var(--vermilion); }
+
+  .rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .rule-card { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; background: var(--surface-soft); }
+  .rule-badge { display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: var(--indigo); color: #FFF; margin-bottom: 6px; }
+  [data-theme="dark"] .rule-badge { color: #1B1917; }
+  .rule-badge.exc { background: var(--vermilion); color: #FFF; }
+
+  .grammar-item { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 10px; background: var(--surface); }
+  .grammar-sentence { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+  .blank-slot { display: inline-block; min-width: 44px; text-align: center; border-bottom: 2.5px solid var(--indigo); color: var(--indigo); padding: 0 6px; margin: 0 3px; }
+  .blank-slot.ok { border-color: var(--matcha); color: var(--matcha); }
+  .blank-slot.err { border-color: var(--vermilion); color: var(--vermilion); }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+  .chip-opt {
+    font-family: var(--font-jp); font-size: 0.92rem; font-weight: 800; padding: 6px 14px; border-radius: 999px;
+    border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); cursor: pointer;
+  }
+  .chip-opt:hover { border-color: var(--indigo); color: var(--indigo); }
+  .chip-opt.correct { background: var(--matcha); border-color: var(--matcha); color: #FFF; }
+  .chip-opt.wrong { background: var(--vermilion); border-color: var(--vermilion); color: #FFF; }
+
+  .ref-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  table.ref-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  table.ref-table th, table.ref-table td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
+  table.ref-table th { color: var(--ink-muted); font-size: 0.78rem; }
+  table.ref-table tr.highlight td { background: var(--vermilion-soft); font-weight: 800; }
+  .star-tag { color: var(--vermilion); font-size: 0.72rem; font-weight: 800; margin-left: 4px; }
+
+  .trainer-display {
+    font-size: 1.55rem; font-weight: 800; color: var(--indigo); text-align: center; padding: 16px;
+    background: var(--surface); border: 2px dashed var(--border); border-radius: var(--radius-sm); margin: 10px 0;
+  }
+
+  .rescue-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .rescue-card {
+    border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px;
+    background: var(--surface-soft); display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+
+  .shadow-controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px;
+    background: var(--indigo-soft); border-radius: var(--radius-sm); margin-bottom: 14px;
+  }
+  .shadow-status { font-size: 0.84rem; font-weight: 700; color: var(--indigo); flex: 1; min-width: 180px; }
+  .shadow-bar-wrap { width: 100%; height: 8px; background: var(--surface); border-radius: 999px; overflow: hidden; display: none; }
+  .shadow-bar-wrap.show { display: block; }
+  .shadow-bar { height: 100%; width: 0%; background: var(--vermilion); transition: width 0.1s linear; }
+
+  .dlg-line {
+    border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 10px;
+    background: var(--surface); display: flex; gap: 12px; align-items: flex-start; transition: all 0.2s ease;
+  }
+  .dlg-line.active-line { border-color: var(--vermilion); background: var(--vermilion-soft); box-shadow: var(--shadow); }
+  .dlg-speaker { font-size: 0.78rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; min-width: 58px; text-align: center; flex-shrink: 0; }
+  .dlg-speaker.staff { background: var(--indigo-soft); color: var(--indigo); }
+  .dlg-speaker.you { background: var(--matcha-soft); color: var(--matcha); }
+  .dlg-body { flex: 1; }
+  .dlg-jp { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+  .dlg-jp.blurred { filter: blur(6px); user-select: none; cursor: pointer; transition: filter 0.2s ease; }
+  .dlg-jp.blurred.revealed { filter: none; user-select: auto; }
+  .dlg-zh { font-size: 0.84rem; color: var(--ink-muted); margin-top: 2px; }
+  .roleplay-tip { font-size: 0.74rem; color: var(--matcha); font-weight: 700; margin-top: 2px; }
+
+  .quiz-q { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 15px; margin-bottom: 12px; background: var(--surface); }
+  .quiz-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .quiz-title { font-size: 0.96rem; font-weight: 800; }
+  .result-summary { border: 2px solid var(--indigo); border-radius: var(--radius); padding: 18px; background: var(--indigo-soft); margin-top: 16px; }
+  .obj-result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 8px; margin: 12px 0; }
+  .obj-result-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 10px; font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; font-weight: 700;
+  }
+  .status-pill { font-size: 0.72rem; padding: 2px 7px; border-radius: 999px; }
+  .status-pill.strength { background: var(--matcha-soft); color: var(--matcha); }
+  .status-pill.focus { background: var(--vermilion-soft); color: var(--vermilion); }
+  .status-pill.pending { background: var(--surface-soft); color: var(--ink-muted); }
+
+  textarea.copy-box {
+    width: 100%; min-height: 115px; margin-top: 10px; padding: 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem;
+  }
+  .step-footer { display: flex; justify-content: space-between; margin-top: 16px; gap: 10px; }
+
+  @media (max-width: 640px) {
+    .card-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .flip-card { height: 164px; }
+    .fc-word { font-size: 1rem; }
+    .trainer-display { font-size: 1.3rem; }
+    .dlg-line { flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-stamp" id="brandStamp"></span>
+        <div>
+          <h1 id="brandTitle"></h1>
+          <p id="brandSubtitle"></p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button class="pill-btn" id="speed075">🐢 0.75×</button>
+        <button class="pill-btn active" id="speed100">▶ 1.0×</button>
+        <select class="voice-select" id="voiceSelect" title="選擇日語語音"></select>
+        <button class="pill-btn active" id="modeFull">60分完整課</button>
+        <button class="pill-btn" id="modeQuick">⚡10分快速版</button>
+        <button class="icon-btn" id="themeToggle" title="切換淺色／深色模式">🌙</button>
+        <button class="icon-btn" id="resetBtn" title="清除本課紀錄">↺ 重置</button>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="obj-tags" id="objTags"></div>
+      <div class="progress-wrap">
+        <span id="progressText">進度 0%</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="voiceWarn" class="notice warn hidden">
+    <span>⚠️ 偵測到此瀏覽器尚未安裝日語（<code>ja-JP</code>）語音。建議用 <strong>Microsoft Edge</strong> 開啟（內建自然日語語音 Nanami / Keita），其餘互動卡片與測驗仍可正常使用。</span>
+  </div>
+
+  <div id="quickBanner" class="notice quick hidden">
+    <div id="quickSummary"></div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="timer-display" id="quickTimer">10:00</span>
+      <button class="btn btn-accent btn-sm" id="timerToggle">開始計時</button>
+    </div>
+  </div>
+
+  <nav class="tab-bar" role="tablist">
+    <button class="tab-btn active" data-tab="warmup">0. 暖身重點 <span class="tab-badge" id="badge-warmup">0/4</span></button>
+    <button class="tab-btn" data-tab="cards" id="tabCardsLabel">1. 核心詞彙閃卡 <span class="tab-badge" id="badge-cards">0/0</span></button>
+    <button class="tab-btn" data-tab="grammar" id="tabGrammarLabel">2. 句型練習 <span class="tab-badge" id="badge-grammar">0/6</span></button>
+    <button class="tab-btn" data-tab="trainer" id="tabTrainerLabel">3. 速查表與訓練器</button>
+    <button class="tab-btn" data-tab="dialogue" id="tabDialogueLabel">4. 實用句與對話</button>
+    <button class="tab-btn" data-tab="quiz">5. 課後小測驗 <span class="tab-badge" id="badge-quiz">0/6</span></button>
+  </nav>
+
+  <!-- TAB 0 -->
+  <section class="panel active" id="panel-warmup">
+    <div class="card">
+      <h2 id="warmupTitle"></h2>
+      <p class="card-sub" id="warmupSub"></p>
+      <div class="warmup-grid" id="warmupGrid"></div>
+      <div class="step-footer">
+        <span></span>
+        <button class="btn btn-primary" onclick="switchTab('cards')">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1 -->
+  <section class="panel" id="panel-cards">
+    <div class="card">
+      <h2 id="cardsTitle"></h2>
+      <p class="card-sub" id="cardsSub"></p>
+      <div class="toolbar">
+        <div class="filter-group" id="cardFilters"></div>
+        <button class="pill-btn" id="blindToggle">👁 盲讀提示：開</button>
+      </div>
+      <div class="card-grid" id="cardGrid"></div>
+    </div>
+    <div class="card">
+      <h3>🎯 5 題隨機盲讀快篩</h3>
+      <p class="card-sub">只看日文（可按喇叭聽音），選出正確繁體中文意思。</p>
+      <div id="cardDrillBox" class="drill-box"></div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="switchTab('warmup')">← 暖身重點</button>
+        <button class="btn btn-primary" onclick="switchTab('grammar')">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section class="panel" id="panel-grammar">
+    <div class="card">
+      <h2 id="grammarTitle"></h2>
+      <p class="card-sub" id="grammarSub"></p>
+      <div class="rule-grid" id="ruleGrid"></div>
+    </div>
+    <div class="card">
+      <h3>🧩 6 句實戰選擇練習</h3>
+      <p class="card-sub">點選正確答案，立即檢核並聽完整句日語發音。</p>
+      <div id="grammarDrills"></div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="switchTab('cards')">← 核心閃卡</button>
+        <button class="btn btn-primary" onclick="switchTab('trainer')">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section class="panel" id="panel-trainer">
+    <div class="card">
+      <h2 id="trainerTitle"></h2>
+      <p class="card-sub" id="trainerSub"></p>
+      <div class="ref-tables">
+        <div>
+          <h3 id="tableLeftTitle"></h3>
+          <table class="ref-table" id="tableLeft"><thead><tr><th>項目</th><th>讀法／變化</th><th>聽音</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div>
+          <h3 id="tableRightTitle"></h3>
+          <table class="ref-table" id="tableRight"><thead><tr><th>項目</th><th>讀法／變化</th><th>聽音</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 id="trainerBoxTitle"></h3>
+      <div class="toolbar">
+        <div class="filter-group">
+          <button class="pill-btn active" id="tModeRead">📖 閱讀模式</button>
+          <button class="pill-btn" id="tModeListen">🎧 聽力模式</button>
+        </div>
+        <button class="btn btn-primary btn-sm" id="newTrainerBtn">🎲 下一題</button>
+      </div>
+      <div id="trainerBox" class="drill-box"></div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="switchTab('grammar')">← 句型練習</button>
+        <button class="btn btn-primary" onclick="switchTab('dialogue')">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4 -->
+  <section class="panel" id="panel-dialogue">
+    <div class="card">
+      <h2 id="rescueTitle"></h2>
+      <p class="card-sub" id="rescueSub"></p>
+      <div class="rescue-grid" id="rescueGrid"></div>
+    </div>
+    <div class="card">
+      <h2 id="dialogueTitle"></h2>
+      <p class="card-sub">標記說明：<code>／</code> = 自然換氣停頓 · <code>↗</code> = 問句語調上揚。開啟「角色扮演模式」會遮住<strong>りん（你）</strong>的台詞，看著中文提示自己說出來！</p>
+      <div class="shadow-controls">
+        <button class="btn btn-accent btn-sm" id="shadowStartBtn">▶ 開始自動跟讀 (Shadowing)</button>
+        <button class="btn btn-outline btn-sm" id="shadowPauseBtn" disabled>⏸ 暫停</button>
+        <button class="btn btn-outline btn-sm" id="shadowStopBtn" disabled>■ 停止</button>
+        <button class="pill-btn" id="roleplayToggle">🎭 角色扮演：關</button>
+        <span class="shadow-status" id="shadowStatus">準備就緒（每句播完會留時間讓你開口跟讀）</span>
+        <div class="shadow-bar-wrap" id="shadowBarWrap"><div class="shadow-bar" id="shadowBar"></div></div>
+      </div>
+      <div id="dialogueList"></div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="switchTab('trainer')">← 速查表與訓練器</button>
+        <button class="btn btn-primary" onclick="switchTab('quiz')">下一步：課後小測驗 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5 -->
+  <section class="panel" id="panel-quiz">
+    <div class="card">
+      <h2 id="quizTitle"></h2>
+      <p class="card-sub">完成後可一鍵<strong>複製測驗結果貼給 Antigravity</strong>，自動幫你更新 <code>dashboard.md</code>。</p>
+      <div id="quizList"></div>
+      <div id="quizSummary" class="result-summary" style="display:none;"></div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="switchTab('dialogue')">← 實用句與對話</button>
+        <button class="btn btn-outline" id="retryQuizBtn">↺ 重新作答測驗</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const LESSON_DATA = {
+  "id": "T05",
+  "fileBase": "T05_nai_dict_ta_forms",
+  "storageKey": "jp_study_T05_v1",
+  "title": "ない形・辭書形・た形與旅遊實戰",
+  "subtitle": "大家的日本語 初級 I 客製補強課｜離線互動版（繁體中文）",
+  "objectives": ["L17-01", "L17-02", "L18-01", "L18-02", "L19-01", "L19-02"],
+  "quickSummary": "<strong>⚡ 10 分鐘最低可行日：</strong> ① 朗讀 Q18/Q19/Q20 三句神句型 → ② 翻看 6 張「★重點」三態變化閃卡 → ③ 唸一次 <code>わさびを入れないでください</code> → ④ 完成課後測驗。",
+  "tabLabels": { "cards": "動詞三態變化閃卡", "grammar": "三大旅遊句型練習", "trainer": "三態總表與訓練器", "dialogue": "實用句與居酒屋對話" },
+  "warmupTitle": "0. 本課核心暖身：一次攻克診斷 Q18・Q19・Q20",
+  "warmupSub": "把動詞的「ない形／辭書形／た形」綁定三個超高頻旅遊句型一起記，最不容易忘！",
+  "warmup": [
+    { "id": "w1", "tag": "診斷 Q18（ない形＋ないでください）", "jp": "わさびを 入れない（いれない）で ください。", "tts": "わさびをいれないでください。", "sub": "入れます → 入れない ＋ でください", "tip": "請店員「不要加芥末／不要放冰塊」超好用！", "quick": true },
+    { "id": "w2", "tag": "診斷 Q19（辭書形＋ことができます）", "jp": "カードで 払う（はらう）ことが できますか。↗", "tts": "カードではらうことができますか。", "sub": "払います → 払う ＋ ことができますか", "tip": "問「能不能刷卡／能不能預約」就用這個句型。", "quick": true },
+    { "id": "w3", "tag": "診斷 Q20（た形＋ことがあります）", "jp": "北海道へ 行った（いった）ことが ありますか。↗", "tts": "ほっかいどうへいったことがありますか。", "sub": "行きます → 行った ＋ ことがあります", "tip": "た形變化完全跟 て形 一樣（て→た、で→だ）！", "quick": true },
+    { "id": "w4", "tag": "必背例外（あります）", "jp": "あります → ない（不是 あらない！）", "tts": "あります。ないです。", "sub": "存在否定直接用「ない」", "tip": "日常聽力超高頻：時間がない（沒時間）。", "quick": false }
+  ],
+  "cardsTitle": "1. 旅遊高頻動詞「ない／辭書／た」三態閃卡（12 張）",
+  "cardsSub": "正面看「ます形」，先在心裡唸出三個變化，再翻面核對！",
+  "cardFilters": [
+    { "id": "all", "label": "全部 (12)" },
+    { "id": "key", "label": "★重點 (6)" },
+    { "id": "g1", "label": "I 類 (7)" },
+    { "id": "g23", "label": "II / III 類 (5)" }
+  ],
+  "cards": [
+    { "id": "c1", "jp": "行きます（いきます）", "tts": "いかない。いく。いった。", "sub": "いか-ない ／ いく ／ いった", "zh": "去（★た形例外）", "cat": "g1", "catLabel": "I 類例外", "key": true },
+    { "id": "c2", "jp": "払います（はらいます）", "tts": "はらわない。はらう。はらった。", "sub": "はらわ-ない ／ はらう ／ はらった", "zh": "付款（い→わ）", "cat": "g1", "catLabel": "I 類", "key": true },
+    { "id": "c3", "jp": "買います（かいます）", "tts": "かわない。かう。かった。", "sub": "かわ-ない ／ かう ／ かった", "zh": "買（い→わ）", "cat": "g1", "catLabel": "I 類", "key": false },
+    { "id": "c4", "jp": "飲みます（のみます）", "tts": "のまない。のむ。のんだ。", "sub": "のま-ない ／ のむ ／ のんだ", "zh": "喝", "cat": "g1", "catLabel": "I 類", "key": false },
+    { "id": "c5", "jp": "撮ります（とります）", "tts": "とらない。とる。とった。", "sub": "とら-ない ／ とる ／ とった", "zh": "拍照", "cat": "g1", "catLabel": "I 類", "key": false },
+    { "id": "c6", "jp": "使います（つかいます）", "tts": "つかわない。つかう。つかった。", "sub": "つかわ-ない ／ つかう ／ つかった", "zh": "使用", "cat": "g1", "catLabel": "I 類", "key": false },
+    { "id": "c7", "jp": "あります", "tts": "ない。ある。あった。", "sub": "★ない ／ ある ／ あった", "zh": "有（★ない形例外）", "cat": "g1", "catLabel": "I 類例外", "key": true },
+    { "id": "c8", "jp": "入れます（いれます）", "tts": "いれない。いれる。いれた。", "sub": "いれない ／ いれる ／ いれた", "zh": "放進去（去ます直接加）", "cat": "g23", "catLabel": "II 類", "key": true },
+    { "id": "c9", "jp": "食べます（たべます）", "tts": "たべない。たべる。たべた。", "sub": "たべない ／ たべる ／ たべた", "zh": "吃", "cat": "g23", "catLabel": "II 類", "key": true },
+    { "id": "c10", "jp": "見ます（みます）", "tts": "みない。みる。みた。", "sub": "みない ／ みる ／ みた", "zh": "看", "cat": "g23", "catLabel": "II 類", "key": false },
+    { "id": "c11", "jp": "します（予約します）", "tts": "しない。する。した。", "sub": "しない ／ する ／ した", "zh": "做（III 類不規則）", "cat": "g23", "catLabel": "III 類", "key": true },
+    { "id": "c12", "jp": "来ます（きます）", "tts": "こない。くる。きた。", "sub": "こない ／ くる ／ きた", "zh": "來（注意 こ・く・き）", "cat": "g23", "catLabel": "III 類", "key": false }
+  ],
+  "grammarTitle": "2. 三大高 CP 值旅遊句型",
+  "grammarSub": "記住接續規則：<strong>否定請求＝ない形</strong>、<strong>能不能＝辭書形</strong>、<strong>曾經經驗＝た形</strong>。",
+  "rules": [
+    { "badge": "請不要… (L17-02)", "exc": false, "formula": "Vない形 ＋ で ください", "ex": "氷を入れないでください。", "tts": "こおりをいれないでください。", "zh": "請不要放冰塊。" },
+    { "badge": "可以…嗎 (L18-02)", "exc": false, "formula": "V辭書形 ＋ ことが できます", "ex": "ここで予約することができますか。", "tts": "ここでよやくすることができますか。", "zh": "可以在這裡預約嗎？" },
+    { "badge": "曾經…過 (L19-02)", "exc": false, "formula": "Vた形 ＋ ことが あります", "ex": "京都へ行ったことがあります。", "tts": "きょうとへいったことがあります。", "zh": "我曾經去過京都。" },
+    { "badge": "ない形音變陷阱", "exc": true, "formula": "I 類「い」→「わ」（不是 あ）", "ex": "払います → 払わない", "tts": "はらいます。はらわない。", "zh": "買わない／使わない／払わない" }
+  ],
+  "grammarDrills": [
+    { "id": "g1", "obj": "L17-02", "before": "わさびを ", "after": " ください。（不要放）", "ans": "いれないで", "options": ["いれないで", "いれなく", "いれてない", "いらず"], "fullTts": "わさびをいれないでください。", "zh": "請不要放芥末。", "note": "入れます（II 類）→ 入れない＋でください。" },
+    { "id": "g2", "obj": "L17-01", "before": "I 類：買います → ない形是 ", "after": " 。", "ans": "かわない", "options": ["かわない", "かあない", "かいない", "かけない"], "fullTts": "かわない。", "zh": "不買。", "note": "字尾「い」在變ない形時要變成「わ」！。" },
+    { "id": "g3", "obj": "L18-02", "before": "クレジットカードで ", "after": " ことが できますか。（払います）", "ans": "はらう", "options": ["はらう", "はらった", "はらって", "はらわない"], "fullTts": "クレジットカードではらうことができますか。", "zh": "可以用信用卡付款嗎？", "note": "「ことができます」前面一律接辭書形。" },
+    { "id": "g4", "obj": "L18-01", "before": "「予約します」的辭書形是 ", "after": " 。", "ans": "よやくする", "options": ["よやくする", "よやくした", "よやくしない", "よやくして"], "fullTts": "よやくする。", "zh": "預約。", "note": "III 類「します」的辭書形是「する」。" },
+    { "id": "g5", "obj": "L19-02", "before": "北海道（ほっかいどう）へ ", "after": " ことが ありますか。（行きます）", "ans": "いった", "options": ["いった", "いく", "いって", "いかない"], "fullTts": "ほっかいどうへいったことがありますか。", "zh": "你曾經去過北海道嗎？", "note": "「ことがあります」前面一律接「た形」。" },
+    { "id": "g6", "obj": "L19-01", "before": "「食べます」→ 曾經吃過：", "after": " ことが あります。", "ans": "たべた", "options": ["たべた", "たべる", "たべて", "たべない"], "fullTts": "たべたことがあります。", "zh": "我曾經吃過。", "note": "II 類直接去掉 ます 加 た。" }
+  ],
+  "trainerTitle": "3. 三態變化速查表（ます → ない ／ 辭書 ／ た）",
+  "trainerSub": "重點先熟記「ない形＝あ段＋ない」「辭書形＝う段」「た形＝把 て 換成 た」。",
+  "tableLeftTitle": "I 類動詞（注意 ★ 例外）",
+  "tableLeft": [
+    { "label": "買います（買）", "val": "かわない ／ かう ／ かった", "tts": "かわない。かう。かった。", "hl": true },
+    { "label": "払います（付）", "val": "はらわない ／ はらう ／ はらった", "tts": "はらわない。はらう。はらった。", "hl": false },
+    { "label": "飲みます（喝）", "val": "のまない ／ のむ ／ のんだ", "tts": "のまない。のむ。のんだ。", "hl": false },
+    { "label": "撮ります（拍）", "val": "とらない ／ とる ／ とった", "tts": "とらない。とる。とった。", "hl": false },
+    { "label": "★行きます（去）", "val": "いかない ／ いく ／ いった", "tts": "いかない。いく。いった。", "hl": true },
+    { "label": "★あります（有）", "val": "ない ／ ある ／ あった", "tts": "ない。ある。あった。", "hl": true }
+  ],
+  "tableRightTitle": "II 類 ＆ III 類動詞",
+  "tableRight": [
+    { "label": "入れます（放）", "val": "いれない ／ いれる ／ いれた", "tts": "いれない。いれる。いれた。", "hl": false },
+    { "label": "食べます（吃）", "val": "たべない ／ たべる ／ たべた", "tts": "たべない。たべる。たべた。", "hl": false },
+    { "label": "見ます（看）", "val": "みない ／ みる ／ みた", "tts": "みない。みる。みた。", "hl": false },
+    { "label": "します（做）", "val": "しない ／ する ／ した", "tts": "しない。する。した。", "hl": true },
+    { "label": "来ます（來）", "val": "こない ／ くる ／ きた", "tts": "こない。くる。きた。", "hl": true },
+    { "label": "句型對應口訣", "val": "ないで ／ ことが出来る ／ た事がある", "tts": "ないで。ことができる。たことがある。", "hl": false }
+  ],
+  "trainerBoxTitle": "🎲 隨機三態變化訓練器（閱讀／聽力雙模式）",
+  "trainerItems": [
+    { "prompt": "入れます → ない形", "answer": "入れない（いれない）", "tts": "いれない", "zh": "不放（II類）" },
+    { "prompt": "払います → ない形", "answer": "払わない（はらわない）", "tts": "はらわない", "zh": "不付（い→わ）" },
+    { "prompt": "あります → ない形", "answer": "ない", "tts": "ない", "zh": "沒有（例外）" },
+    { "prompt": "払います → 辭書形", "answer": "払う（はらう）", "tts": "はらう", "zh": "付款（辭書形）" },
+    { "prompt": "予約します → 辭書形", "answer": "予約する（よやくする）", "tts": "よやくする", "zh": "預約（辭書形）" },
+    { "prompt": "行きます → た形", "answer": "行った（いった）", "tts": "いった", "zh": "去過（例外）" },
+    { "prompt": "飲みます → た形", "answer": "飲んだ（のんだ）", "tts": "のんだ", "zh": "喝過（ん→だ）" },
+    { "prompt": "食べます → た形", "answer": "食べた（たべた）", "tts": "たべた", "zh": "吃過" },
+    { "prompt": "来ます → ない形", "answer": "来ない（こない）", "tts": "こない", "zh": "不來（例外）" },
+    { "prompt": "見ます → 辭書形", "answer": "見る（みる）", "tts": "みる", "zh": "看（辭書形）" }
+  ],
+  "rescueTitle": "4. 客製點餐與確認能力 4 句",
+  "rescueSub": "「請不要加…」「能不能…」「我曾去過…」是日本自由行最常講的三句型！",
+  "rescue": [
+    { "jp": "わさびを 入れないで ください。", "tts": "わさびをいれないでください。", "zh": "請不要放芥末。" },
+    { "jp": "氷（こおり）を 入れないで ください。", "tts": "こおりをいれないでください。", "zh": "請不要加冰塊。" },
+    { "jp": "カードで 払うことが できますか。↗", "tts": "カードではらうことができますか。", "zh": "請問可以刷卡付款嗎？" },
+    { "jp": "北海道へ 行ったことが あります。", "tts": "ほっかいどうへいったことがあります。", "zh": "我曾經去過北海道。" }
+  ],
+  "dialogueTitle": "🍶 居酒屋點餐＋聊旅遊經驗對話（角色扮演＋自動跟讀）",
+  "dialogue": [
+    { "speaker": "りん", "role": "you", "display": "すみません、／ おすしを ひとつ お願（ねが）いします。／ わさびを 入れないで ください。", "tts": "すみません、おすしをひとつおねがいします。わさびをいれないでください。", "zh": "不好意思，／麻煩一份壽司。／請不要放芥末。" },
+    { "speaker": "店員", "role": "staff", "display": "かしこまりました！／ わさび抜（ぬ）きですね。／ お飲（の）み物（もの）は？↗", "tts": "かしこまりました。わさびぬきですね。おのみものは。", "zh": "好的！／去芥末對吧。／請問飲料要什麼？" },
+    { "speaker": "りん", "role": "you", "display": "ウーロン茶（ちゃ）を お願（ねが）いします。／ 氷（こおり）を 入れないで ください。", "tts": "ウーロンちゃをおねがいします。こおりをいれないでください。", "zh": "麻煩烏龍茶。／請不要加冰塊。" },
+    { "speaker": "店員", "role": "staff", "display": "はい、どうぞ。／ 日本（にほん）は 初（はじ）めてですか。↗", "tts": "はい、どうぞ。にほんははじめてですか。", "zh": "好的，請用。／您是第一次來日本嗎？" },
+    { "speaker": "りん", "role": "you", "display": "いいえ、／ 前（まえ）に 北海道（ほっかいどう）へ 行ったことが あります。", "tts": "いいえ、まえにほっかいどうへいったことがあります。", "zh": "不是，／我以前曾經去過北海道。" },
+    { "speaker": "りん", "role": "you", "display": "あのう、／ ここは カードで 払うことが できますか。↗", "tts": "あのう、ここはカードではらうことができますか。", "zh": "那個，／請問這裡可以刷卡付款嗎？" },
+    { "speaker": "店員", "role": "staff", "display": "はい、／ クレジットカードも 使（つか）うことが できますよ。", "tts": "はい、クレジットカードもつかうことができますよ。", "zh": "可以的，／信用卡也可以使用喔。" }
+  ],
+  "quiz": [
+    { "id": "q1", "objs": ["L17-01", "L17-02"], "type": "mcq", "prompt": "「請不要放芥末。」（診斷 Q18）正確說法是？", "tts": "わさびをいれないでください。", "options": ["わさびを 入れないで ください。", "わさびを 入れて ください。", "わさびを 入れなく ください。", "わさびを 入れない ください。"], "ans": 0, "explain": "否定請求句型：Vない形 ＋ でください。" },
+    { "id": "q2", "objs": ["L17-01"], "type": "mcq", "prompt": "動詞「あります」的 ない形 是什麼？", "tts": "ない。", "options": ["あらない", "ない", "あない", "ありない"], "ans": 1, "explain": "必背例外：あります → ない。" },
+    { "id": "q3", "objs": ["L18-01", "L18-02"], "type": "mcq", "prompt": "「請問這間店可以刷卡付款嗎？」（診斷 Q19）括號應填：", "tts": "カードではらうことができますか。", "options": ["はらって", "はらった", "はらう", "はらわない"], "ans": 2, "explain": "「ことができます」前面一律接辭書形。" },
+    { "id": "q4", "objs": ["L19-01", "L19-02"], "type": "mcq", "prompt": "「你曾經去過北海道嗎？」（診斷 Q20）括號應填：", "tts": "ほっかいどうへいったことがありますか。", "options": ["いく", "いって", "いった", "いかない"], "ans": 2, "explain": "「ことがあります」前面接 た形（行きます→行った）。" },
+    { "id": "q5", "objs": ["L19-01"], "type": "mcq", "prompt": "「飲みます（喝）」的 た形 是？", "tts": "のんだ。", "options": ["のった", "のんだ", "のいた", "のみた"], "ans": 1, "explain": "み・び・に → んだ。" },
+    { "id": "q6", "objs": ["L17-02", "L18-02", "L19-02"], "type": "self", "prompt": "口說自評：大聲說出「請不要加冰塊」＋「可以刷卡嗎？」＋「我去過北海道」。", "modelJp": "氷を入れないでください。カードで払うことができますか。北海道へ行ったことがあります。", "tts": "こおりをいれないでください。カードではらうことができますか。ほっかいどうへいったことがあります。" }
+  ]
+};
+
+const defaultState = {
+  theme: "light",
+  rate: 1.0,
+  mode: "full",
+  activeTab: "warmup",
+  warmupDone: {},
+  cardsMastered: {},
+  cardFilter: "all",
+  blindMode: true,
+  grammarAns: {},
+  quizAns: {},
+  quizSelf: null,
+  roleplay: false
+};
+
+let state = loadState();
+function loadState() {
+  try {
+    const raw = localStorage.getItem(LESSON_DATA.storageKey);
+    if (!raw) return structuredClone(defaultState);
+    return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+  } catch { return structuredClone(defaultState); }
+}
+function saveState() {
+  try { localStorage.setItem(LESSON_DATA.storageKey, JSON.stringify(state)); } catch {}
+}
+
+// TTS
+let jaVoices = [], selectedVoiceURI = null;
+let shadowTimer = null, shadowRunning = false, shadowPaused = false, shadowIndex = 0;
+
+function initVoices() {
+  const voiceSelect = document.getElementById("voiceSelect");
+  const voiceWarn = document.getElementById("voiceWarn");
+  if (!("speechSynthesis" in window)) {
+    voiceWarn.classList.remove("hidden");
+    voiceSelect.style.display = "none";
+    return;
+  }
+  const all = window.speechSynthesis.getVoices();
+  jaVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith("ja"));
+  if (jaVoices.length === 0) {
+    voiceWarn.classList.remove("hidden");
+    voiceSelect.innerHTML = `<option value="">無 ja-JP 語音</option>`;
+    return;
+  }
+  voiceWarn.classList.add("hidden");
+  const preferred = ["Nanami", "Keita", "Google 日本語", "Kyoko", "Otoya", "Haruka", "Ayumi", "Ichiro"];
+  jaVoices.sort((a, b) => {
+    const ai = preferred.findIndex(p => a.name.includes(p));
+    const bi = preferred.findIndex(p => b.name.includes(p));
+    return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+  });
+  voiceSelect.innerHTML = jaVoices.map(v => `<option value="${v.voiceURI}">${v.name.replace(/Microsoft |Google /g, "").slice(0, 22)}</option>`).join("");
+  if (!selectedVoiceURI || !jaVoices.some(v => v.voiceURI === selectedVoiceURI)) selectedVoiceURI = jaVoices[0].voiceURI;
+  voiceSelect.value = selectedVoiceURI;
+}
+if ("speechSynthesis" in window) { initVoices(); window.speechSynthesis.onvoiceschanged = initVoices; }
+document.getElementById("voiceSelect").addEventListener("change", (e) => { selectedVoiceURI = e.target.value; });
+
+function speak(text, opts = {}) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  document.querySelectorAll(".speak-btn.speaking").forEach(b => b.classList.remove("speaking"));
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "ja-JP";
+  u.rate = opts.rate || state.rate;
+  const v = jaVoices.find(x => x.voiceURI === selectedVoiceURI);
+  if (v) u.voice = v;
+  if (opts.btn) opts.btn.classList.add("speaking");
+  u.onend = () => { if (opts.btn) opts.btn.classList.remove("speaking"); if (opts.onend) opts.onend(); };
+  u.onerror = () => { if (opts.btn) opts.btn.classList.remove("speaking"); if (opts.onend) opts.onend(); };
+  window.speechSynthesis.speak(u);
+}
+
+function bindSpeakButtons(root) {
+  root.querySelectorAll(".speak-btn[data-tts]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      speak(btn.dataset.tts, { btn });
+    });
+  });
+}
+
+// Header & Mode
+function hydrateStaticHeaders() {
+  document.getElementById("brandStamp").textContent = LESSON_DATA.id;
+  document.getElementById("brandTitle").textContent = LESSON_DATA.title;
+  document.getElementById("brandSubtitle").textContent = LESSON_DATA.subtitle;
+  document.getElementById("quickSummary").innerHTML = LESSON_DATA.quickSummary;
+  document.getElementById("tabCardsLabel").innerHTML = `1. ${LESSON_DATA.tabLabels.cards} <span class="tab-badge" id="badge-cards">0/${LESSON_DATA.cards.length}</span>`;
+  document.getElementById("tabGrammarLabel").innerHTML = `2. ${LESSON_DATA.tabLabels.grammar} <span class="tab-badge" id="badge-grammar">0/${LESSON_DATA.grammarDrills.length}</span>`;
+  document.getElementById("tabTrainerLabel").textContent = `3. ${LESSON_DATA.tabLabels.trainer}`;
+  document.getElementById("tabDialogueLabel").textContent = `4. ${LESSON_DATA.tabLabels.dialogue}`;
+  document.getElementById("warmupTitle").textContent = LESSON_DATA.warmupTitle;
+  document.getElementById("warmupSub").textContent = LESSON_DATA.warmupSub;
+  document.getElementById("cardsTitle").textContent = LESSON_DATA.cardsTitle;
+  document.getElementById("cardsSub").textContent = LESSON_DATA.cardsSub;
+  document.getElementById("grammarTitle").textContent = LESSON_DATA.grammarTitle;
+  document.getElementById("grammarSub").innerHTML = LESSON_DATA.grammarSub;
+  document.getElementById("trainerTitle").textContent = LESSON_DATA.trainerTitle;
+  document.getElementById("trainerSub").textContent = LESSON_DATA.trainerSub;
+  document.getElementById("tableLeftTitle").textContent = LESSON_DATA.tableLeftTitle;
+  document.getElementById("tableRightTitle").textContent = LESSON_DATA.tableRightTitle;
+  document.getElementById("trainerBoxTitle").textContent = LESSON_DATA.trainerBoxTitle;
+  document.getElementById("rescueTitle").textContent = LESSON_DATA.rescueTitle;
+  document.getElementById("rescueSub").textContent = LESSON_DATA.rescueSub;
+  document.getElementById("dialogueTitle").textContent = LESSON_DATA.dialogueTitle;
+  document.getElementById("quizTitle").textContent = `${LESSON_DATA.id} 課後小測驗（6 題即時批改）`;
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("themeToggle").textContent = state.theme === "dark" ? "☀️" : "🌙";
+}
+function applySpeed() {
+  document.getElementById("speed075").classList.toggle("active", state.rate === 0.75);
+  document.getElementById("speed100").classList.toggle("active", state.rate === 1.0);
+}
+let quickInterval = null, quickSeconds = 600;
+function applyMode() {
+  const isQuick = state.mode === "quick";
+  document.getElementById("modeFull").classList.toggle("active", !isQuick);
+  document.getElementById("modeQuick").classList.toggle("active", isQuick);
+  document.getElementById("quickBanner").classList.toggle("hidden", !isQuick);
+  if (isQuick && state.cardFilter === "all") {
+    state.cardFilter = "key";
+    renderCardFilters();
+    renderCardGrid();
+  }
+  renderWarmup();
+}
+
+function computeObjectiveStatus() {
+  const status = {};
+  LESSON_DATA.objectives.forEach(obj => {
+    const qs = LESSON_DATA.quiz.filter(q => q.objs.includes(obj));
+    if (qs.length === 0) { status[obj] = "未完成"; return; }
+    const allAnswered = qs.every(q => q.type === "mcq" ? state.quizAns[q.id] !== undefined : state.quizSelf !== null);
+    if (!allAnswered) { status[obj] = "未完成"; return; }
+    const allCorrect = qs.every(q => q.type === "mcq" ? state.quizAns[q.id] === q.ans : state.quizSelf === true);
+    status[obj] = allCorrect ? "強項" : "加強重點";
+  });
+  return status;
+}
+
+function renderProgress() {
+  const wDone = LESSON_DATA.warmup.filter(w => state.warmupDone[w.id]).length;
+  const cDone = LESSON_DATA.cards.filter(c => state.cardsMastered[c.id]).length;
+  const gDone = LESSON_DATA.grammarDrills.filter(g => state.grammarAns[g.id] === g.ans).length;
+  const qDone = LESSON_DATA.quiz.filter(q => q.type === "mcq" ? state.quizAns[q.id] === q.ans : state.quizSelf !== null).length;
+
+  document.getElementById("badge-warmup").textContent = `${wDone}/${LESSON_DATA.warmup.length}`;
+  document.getElementById("badge-cards").textContent = `${cDone}/${LESSON_DATA.cards.length}`;
+  document.getElementById("badge-grammar").textContent = `${gDone}/${LESSON_DATA.grammarDrills.length}`;
+  document.getElementById("badge-quiz").textContent = `${qDone}/${LESSON_DATA.quiz.length}`;
+
+  const total = LESSON_DATA.warmup.length + LESSON_DATA.cards.length + LESSON_DATA.grammarDrills.length + LESSON_DATA.quiz.length;
+  const pct = Math.round(((wDone + cDone + gDone + qDone) / total) * 100);
+  document.getElementById("progressText").textContent = `進度 ${pct}%`;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+
+  const objStatus = computeObjectiveStatus();
+  document.getElementById("objTags").innerHTML = LESSON_DATA.objectives.map(obj => {
+    const cls = objStatus[obj] === "強項" ? "obj-tag done" : "obj-tag";
+    return `<span class="${cls}">${obj}${objStatus[obj] === "強項" ? " ✓" : ""}</span>`;
+  }).join("");
+}
+
+function switchTab(tabId) {
+  stopShadowing();
+  state.activeTab = tabId;
+  saveState();
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `panel-${tabId}`));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+document.getElementById("speed075").addEventListener("click", () => { state.rate = 0.75; saveState(); applySpeed(); });
+document.getElementById("speed100").addEventListener("click", () => { state.rate = 1.0; saveState(); applySpeed(); });
+document.getElementById("modeFull").addEventListener("click", () => { state.mode = "full"; saveState(); applyMode(); });
+document.getElementById("modeQuick").addEventListener("click", () => { state.mode = "quick"; saveState(); applyMode(); });
+document.getElementById("themeToggle").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); });
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (confirm(`確定要重置 ${LESSON_DATA.id} 的所有學習紀錄與測驗答案嗎？`)) {
+    stopShadowing();
+    state = structuredClone(defaultState);
+    saveState();
+    renderAll();
+    switchTab("warmup");
+  }
+});
+
+document.getElementById("timerToggle").addEventListener("click", () => {
+  const btn = document.getElementById("timerToggle");
+  if (quickInterval) { clearInterval(quickInterval); quickInterval = null; btn.textContent = "繼續計時"; return; }
+  btn.textContent = "暫停計時";
+  quickInterval = setInterval(() => {
+    if (quickSeconds <= 0) { clearInterval(quickInterval); quickInterval = null; btn.textContent = "時間到！"; return; }
+    quickSeconds--;
+    document.getElementById("quickTimer").textContent = `${String(Math.floor(quickSeconds/60)).padStart(2,"0")}:${String(quickSeconds%60).padStart(2,"0")}`;
+  }, 1000);
+});
+
+// Tab 0: Warmup
+function renderWarmup() {
+  const grid = document.getElementById("warmupGrid");
+  grid.innerHTML = LESSON_DATA.warmup.map(item => {
+    const done = !!state.warmupDone[item.id];
+    const dim = state.mode === "quick" && !item.quick ? "hidden-in-quick" : "";
+    return `
+      <div class="warmup-item ${done ? "checked" : ""} ${dim}">
+        <div class="warmup-tag">${item.tag}</div>
+        <div class="warmup-right jp">${item.jp}</div>
+        <div class="warmup-romaji">${item.sub}</div>
+        <div style="font-size:0.84rem;color:var(--ink-muted);">${item.tip}</div>
+        <div class="warmup-actions">
+          <button class="speak-btn" data-tts="${item.tts || item.jp}">🔊 聽發音</button>
+          <label class="check-label"><input type="checkbox" ${done ? "checked" : ""} onchange="toggleWarmup('${item.id}', this.checked)"> 已完成跟讀</label>
+        </div>
+      </div>`;
+  }).join("");
+  bindSpeakButtons(grid);
+}
+function toggleWarmup(id, checked) { state.warmupDone[id] = checked; saveState(); renderWarmup(); renderProgress(); }
+
+// Tab 1: Flip Cards & Drill
+function renderCardFilters() {
+  const el = document.getElementById("cardFilters");
+  el.innerHTML = LESSON_DATA.cardFilters.map(f =>
+    `<button class="pill-btn ${state.cardFilter === f.id ? "active" : ""}" data-filter="${f.id}">${f.label}</button>`
+  ).join("");
+  el.querySelectorAll(".pill-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.cardFilter = btn.dataset.filter;
+      saveState();
+      renderCardFilters();
+      renderCardGrid();
+    });
+  });
+}
+document.getElementById("blindToggle").addEventListener("click", () => {
+  state.blindMode = !state.blindMode;
+  saveState();
+  document.getElementById("blindToggle").textContent = `👁 盲讀提示：${state.blindMode ? "開" : "關"}`;
+  renderCardGrid();
+});
+
+function renderCardGrid() {
+  const grid = document.getElementById("cardGrid");
+  const list = LESSON_DATA.cards.filter(c => {
+    if (state.cardFilter === "all") return true;
+    if (state.cardFilter === "key") return c.key;
+    return c.cat === state.cardFilter;
+  });
+  grid.innerHTML = list.map(c => {
+    const mastered = !!state.cardsMastered[c.id];
+    return `
+      <div class="flip-card" data-id="${c.id}">
+        <div class="flip-inner">
+          <div class="flip-face flip-front ${mastered ? "mastered" : ""}">
+            <div class="card-top">
+              <span class="cat-chip ${c.key ? "key" : ""}">${c.key ? "★重點" : c.catLabel}</span>
+              <button class="speak-btn" data-tts="${c.tts || c.jp}" title="聽發音">🔊</button>
+            </div>
+            <div class="fc-word jp">${c.jp}</div>
+            <div class="fc-hint">${state.blindMode ? "點擊翻面核對意思" : c.sub}</div>
+          </div>
+          <div class="flip-face flip-back ${mastered ? "mastered" : ""}">
+            <div class="card-top">
+              <span class="cat-chip">${c.catLabel}</span>
+              <button class="speak-btn" data-tts="${c.tts || c.jp}" title="聽發音">🔊</button>
+            </div>
+            <div>
+              <div class="fc-zh">${c.zh}</div>
+              <div class="fc-sub">${c.sub}</div>
+            </div>
+            <button class="master-btn ${mastered ? "on" : ""}" data-master="${c.id}">${mastered ? "✓ 已熟記" : "標記熟記"}</button>
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+  grid.querySelectorAll(".flip-card").forEach(card => {
+    card.addEventListener("click", (e) => {
+      if (e.target.closest(".speak-btn") || e.target.closest(".master-btn")) return;
+      card.classList.toggle("flipped");
+    });
+  });
+  grid.querySelectorAll(".master-btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.master;
+      state.cardsMastered[id] = !state.cardsMastered[id];
+      saveState();
+      btn.closest(".flip-card").querySelectorAll(".flip-face").forEach(f => f.classList.toggle("mastered", state.cardsMastered[id]));
+      btn.classList.toggle("on", state.cardsMastered[id]);
+      btn.textContent = state.cardsMastered[id] ? "✓ 已熟記" : "標記熟記";
+      renderProgress();
+    });
+  });
+  bindSpeakButtons(grid);
+}
+
+let cDrill = { items: [], idx: 0, score: 0, answered: false };
+function startCardDrill() {
+  cDrill = { items: [...LESSON_DATA.cards].sort(() => Math.random() - 0.5).slice(0, 5), idx: 0, score: 0, answered: false };
+  renderCardDrill();
+}
+function renderCardDrill() {
+  const box = document.getElementById("cardDrillBox");
+  if (cDrill.idx >= cDrill.items.length) {
+    box.innerHTML = `<div style="font-size:1.1rem;font-weight:800;color:var(--indigo);">快篩完成！得分：${cDrill.score} / 5</div>
+      <p style="font-size:0.86rem;color:var(--ink-muted);margin:6px 0 12px;">多練習幾輪，讓反應速度加快到 2 秒內！</p>
+      <button class="btn btn-primary btn-sm" onclick="startCardDrill()">🎲 再測 5 題</button>`;
+    return;
+  }
+  const cur = cDrill.items[cDrill.idx];
+  const distractors = LESSON_DATA.cards.filter(x => x.id !== cur.id).sort(() => Math.random() - 0.5).slice(0, 3);
+  const options = [cur, ...distractors].sort(() => Math.random() - 0.5);
+  box.innerHTML = `
+    <div style="font-size:0.8rem;color:var(--ink-muted);font-weight:700;margin-bottom:6px;">第 ${cDrill.idx + 1} / 5 題 ｜ 目前得分 ${cDrill.score}</div>
+    <div class="drill-prompt jp"><span>${cur.jp}</span><button class="speak-btn" data-tts="${cur.tts || cur.jp}">🔊 聽音提示</button></div>
+    <div class="choice-grid">${options.map(o => `<button class="choice-btn" data-id="${o.id}">${o.zh}</button>`).join("")}</div>
+    <div class="feedback" id="cDrillFb"></div>`;
+  bindSpeakButtons(box);
+  box.querySelectorAll(".choice-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (cDrill.answered) return;
+      cDrill.answered = true;
+      const ok = btn.dataset.id === cur.id;
+      if (ok) cDrill.score++;
+      box.querySelectorAll(".choice-btn").forEach(b => { b.disabled = true; if (b.dataset.id === cur.id) b.classList.add("correct"); });
+      if (!ok) btn.classList.add("wrong");
+      const fb = document.getElementById("cDrillFb");
+      fb.className = `feedback show ${ok ? "ok" : "err"}`;
+      fb.innerHTML = `${ok ? "✓ 答對了！" : "✗ 正解：" + cur.zh}（${cur.sub}） <button class="btn btn-outline btn-sm" style="margin-left:8px;" onclick="nextCardDrill()">下一題 →</button>`;
+    });
+  });
+}
+function nextCardDrill() { cDrill.idx++; cDrill.answered = false; renderCardDrill(); }
+
+// Tab 2: Grammar Rules & Drills
+function renderRules() {
+  const el = document.getElementById("ruleGrid");
+  el.innerHTML = LESSON_DATA.rules.map(r => `
+    <div class="rule-card">
+      <span class="rule-badge ${r.exc ? "exc" : ""}">${r.badge}</span>
+      <div style="font-size:0.86rem;font-weight:700;margin-bottom:4px;">${r.formula}</div>
+      <div class="jp" style="font-size:1rem;font-weight:800;margin-bottom:2px;">${r.ex}</div>
+      <div style="font-size:0.8rem;color:var(--ink-muted);margin-bottom:6px;">${r.zh}</div>
+      <button class="speak-btn" data-tts="${r.tts}">🔊 聽例句</button>
+    </div>`).join("");
+  bindSpeakButtons(el);
+}
+function renderGrammarDrills() {
+  const el = document.getElementById("grammarDrills");
+  el.innerHTML = LESSON_DATA.grammarDrills.map((g, i) => {
+    const picked = state.grammarAns[g.id];
+    const isOk = picked === g.ans;
+    return `
+      <div class="grammar-item">
+        <div style="font-size:0.74rem;color:var(--ink-muted);font-weight:700;">第 ${i + 1} 題 · <span class="obj-tag">${g.obj}</span></div>
+        <div class="grammar-sentence jp">${g.before}<span class="blank-slot ${picked ? (isOk ? "ok" : "err") : ""}">${picked || "＿"}</span>${g.after}</div>
+        <div style="font-size:0.84rem;color:var(--ink-muted);">${g.zh}</div>
+        <div class="chip-row">
+          ${g.options.map(opt => {
+            let cls = "chip-opt";
+            if (picked === opt) cls += isOk ? " correct" : " wrong";
+            else if (picked && opt === g.ans) cls += " correct";
+            return `<button class="${cls}" onclick="pickGrammar('${g.id}','${opt.replace(/'/g, "\\'")}')">${opt}</button>`;
+          }).join("")}
+          <button class="speak-btn" data-tts="${g.fullTts}">🔊 聽完整句</button>
+        </div>
+        ${picked ? `<div class="feedback show ${isOk ? "ok" : "err"}">${isOk ? "✓ 正確！" : "✗ 正解是「" + g.ans + "」。"}${g.note}</div>` : ""}
+      </div>`;
+  }).join("");
+  bindSpeakButtons(el);
+}
+function pickGrammar(id, opt) {
+  state.grammarAns[id] = opt;
+  saveState();
+  renderGrammarDrills();
+  renderProgress();
+  const item = LESSON_DATA.grammarDrills.find(x => x.id === id);
+  if (item) speak(item.fullTts);
+}
+
+// Tab 3: Reference Tables & Dual-Mode Trainer
+function renderRefTables() {
+  const fill = (selector, rows) => {
+    const tb = document.querySelector(selector + " tbody");
+    tb.innerHTML = rows.map(r => `
+      <tr class="${r.hl ? "highlight" : ""}">
+        <td class="jp">${r.label}${r.hl ? '<span class="star-tag">★</span>' : ""}</td>
+        <td class="jp">${r.val}</td>
+        <td><button class="speak-btn" data-tts="${r.tts}">🔊</button></td>
+      </tr>`).join("");
+    bindSpeakButtons(tb);
+  };
+  fill("#tableLeft", LESSON_DATA.tableLeft);
+  fill("#tableRight", LESSON_DATA.tableRight);
+}
+
+let tMode = "read", tIdx = 0, tRevealed = false, tListenAns = null, tOptions = [];
+function nextTrainerItem() {
+  tIdx = Math.floor(Math.random() * LESSON_DATA.trainerItems.length);
+  tRevealed = false;
+  tListenAns = null;
+  const cur = LESSON_DATA.trainerItems[tIdx];
+  const others = LESSON_DATA.trainerItems.filter((_, i) => i !== tIdx).sort(() => Math.random() - 0.5).slice(0, 3);
+  tOptions = [cur, ...others].sort(() => Math.random() - 0.5);
+  renderTrainer();
+  if (tMode === "listen") speak(cur.tts);
+}
+function renderTrainer() {
+  const box = document.getElementById("trainerBox");
+  const cur = LESSON_DATA.trainerItems[tIdx];
+  if (tMode === "read") {
+    box.innerHTML = `
+      <div style="font-size:0.84rem;color:var(--ink-muted);font-weight:700;">先試著大聲唸出對應日文，再點擊顯示答案：</div>
+      <div class="trainer-display jp">${cur.prompt}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+        <button class="btn btn-primary btn-sm" onclick="revealTrainer()">${tRevealed ? "已顯示答案" : "顯示答案＋發音"}</button>
+        <button class="speak-btn" data-tts="${cur.tts}">🔊 聽發音</button>
+      </div>
+      ${tRevealed ? `<div class="feedback show ok" style="text-align:center;font-size:1.1rem;margin-top:12px;"><span class="jp">${cur.answer}</span><br><span style="font-size:0.84rem;color:var(--ink-muted);">${cur.zh}</span></div>` : ""}`;
+  } else {
+    box.innerHTML = `
+      <div style="font-size:0.84rem;color:var(--ink-muted);font-weight:700;">聽音辨識：點擊喇叭，選出正確項目！</div>
+      <div style="text-align:center;margin:14px 0;"><button class="btn btn-accent" data-tts="${cur.tts}">🔊 播放日語（${state.rate}×）</button></div>
+      <div class="choice-grid">
+        ${tOptions.map(o => {
+          let cls = "choice-btn";
+          if (tListenAns !== null) {
+            if (o.prompt === cur.prompt) cls += " correct";
+            else if (o.prompt === tListenAns) cls += " wrong";
+          }
+          return `<button class="${cls}" ${tListenAns !== null ? "disabled" : ""} onclick="pickListenTrainer('${o.prompt.replace(/'/g, "\\'")}')">${o.zh}</button>`;
+        }).join("")}
+      </div>
+      ${tListenAns !== null ? `<div class="feedback show ${tListenAns === cur.prompt ? "ok" : "err"}">${tListenAns === cur.prompt ? "✓ 聽懂了！" : "✗ 正解：" + cur.zh}（<span class="jp">${cur.answer}</span>）</div>` : ""}`;
+  }
+  bindSpeakButtons(box);
+}
+function revealTrainer() { tRevealed = true; renderTrainer(); speak(LESSON_DATA.trainerItems[tIdx].tts); }
+function pickListenTrainer(val) { tListenAns = val; renderTrainer(); }
+
+document.getElementById("tModeRead").addEventListener("click", () => {
+  tMode = "read";
+  document.getElementById("tModeRead").classList.add("active");
+  document.getElementById("tModeListen").classList.remove("active");
+  nextTrainerItem();
+});
+document.getElementById("tModeListen").addEventListener("click", () => {
+  tMode = "listen";
+  document.getElementById("tModeListen").classList.add("active");
+  document.getElementById("tModeRead").classList.remove("active");
+  nextTrainerItem();
+});
+document.getElementById("newTrainerBtn").addEventListener("click", nextTrainerItem);
+
+// Tab 4: Rescue Phrases & Dialogue + Shadowing
+function renderRescue() {
+  const el = document.getElementById("rescueGrid");
+  el.innerHTML = LESSON_DATA.rescue.map(r => `
+    <div class="rescue-card">
+      <div><div class="jp" style="font-size:0.96rem;font-weight:800;">${r.jp}</div><div style="font-size:0.8rem;color:var(--ink-muted);">${r.zh}</div></div>
+      <button class="speak-btn" data-tts="${r.tts}">🔊</button>
+    </div>`).join("");
+  bindSpeakButtons(el);
+}
+function renderDialogue() {
+  const el = document.getElementById("dialogueList");
+  el.innerHTML = LESSON_DATA.dialogue.map((line, i) => {
+    const blur = state.roleplay && line.role === "you";
+    return `
+      <div class="dlg-line" id="dlg-${i}">
+        <span class="dlg-speaker ${line.role}">${line.speaker}</span>
+        <div class="dlg-body">
+          <div class="dlg-jp jp ${blur ? "blurred" : ""}" onclick="this.classList.toggle('revealed')">${line.display}</div>
+          <div class="dlg-zh">${line.zh}</div>
+          ${blur ? `<div class="roleplay-tip">輪到你了！看中文說出口後，點擊日文區顯示答案</div>` : ""}
+        </div>
+        <button class="speak-btn" data-tts="${line.tts}">🔊</button>
+      </div>`;
+  }).join("");
+  bindSpeakButtons(el);
+}
+document.getElementById("roleplayToggle").addEventListener("click", () => {
+  state.roleplay = !state.roleplay; saveState();
+  document.getElementById("roleplayToggle").classList.toggle("active", state.roleplay);
+  document.getElementById("roleplayToggle").textContent = `🎭 角色扮演：${state.roleplay ? "開" : "關"}`;
+  renderDialogue();
+});
+
+function setShadowButtons(running, paused) {
+  document.getElementById("shadowStartBtn").disabled = running && !paused;
+  document.getElementById("shadowPauseBtn").disabled = !running;
+  document.getElementById("shadowPauseBtn").textContent = paused ? "▶ 繼續" : "⏸ 暫停";
+  document.getElementById("shadowStopBtn").disabled = !running;
+}
+function highlightDlg(idx) {
+  document.querySelectorAll(".dlg-line").forEach((el, i) => el.classList.toggle("active-line", i === idx));
+  const target = document.getElementById(`dlg-${idx}`);
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function runShadowStep() {
+  if (!shadowRunning || shadowPaused) return;
+  if (shadowIndex >= LESSON_DATA.dialogue.length) {
+    stopShadowing();
+    document.getElementById("shadowStatus").textContent = "✓ 跟讀完成！做得很好！";
+    return;
+  }
+  const line = LESSON_DATA.dialogue[shadowIndex];
+  highlightDlg(shadowIndex);
+  const barWrap = document.getElementById("shadowBarWrap"), bar = document.getElementById("shadowBar");
+  barWrap.classList.remove("show"); bar.style.width = "0%";
+  document.getElementById("shadowStatus").textContent = `▶ 第 ${shadowIndex + 1}/${LESSON_DATA.dialogue.length} 句（${line.speaker}）播放中…`;
+  speak(line.tts, {
+    onend: () => {
+      if (!shadowRunning || shadowPaused) return;
+      const gapMs = Math.max(2200, Math.min(6000, line.tts.length * 130));
+      const startTime = Date.now();
+      barWrap.classList.add("show");
+      document.getElementById("shadowStatus").textContent = `🎤 輪到你跟讀！（${(gapMs / 1000).toFixed(1)} 秒後下一句）`;
+      clearInterval(shadowTimer);
+      shadowTimer = setInterval(() => {
+        if (!shadowRunning || shadowPaused) return;
+        const pct = Math.min(100, ((Date.now() - startTime) / gapMs) * 100);
+        bar.style.width = `${pct}%`;
+        if (pct >= 100) { clearInterval(shadowTimer); shadowIndex++; runShadowStep(); }
+      }, 80);
+    }
+  });
+}
+function stopShadowing() {
+  shadowRunning = false; shadowPaused = false; clearInterval(shadowTimer);
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  document.querySelectorAll(".dlg-line.active-line").forEach(el => el.classList.remove("active-line"));
+  document.getElementById("shadowBarWrap").classList.remove("show");
+  document.getElementById("shadowStatus").textContent = "準備就緒（每句播完會留時間讓你開口跟讀）";
+  setShadowButtons(false, false);
+}
+document.getElementById("shadowStartBtn").addEventListener("click", () => {
+  if (shadowPaused) { shadowPaused = false; setShadowButtons(true, false); runShadowStep(); return; }
+  shadowRunning = true; shadowPaused = false; shadowIndex = 0; setShadowButtons(true, false); runShadowStep();
+});
+document.getElementById("shadowPauseBtn").addEventListener("click", () => {
+  if (!shadowRunning) return;
+  shadowPaused = !shadowPaused; clearInterval(shadowTimer);
+  if (shadowPaused && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  setShadowButtons(true, shadowPaused);
+  document.getElementById("shadowStatus").textContent = shadowPaused ? "⏸ 已暫停，按「繼續」從目前這句接續" : "▶ 繼續跟讀…";
+  if (!shadowPaused) runShadowStep();
+});
+document.getElementById("shadowStopBtn").addEventListener("click", stopShadowing);
+
+// Tab 5: Quiz & Copy
+function renderQuiz() {
+  const el = document.getElementById("quizList");
+  el.innerHTML = LESSON_DATA.quiz.map((q, idx) => {
+    const tags = q.objs.map(o => `<span class="obj-tag">${o}</span>`).join(" ");
+    if (q.type === "mcq") {
+      const picked = state.quizAns[q.id];
+      const isOk = picked === q.ans;
+      return `
+        <div class="quiz-q">
+          <div class="quiz-header"><span class="quiz-title">Q${idx + 1}. ${q.prompt}</span><div>${tags}</div></div>
+          ${q.tts ? `<div style="margin-bottom:8px;"><button class="speak-btn" data-tts="${q.tts}">🔊 聽題目／發音</button></div>` : ""}
+          <div class="choice-grid">
+            ${q.options.map((opt, oi) => {
+              let cls = "choice-btn";
+              if (picked !== undefined) { if (oi === q.ans) cls += " correct"; else if (oi === picked) cls += " wrong"; }
+              return `<button class="${cls}" ${picked !== undefined ? "disabled" : ""} onclick="answerQuiz('${q.id}', ${oi})">${opt}</button>`;
+            }).join("")}
+          </div>
+          ${picked !== undefined ? `<div class="feedback show ${isOk ? "ok" : "err"}">${isOk ? "✓ 答對了！" : "✗ 再記一下："} ${q.explain}</div>` : ""}
+        </div>`;
+    } else {
+      return `
+        <div class="quiz-q">
+          <div class="quiz-header"><span class="quiz-title">Q${idx + 1}. ${q.prompt}</span><div>${tags}</div></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;">
+            <button class="speak-btn" data-tts="${q.tts}">🔊 聽示範解答</button>
+            <span class="jp" style="font-size:0.9rem;color:var(--ink-muted);">示範：${q.modelJp}</span>
+          </div>
+          <div class="chip-row">
+            <button class="btn ${state.quizSelf === true ? "btn-matcha" : "btn-outline"} btn-sm" onclick="rateQuizSelf(true)">✓ 我能流暢說出</button>
+            <button class="btn ${state.quizSelf === false ? "btn-accent" : "btn-outline"} btn-sm" onclick="rateQuizSelf(false)">↻ 還需要多練習</button>
+          </div>
+        </div>`;
+    }
+  }).join("");
+  bindSpeakButtons(el);
+  renderQuizSummary();
+}
+function answerQuiz(id, oi) { state.quizAns[id] = oi; saveState(); renderQuiz(); renderProgress(); }
+function rateQuizSelf(ok) { state.quizSelf = ok; saveState(); renderQuiz(); renderProgress(); }
+document.getElementById("retryQuizBtn").addEventListener("click", () => { state.quizAns = {}; state.quizSelf = null; saveState(); renderQuiz(); renderProgress(); });
+
+function buildResultText() {
+  const status = computeObjectiveStatus();
+  let correct = 0;
+  const lines = LESSON_DATA.quiz.map((q, i) => {
+    if (q.type === "mcq") {
+      const ok = state.quizAns[q.id] === q.ans;
+      if (ok) correct++;
+      return `Q${i + 1} (${q.objs.join("/")}): ${state.quizAns[q.id] === undefined ? "未作答" : (ok ? "✓ 正確" : "✗ 錯誤")}`;
+    }
+    if (state.quizSelf === true) correct++;
+    return `Q${i + 1} (${q.objs.join("/")}): ${state.quizSelf === null ? "未評分" : (state.quizSelf ? "✓ 流暢說出" : "↻ 需多練")}`;
+  });
+  const cDone = LESSON_DATA.cards.filter(c => state.cardsMastered[c.id]).length;
+  return `${LESSON_DATA.id} 課後測驗結果（${correct}/6 通過）
+閃卡已熟記：${cDone}/${LESSON_DATA.cards.length}
+${lines.join("\n")}
+
+建議更新 dashboard.md：
+${LESSON_DATA.objectives.map(o => `- ${o}: ${status[o]}`).join("\n")}
+
+請幫我更新 dashboard.md！`;
+}
+
+function renderQuizSummary() {
+  const sum = document.getElementById("quizSummary");
+  const answeredCount = LESSON_DATA.quiz.filter(q => q.type === "mcq" ? state.quizAns[q.id] !== undefined : state.quizSelf !== null).length;
+  if (answeredCount === 0) { sum.style.display = "none"; return; }
+  const status = computeObjectiveStatus();
+  let correct = 0;
+  LESSON_DATA.quiz.forEach(q => {
+    if (q.type === "mcq" && state.quizAns[q.id] === q.ans) correct++;
+    if (q.type === "self" && state.quizSelf === true) correct++;
+  });
+  sum.style.display = "block";
+  sum.innerHTML = `
+    <div style="font-size:1.15rem;font-weight:800;">測驗總結：${correct} / 6 通過（已作答 ${answeredCount}/6）</div>
+    <div class="obj-result-grid">
+      ${LESSON_DATA.objectives.map(o => {
+        const s = status[o];
+        const cls = s === "強項" ? "strength" : (s === "加強重點" ? "focus" : "pending");
+        return `<div class="obj-result-card"><span>${o}</span><span class="status-pill ${cls}">${s}</span></div>`;
+      }).join("")}
+    </div>
+    <button class="btn btn-primary" onclick="copyReport()">📋 複製測驗結果貼給 Antigravity</button>
+    <span id="copyMsg" style="margin-left:8px;font-size:0.84rem;font-weight:700;color:var(--matcha);"></span>
+    <textarea class="copy-box" id="reportTextarea" readonly>${buildResultText()}</textarea>`;
+}
+function copyReport() {
+  const ta = document.getElementById("reportTextarea"), msg = document.getElementById("copyMsg");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(ta.value).then(() => { msg.textContent = "✓ 已複製！直接貼回對話即可。"; }).catch(() => fallbackCopy(ta, msg));
+  } else fallbackCopy(ta, msg);
+}
+function fallbackCopy(ta, msg) {
+  ta.focus(); ta.select();
+  try { document.execCommand("copy"); msg.textContent = "✓ 已複製！直接貼回對話即可。"; }
+  catch { msg.textContent = "請手動全選下方文字複製。"; }
+}
+
+function renderAll() {
+  hydrateStaticHeaders();
+  applyTheme(); applySpeed();
+  document.getElementById("blindToggle").textContent = `👁 盲讀提示：${state.blindMode ? "開" : "關"}`;
+  document.getElementById("roleplayToggle").classList.toggle("active", state.roleplay);
+  document.getElementById("roleplayToggle").textContent = `🎭 角色扮演：${state.roleplay ? "開" : "關"}`;
+  renderWarmup(); renderCardFilters(); renderCardGrid(); startCardDrill();
+  renderRules(); renderGrammarDrills(); renderRefTables(); nextTrainerItem();
+  renderRescue(); renderDialogue(); renderQuiz(); applyMode(); renderProgress();
+  switchTab(state.activeTab || "warmup");
+}
+renderAll();
+</script>
+</body>
+</html>
