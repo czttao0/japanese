@@ -6,206 +6,241 @@
 <title>T11 — 過去形容詞・最高級與願望目的｜互動日語課</title>
 <style>
   :root {
-    --bg: #FAF6F0;
-    --bg-pattern: rgba(44, 74, 112, 0.035);
-    --surface: #FFFFFF;
-    --surface-soft: #F3EDE3;
-    --ink: #262422;
-    --ink-muted: #665F57;
-    --border: #E2D9CC;
-    --indigo: #2C4A70;
-    --indigo-soft: #E8EEF5;
-    --vermilion: #C84B31;
-    --vermilion-soft: #FCEBE7;
-    --matcha: #3F704D;
-    --matcha-soft: #E6F2EA;
-    --amber: #B07219;
-    --amber-soft: #FDF3E1;
-    --shadow: 0 4px 16px rgba(38, 36, 34, 0.06);
-    --radius: 14px;
-    --radius-sm: 10px;
+    --bg: #F7F2EA;
+    --bg-dot: rgba(52, 42, 36, 0.045);
+    --surface: #FFFDF9;
+    --surface-soft: #EFE7DC;
+    --surface-elev: #FFFFFF;
+    --ink: #342A24;
+    --ink-muted: #75685E;
+    --border: #E2D7C8;
+    --primary: #B85D3B;
+    --primary-soft: #F9EAE4;
+    --secondary: #5E7153;
+    --secondary-soft: #E9EFE6;
+    --ochre: #B8863B;
+    --ochre-soft: #FBF1DF;
+    --shadow: 0 6px 20px rgba(52, 42, 36, 0.06);
+    --shadow-lg: 0 12px 32px rgba(52, 42, 36, 0.11);
+    --radius: 16px;
+    --radius-sm: 11px;
+    --font-serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif TC", "PMingLiU", Georgia, serif;
     --font-sans: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
     --font-jp: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", "Microsoft JhengHei", sans-serif;
   }
 
   [data-theme="dark"] {
-    --bg: #1B1917;
-    --bg-pattern: rgba(250, 246, 240, 0.03);
-    --surface: #25221F;
-    --surface-soft: #2E2A26;
-    --ink: #F2ECE4;
-    --ink-muted: #B0A69A;
-    --border: #3D3731;
-    --indigo: #7FA4D4;
-    --indigo-soft: #243040;
-    --vermilion: #E57A61;
-    --vermilion-soft: #3D2520;
-    --matcha: #6EB482;
-    --matcha-soft: #1F3326;
-    --amber: #E0A84B;
-    --amber-soft: #382D19;
-    --shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+    --bg: #1B1613;
+    --bg-dot: rgba(243, 236, 226, 0.035);
+    --surface: #251F1B;
+    --surface-soft: #302823;
+    --surface-elev: #2B2420;
+    --ink: #F3ECE2;
+    --ink-muted: #B5A89B;
+    --border: #423730;
+    --primary: #D97D5B;
+    --primary-soft: #3D241B;
+    --secondary: #8BA880;
+    --secondary-soft: #212E1F;
+    --ochre: #DEB065;
+    --ochre-soft: #362B19;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   body {
     font-family: var(--font-sans);
     background-color: var(--bg);
-    background-image: radial-gradient(var(--bg-pattern) 1px, transparent 1px);
-    background-size: 20px 20px;
+    background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+    background-size: 22px 22px;
     color: var(--ink);
     line-height: 1.65;
     min-height: 100vh;
-    padding-bottom: 64px;
+    padding-bottom: 72px;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
-
   .jp { font-family: var(--font-jp); }
-  .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  .container { max-width: 980px; margin: 0 auto; padding: 0 18px; }
 
   header.app-header {
-    background: var(--surface);
-    border-bottom: 2px solid var(--border);
-    box-shadow: var(--shadow);
-    position: sticky;
-    top: 0;
-    z-index: 50;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid var(--border);
+    position: sticky; top: 0; z-index: 60;
   }
-  .header-inner { max-width: 960px; margin: 0 auto; padding: 14px 16px 12px; }
-  .header-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand-stamp {
-    background: var(--vermilion); color: #FFF; font-weight: 800; font-size: 0.9rem;
-    padding: 5px 10px; border-radius: 8px; letter-spacing: 0.05em; flex-shrink: 0;
+  .header-inner {
+    max-width: 980px; margin: 0 auto; padding: 10px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .brand h1 { font-size: 1.15rem; font-weight: 800; color: var(--ink); line-height: 1.25; }
-  .brand p { font-size: 0.78rem; color: var(--ink-muted); }
+  .header-left { display: flex; align-items: center; gap: 10px; }
+  .back-link {
+    text-decoration: none; font-size: 0.78rem; font-weight: 700; color: var(--ink-muted);
+    padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-soft);
+  }
+  .back-link:hover { border-color: var(--primary); color: var(--primary); }
+  .header-brand { font-family: var(--font-serif); font-size: 0.96rem; font-weight: 700; }
   .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
   .pill-btn, .icon-btn, .voice-select {
-    font-family: inherit; font-size: 0.8rem; font-weight: 600;
+    font-family: inherit; font-size: 0.78rem; font-weight: 600;
     border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink);
-    padding: 6px 10px; border-radius: 999px; cursor: pointer;
-    transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
   }
-  .pill-btn:hover, .icon-btn:hover { border-color: var(--indigo); color: var(--indigo); }
-  .pill-btn.active { background: var(--indigo); border-color: var(--indigo); color: #FFF; }
-  [data-theme="dark"] .pill-btn.active { color: #1B1917; }
-  .voice-select { max-width: 150px; padding-right: 8px; }
+  .pill-btn:hover, .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .pill-btn.active { background: var(--primary); border-color: var(--primary); color: #FFFDF9; }
+  [data-theme="dark"] .pill-btn.active { color: #1B1613; }
+  .voice-select { max-width: 140px; }
 
-  .header-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
-  .obj-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .hero {
+    position: relative; margin-top: 18px; border-radius: 20px; overflow: hidden; min-height: 225px;
+    box-shadow: var(--shadow-lg); border: 1px solid var(--border); display: flex; align-items: flex-end; background: #342A24;
+  }
+  .hero img.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(95deg, rgba(36, 26, 21, 0.88) 0%, rgba(36, 26, 21, 0.56) 55%, rgba(36, 26, 21, 0.2) 100%);
+  }
+  .hero-content { position: relative; z-index: 2; padding: 26px 28px; width: 100%; color: #F7F2EA; }
+  .hero-top-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .hanko-stamp {
+    background: #B85D3B; color: #FFFDF9; font-family: var(--font-serif); font-weight: 800; font-size: 0.88rem;
+    padding: 4px 12px; border-radius: 6px; letter-spacing: 0.08em; border: 1.5px solid rgba(255, 253, 249, 0.35);
+  }
+  .hero-kicker { font-size: 0.78rem; letter-spacing: 0.06em; color: #E8D9C5; font-weight: 600; }
+  .hero h1 {
+    font-family: var(--font-serif); font-size: clamp(1.4rem, 3vw, 1.98rem); font-weight: 700;
+    line-height: 1.25; margin-bottom: 6px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+  .hero p.hero-sub { font-size: 0.88rem; color: #EDE2D3; max-width: 620px; margin-bottom: 14px; }
+  .hero-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .obj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .obj-tag {
-    font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px;
-    background: var(--indigo-soft); color: var(--indigo); border: 1px solid transparent;
+    font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: var(--secondary-soft); color: var(--secondary); border: 1px solid transparent;
   }
-  .obj-tag.done { background: var(--matcha-soft); color: var(--matcha); border-color: var(--matcha); }
-  .progress-wrap { display: flex; align-items: center; gap: 8px; min-width: 180px; font-size: 0.78rem; color: var(--ink-muted); font-weight: 600; }
-  .progress-bar { flex: 1; height: 8px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
-  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--indigo), var(--matcha)); transition: width 0.3s ease; }
-
-  nav.tab-bar { display: flex; gap: 6px; overflow-x: auto; padding: 16px 0 6px; scrollbar-width: thin; }
-  .tab-btn {
-    font-family: inherit; font-size: 0.86rem; font-weight: 700; padding: 9px 14px; border-radius: 12px;
-    border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted);
-    cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
-    display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-  }
-  .tab-btn:hover { color: var(--indigo); border-color: var(--indigo); }
-  .tab-btn.active { background: var(--indigo); color: #FFF; border-color: var(--indigo); box-shadow: var(--shadow); }
-  [data-theme="dark"] .tab-btn.active { color: #1B1917; }
-  .tab-badge { font-size: 0.7rem; padding: 1px 6px; border-radius: 999px; background: rgba(255,255,255,0.22); }
-  .tab-btn:not(.active) .tab-badge { background: var(--surface-soft); color: var(--ink-muted); }
+  .hero .obj-tag { background: rgba(247, 242, 234, 0.16); color: #F7F2EA; border-color: rgba(247, 242, 234, 0.32); }
+  .obj-tag.done, .hero .obj-tag.done { background: var(--secondary); color: #FFFDF9; border-color: var(--secondary); }
+  .hero-progress { display: flex; align-items: center; gap: 10px; min-width: 205px; font-size: 0.8rem; font-weight: 700; color: #F7F2EA; }
+  .progress-bar { flex: 1; height: 8px; background: rgba(247, 242, 234, 0.25); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #D97D5B, #A4BF97); transition: width 0.35s ease; }
 
   .notice {
-    border-radius: var(--radius-sm); padding: 10px 14px; font-size: 0.85rem; margin-top: 12px;
+    border-radius: var(--radius-sm); padding: 11px 15px; font-size: 0.85rem; margin-top: 14px;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .notice.warn { background: var(--amber-soft); border: 1px solid var(--amber); color: var(--ink); }
-  .notice.quick { background: var(--vermilion-soft); border: 1px solid var(--vermilion); color: var(--ink); }
+  .notice.warn { background: var(--ochre-soft); border: 1px solid var(--ochre); }
+  .notice.quick { background: var(--primary-soft); border: 1px solid var(--primary); }
   .notice.hidden { display: none; }
   .timer-display {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; font-size: 0.95rem;
     background: var(--surface); padding: 3px 10px; border-radius: 8px; border: 1px solid var(--border);
   }
 
-  .panel { display: none; margin-top: 12px; }
-  .panel.active { display: block; animation: fadeIn 0.2s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  nav.tab-bar { display: flex; gap: 8px; overflow-x: auto; padding: 18px 0 8px; scrollbar-width: thin; }
+  .tab-btn {
+    font-family: inherit; font-size: 0.86rem; font-weight: 700; padding: 10px 15px; border-radius: 12px;
+    border: 1.5px solid var(--border); background: var(--surface); color: var(--ink-muted);
+    cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(52, 42, 36, 0.04);
+  }
+  .tab-btn:hover { color: var(--primary); border-color: var(--primary); }
+  .tab-btn.active { background: var(--primary); color: #FFFDF9; border-color: var(--primary); box-shadow: var(--shadow); }
+  [data-theme="dark"] .tab-btn.active { color: #1B1613; }
+  .tab-badge { font-size: 0.7rem; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.24); }
+  .tab-btn:not(.active) .tab-badge { background: var(--surface-soft); color: var(--ink-muted); }
+
+  .panel { display: none; margin-top: 10px; }
+  .panel.active { display: block; animation: fadeIn 0.22s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
   .card {
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 16px;
+    padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 18px;
   }
-  .card h2 { font-size: 1.12rem; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-  .card h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 8px; color: var(--indigo); }
-  .card-sub { font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 14px; }
+  .card h2 { font-family: var(--font-serif); font-size: 1.24rem; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .card h3 { font-family: var(--font-serif); font-size: 1.04rem; font-weight: 700; margin-bottom: 8px; color: var(--secondary); }
+  .card-sub { font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 16px; }
 
   .speak-btn {
-    font-family: inherit; border: 1px solid var(--border); background: var(--indigo-soft); color: var(--indigo);
-    border-radius: 999px; padding: 4px 10px; font-size: 0.8rem; font-weight: 700;
+    font-family: inherit; border: 1px solid var(--border); background: var(--secondary-soft); color: var(--secondary);
+    border-radius: 999px; padding: 4px 10px; font-size: 0.78rem; font-weight: 700;
     cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease; flex-shrink: 0;
   }
-  .speak-btn:hover { background: var(--indigo); color: #FFF; }
-  [data-theme="dark"] .speak-btn:hover { color: #1B1917; }
-  .speak-btn.speaking { background: var(--vermilion); border-color: var(--vermilion); color: #FFF; }
+  .speak-btn:hover { background: var(--secondary); color: #FFFDF9; border-color: var(--secondary); }
+  [data-theme="dark"] .speak-btn:hover { color: #1B1613; }
+  .speak-btn.speaking { background: var(--primary); border-color: var(--primary); color: #FFFDF9; }
 
   .btn {
-    font-family: inherit; font-size: 0.88rem; font-weight: 700; border-radius: 10px; padding: 9px 16px;
+    font-family: inherit; font-size: 0.86rem; font-weight: 700; border-radius: 10px; padding: 9px 16px;
     cursor: pointer; border: 1px solid transparent; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease;
   }
-  .btn-primary { background: var(--indigo); color: #FFF; }
-  [data-theme="dark"] .btn-primary { color: #1B1917; }
-  .btn-primary:hover { filter: brightness(1.08); }
-  .btn-accent { background: var(--vermilion); color: #FFF; }
-  .btn-accent:hover { filter: brightness(1.08); }
+  .btn-primary { background: var(--primary); color: #FFFDF9; }
+  [data-theme="dark"] .btn-primary { color: #1B1613; }
+  .btn-secondary { background: var(--secondary); color: #FFFDF9; }
+  [data-theme="dark"] .btn-secondary { color: #1B1613; }
   .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border); }
-  .btn-outline:hover { border-color: var(--indigo); color: var(--indigo); }
-  .btn-matcha { background: var(--matcha); color: #FFF; }
+  .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
   .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
 
-  .warmup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .warmup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
   .warmup-item {
-    border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px;
-    background: var(--surface-soft); display: flex; flex-direction: column; gap: 8px;
+    border: 1px solid var(--border); border-top: 3px solid var(--primary); border-radius: var(--radius-sm);
+    padding: 15px; background: var(--surface-soft); display: flex; flex-direction: column; gap: 8px;
   }
-  .warmup-item.checked { border-color: var(--matcha); background: var(--matcha-soft); }
-  .warmup-tag { font-size: 0.78rem; color: var(--vermilion); font-weight: 700; }
-  .warmup-right { font-size: 1.15rem; font-weight: 800; color: var(--ink); }
-  .warmup-romaji { font-size: 0.82rem; font-weight: 700; color: var(--indigo); }
+  .warmup-item.checked { border-color: var(--secondary); border-top-color: var(--secondary); background: var(--secondary-soft); }
+  .warmup-tag { font-size: 0.78rem; color: var(--primary); font-weight: 700; }
+  .warmup-right { font-size: 1.15rem; font-weight: 800; }
+  .warmup-romaji { font-size: 0.82rem; font-weight: 700; color: var(--secondary); }
   .warmup-actions { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 6px; }
   .check-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer; color: var(--ink-muted); }
-  .check-label input { width: 16px; height: 16px; accent-color: var(--matcha); }
+  .check-label input { width: 16px; height: 16px; accent-color: var(--secondary); }
   .hidden-in-quick { opacity: 0.48; }
 
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
   .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
-  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px; }
-  .flip-card { perspective: 900px; height: 156px; cursor: pointer; }
-  .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.45s cubic-bezier(.22,.61,.36,1); transform-style: preserve-3d; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 14px; }
+  .flip-card { perspective: 900px; height: 252px; cursor: pointer; }
+  .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.48s cubic-bezier(.22,.61,.36,1); transform-style: preserve-3d; }
   .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
   .flip-face {
     position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 12px;
-    display: flex; flex-direction: column; justify-content: space-between; background: var(--surface);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: var(--surface-elev); overflow: hidden; box-shadow: 0 3px 10px rgba(52, 42, 36, 0.05);
   }
-  .flip-front.mastered, .flip-back.mastered { border-color: var(--matcha); }
-  .flip-back { transform: rotateY(180deg); background: var(--surface-soft); }
+  .flip-front.plain-card { border-top: 3px solid var(--secondary); }
+  .flip-front.plain-card.key-card { border-top: 3px solid var(--primary); }
+  .flip-front.mastered, .flip-back.mastered { border-color: var(--secondary); }
+  .flip-back { transform: rotateY(180deg); background: var(--surface-soft); padding: 14px; }
+
+  .card-photo-wrap { position: relative; aspect-ratio: 16 / 10; height: auto; max-height: 136px; width: 100%; overflow: hidden; background: var(--surface-soft); flex-shrink: 0; }
+  .card-photo-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .card-photo-overlay { position: absolute; top: 7px; left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .card-body-pad { padding: 10px 12px 12px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; min-height: 0; }
   .card-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
-  .cat-chip { font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--surface-soft); color: var(--ink-muted); }
-  .cat-chip.key { background: var(--vermilion-soft); color: var(--vermilion); }
-  .fc-word { font-size: 1.15rem; font-weight: 800; text-align: center; color: var(--ink); line-height: 1.3; }
-  .fc-hint { font-size: 0.72rem; color: var(--ink-muted); text-align: center; }
-  .fc-zh { font-size: 0.96rem; font-weight: 800; color: var(--indigo); text-align: center; }
-  .fc-sub { font-size: 0.76rem; color: var(--ink-muted); text-align: center; font-weight: 600; }
+  .cat-chip { font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--surface-soft); color: var(--ink-muted); }
+  .cat-chip.key { background: var(--primary); color: #FFFDF9; }
+  .card-photo-overlay .cat-chip:not(.key) { background: rgba(52, 42, 36, 0.72); color: #FFFDF9; }
+  .fc-word { font-size: 1.12rem; font-weight: 800; text-align: center; margin: auto 0; line-height: 1.3; }
+  .fc-hint { font-size: 0.72rem; color: var(--ink-muted); text-align: center; line-height: 1.35; }
+  .fc-zh { font-size: 0.98rem; font-weight: 800; color: var(--primary); text-align: center; }
+  .fc-sub { font-size: 0.76rem; color: var(--ink-muted); text-align: center; font-weight: 600; margin-top: 4px; }
   .master-btn {
-    font-family: inherit; font-size: 0.72rem; font-weight: 700; border-radius: 6px;
+    font-family: inherit; font-size: 0.74rem; font-weight: 700; border-radius: 999px;
     border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted);
-    padding: 3px 8px; cursor: pointer; align-self: center;
+    padding: 4px 12px; cursor: pointer; align-self: center;
   }
-  .master-btn.on { background: var(--matcha); border-color: var(--matcha); color: #FFF; }
+  .master-btn.on { background: var(--secondary); border-color: var(--secondary); color: #FFFDF9; }
+
+  .rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .rule-card { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-soft); overflow: hidden; display: flex; flex-direction: column; }
+  .rule-card img.rule-img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: contain; background: var(--surface-soft); display: block; border-bottom: 1px solid var(--border); }
+  .rule-card-body { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .rule-badge { display: inline-block; align-self: flex-start; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: var(--secondary); color: #FFFDF9; margin-bottom: 2px; }
+  [data-theme="dark"] .rule-badge { color: #1B1613; }
+  .rule-badge.exc { background: var(--primary); color: #FFFDF9; }
 
   .drill-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; margin-top: 12px; }
   .drill-prompt { font-size: 1.25rem; font-weight: 800; margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -215,104 +250,105 @@
     border: 1.5px solid var(--border); background: var(--surface); color: var(--ink);
     cursor: pointer; text-align: left; transition: all 0.15s ease;
   }
-  .choice-btn:hover:not(:disabled) { border-color: var(--indigo); background: var(--indigo-soft); }
-  .choice-btn.correct { border-color: var(--matcha); background: var(--matcha-soft); color: var(--matcha); }
-  .choice-btn.wrong { border-color: var(--vermilion); background: var(--vermilion-soft); color: var(--vermilion); }
-
+  .choice-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .choice-btn.correct { border-color: var(--secondary); background: var(--secondary-soft); color: var(--secondary); }
+  .choice-btn.wrong { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
   .feedback { margin-top: 10px; font-size: 0.86rem; font-weight: 600; padding: 8px 12px; border-radius: 8px; display: none; }
   .feedback.show { display: block; }
-  .feedback.ok { background: var(--matcha-soft); color: var(--matcha); }
-  .feedback.err { background: var(--vermilion-soft); color: var(--vermilion); }
-
-  .rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
-  .rule-card { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; background: var(--surface-soft); }
-  .rule-badge { display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: var(--indigo); color: #FFF; margin-bottom: 6px; }
-  [data-theme="dark"] .rule-badge { color: #1B1917; }
-  .rule-badge.exc { background: var(--vermilion); color: #FFF; }
+  .feedback.ok { background: var(--secondary-soft); color: var(--secondary); }
+  .feedback.err { background: var(--primary-soft); color: var(--primary); }
 
   .grammar-item { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 10px; background: var(--surface); }
   .grammar-sentence { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
-  .blank-slot { display: inline-block; min-width: 44px; text-align: center; border-bottom: 2.5px solid var(--indigo); color: var(--indigo); padding: 0 6px; margin: 0 3px; }
-  .blank-slot.ok { border-color: var(--matcha); color: var(--matcha); }
-  .blank-slot.err { border-color: var(--vermilion); color: var(--vermilion); }
+  .blank-slot { display: inline-block; min-width: 44px; text-align: center; border-bottom: 2.5px solid var(--primary); color: var(--primary); padding: 0 6px; margin: 0 3px; }
+  .blank-slot.ok { border-color: var(--secondary); color: var(--secondary); }
+  .blank-slot.err { border-color: var(--primary); color: var(--primary); }
   .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
   .chip-opt {
     font-family: var(--font-jp); font-size: 0.92rem; font-weight: 800; padding: 6px 14px; border-radius: 999px;
     border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); cursor: pointer;
   }
-  .chip-opt:hover { border-color: var(--indigo); color: var(--indigo); }
-  .chip-opt.correct { background: var(--matcha); border-color: var(--matcha); color: #FFF; }
-  .chip-opt.wrong { background: var(--vermilion); border-color: var(--vermilion); color: #FFF; }
+  .chip-opt:hover { border-color: var(--primary); color: var(--primary); }
+  .chip-opt.correct { background: var(--secondary); border-color: var(--secondary); color: #FFFDF9; }
+  .chip-opt.wrong { background: var(--primary); border-color: var(--primary); color: #FFFDF9; }
 
-  .ref-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .ref-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
   table.ref-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
   table.ref-table th, table.ref-table td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
   table.ref-table th { color: var(--ink-muted); font-size: 0.78rem; }
-  table.ref-table tr.highlight td { background: var(--vermilion-soft); font-weight: 800; }
-  .star-tag { color: var(--vermilion); font-size: 0.72rem; font-weight: 800; margin-left: 4px; }
-
+  table.ref-table tr.highlight td { background: var(--primary-soft); font-weight: 800; }
+  .star-tag { color: var(--primary); font-size: 0.74rem; font-weight: 800; margin-left: 4px; }
   .trainer-display {
-    font-size: 1.55rem; font-weight: 800; color: var(--indigo); text-align: center; padding: 16px;
-    background: var(--surface); border: 2px dashed var(--border); border-radius: var(--radius-sm); margin: 10px 0;
+    font-family: var(--font-serif); font-size: 1.55rem; font-weight: 700; color: var(--primary);
+    text-align: center; padding: 16px; background: var(--surface); border: 2px dashed var(--border);
+    border-radius: var(--radius-sm); margin: 10px 0;
   }
 
-  .rescue-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
-  .rescue-card {
-    border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px;
-    background: var(--surface-soft); display: flex; justify-content: space-between; align-items: center; gap: 10px;
-  }
+  /* 3-TURN SCENARIO CARDS */
+  .scenario-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .scenario-card { border: 1.5px solid var(--border); border-radius: var(--radius); background: var(--surface-elev); overflow: hidden; box-shadow: 0 3px 12px rgba(52, 42, 36, 0.04); }
+  .scenario-head { background: var(--surface-soft); padding: 11px 16px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .scenario-title { font-family: var(--font-serif); font-size: 0.98rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .scenario-num { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 800; background: var(--secondary); color: #FFFDF9; padding: 2px 8px; border-radius: 999px; }
+  .scenario-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .scenario-turns { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .sc-turn { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; border: 1px solid transparent; background: var(--surface); transition: all 0.2s ease; }
+  .sc-turn.core { background: var(--primary-soft); border-color: var(--primary); }
+  .sc-turn.playing { box-shadow: 0 0 0 2px var(--secondary); }
+  .sc-role { font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; min-width: 72px; text-align: center; flex-shrink: 0; }
+  .sc-role.other { background: var(--secondary-soft); color: var(--secondary); }
+  .sc-role.you { background: var(--primary); color: #FFFDF9; }
+  .sc-body { flex: 1; }
+  .sc-jp { font-size: 1rem; font-weight: 700; }
+  .sc-jp.blurred { filter: blur(6px); user-select: none; cursor: pointer; transition: filter 0.2s ease; }
+  .sc-jp.blurred.revealed { filter: none; user-select: auto; }
+  .sc-zh { font-size: 0.82rem; color: var(--ink-muted); margin-top: 2px; }
+  .sc-prelearn { background: var(--ochre-soft); border-top: 1px dashed var(--ochre); padding: 10px 16px; font-size: 0.82rem; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .prelearn-label { font-weight: 800; color: var(--ochre); flex-shrink: 0; }
+  .prelearn-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; font-size: 0.78rem; }
 
-  .shadow-controls {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px;
-    background: var(--indigo-soft); border-radius: var(--radius-sm); margin-bottom: 14px;
-  }
-  .shadow-status { font-size: 0.84rem; font-weight: 700; color: var(--indigo); flex: 1; min-width: 180px; }
+  .shadow-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; background: var(--secondary-soft); border-radius: var(--radius-sm); margin-bottom: 14px; }
+  .shadow-status { font-size: 0.84rem; font-weight: 700; color: var(--secondary); flex: 1; min-width: 180px; }
   .shadow-bar-wrap { width: 100%; height: 8px; background: var(--surface); border-radius: 999px; overflow: hidden; display: none; }
   .shadow-bar-wrap.show { display: block; }
-  .shadow-bar { height: 100%; width: 0%; background: var(--vermilion); transition: width 0.1s linear; }
+  .shadow-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.1s linear; }
 
-  .dlg-line {
-    border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 10px;
-    background: var(--surface); display: flex; gap: 12px; align-items: flex-start; transition: all 0.2s ease;
-  }
-  .dlg-line.active-line { border-color: var(--vermilion); background: var(--vermilion-soft); box-shadow: var(--shadow); }
+  .dlg-line { border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 10px; background: var(--surface); display: flex; gap: 12px; align-items: flex-start; transition: all 0.2s ease; }
+  .dlg-line.active-line { border-color: var(--primary); background: var(--primary-soft); box-shadow: var(--shadow); }
   .dlg-speaker { font-size: 0.78rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; min-width: 58px; text-align: center; flex-shrink: 0; }
-  .dlg-speaker.staff { background: var(--indigo-soft); color: var(--indigo); }
-  .dlg-speaker.you { background: var(--matcha-soft); color: var(--matcha); }
+  .dlg-speaker.staff { background: var(--secondary-soft); color: var(--secondary); }
+  .dlg-speaker.you { background: var(--primary-soft); color: var(--primary); }
   .dlg-body { flex: 1; }
-  .dlg-jp { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+  .dlg-jp { font-size: 1.05rem; font-weight: 700; }
   .dlg-jp.blurred { filter: blur(6px); user-select: none; cursor: pointer; transition: filter 0.2s ease; }
   .dlg-jp.blurred.revealed { filter: none; user-select: auto; }
   .dlg-zh { font-size: 0.84rem; color: var(--ink-muted); margin-top: 2px; }
-  .roleplay-tip { font-size: 0.74rem; color: var(--matcha); font-weight: 700; margin-top: 2px; }
+  .roleplay-tip { font-size: 0.74rem; color: var(--primary); font-weight: 700; margin-top: 2px; }
 
   .quiz-q { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 15px; margin-bottom: 12px; background: var(--surface); }
   .quiz-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
   .quiz-title { font-size: 0.96rem; font-weight: 800; }
-  .result-summary { border: 2px solid var(--indigo); border-radius: var(--radius); padding: 18px; background: var(--indigo-soft); margin-top: 16px; }
+  .result-summary { border: 2px solid var(--secondary); border-radius: var(--radius); padding: 18px; background: var(--secondary-soft); margin-top: 16px; }
   .obj-result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 8px; margin: 12px 0; }
-  .obj-result-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-    padding: 8px 10px; font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; font-weight: 700;
-  }
+  .obj-result-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
   .status-pill { font-size: 0.72rem; padding: 2px 7px; border-radius: 999px; }
-  .status-pill.strength { background: var(--matcha-soft); color: var(--matcha); }
-  .status-pill.focus { background: var(--vermilion-soft); color: var(--vermilion); }
+  .status-pill.strength { background: var(--secondary-soft); color: var(--secondary); }
+  .status-pill.focus { background: var(--primary-soft); color: var(--primary); }
   .status-pill.pending { background: var(--surface-soft); color: var(--ink-muted); }
-
   textarea.copy-box {
-    width: 100%; min-height: 115px; margin-top: 10px; padding: 10px; border-radius: 8px;
+    width: 100%; min-height: 112px; margin-top: 10px; padding: 10px; border-radius: 8px;
     border: 1px solid var(--border); background: var(--surface); color: var(--ink);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem;
   }
   .step-footer { display: flex; justify-content: space-between; margin-top: 16px; gap: 10px; }
 
   @media (max-width: 640px) {
-    .card-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .flip-card { height: 164px; }
-    .fc-word { font-size: 1rem; }
-    .trainer-display { font-size: 1.3rem; }
-    .dlg-line { flex-direction: column; gap: 6px; }
+    .hero-content { padding: 20px 18px; }
+    .card-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .flip-card { height: 238px; }
+    .card-photo-wrap { max-height: 120px; }
+    .sc-turn, .dlg-line { flex-direction: column; gap: 6px; }
+    .card { padding: 16px; }
   }
 </style>
 </head>
@@ -320,70 +356,72 @@
 
 <header class="app-header">
   <div class="header-inner">
-    <div class="header-top">
-      <div class="brand">
-        <span class="brand-stamp" id="brandStamp"></span>
-        <div>
-          <h1 id="brandTitle"></h1>
-          <p id="brandSubtitle"></p>
-        </div>
-      </div>
-      <div class="header-controls">
-        <button class="pill-btn" id="speed075">🐢 0.75×</button>
-        <button class="pill-btn active" id="speed100">▶ 1.0×</button>
-        <select class="voice-select" id="voiceSelect" title="選擇日語語音"></select>
-        <button class="pill-btn active" id="modeFull">60分完整課</button>
-        <button class="pill-btn" id="modeQuick">⚡10分快速版</button>
-        <button class="icon-btn" id="themeToggle" title="切換淺色／深色模式">🌙</button>
-        <button class="icon-btn" id="resetBtn" title="清除本課紀錄">↺ 重置</button>
-      </div>
+    <div class="header-left">
+      <a class="back-link" href="index.html">← 全部課程</a>
+      <span class="header-brand" id="headerBrand"></span>
     </div>
-    <div class="header-meta">
-      <div class="obj-tags" id="objTags"></div>
-      <div class="progress-wrap">
-        <span id="progressText">進度 0%</span>
-        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-      </div>
+    <div class="header-controls">
+      <button class="pill-btn" id="speed075">🐢 0.75×</button>
+      <button class="pill-btn active" id="speed100">▶ 1.0×</button>
+      <select class="voice-select" id="voiceSelect" title="選擇日語語音"></select>
+      <button class="pill-btn active" id="modeFull">60分完整</button>
+      <button class="pill-btn" id="modeQuick">⚡10分快速</button>
+      <button class="icon-btn" id="themeToggle" title="切換淺色／深色模式">🌙</button>
+      <button class="icon-btn" id="resetBtn" title="清除本課紀錄">↺</button>
     </div>
   </div>
 </header>
 
 <main class="container">
+  <section class="hero">
+    <img class="hero-bg" id="heroImg" src="assets/t01_hero_kyoto_cafe.svg" alt="課程主視覺插畫">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-top-row">
+        <span class="hanko-stamp" id="brandStamp"></span>
+        <span class="hero-kicker" id="brandKicker">Kyoto Terracotta Edition · 離線互動課程</span>
+      </div>
+      <h1 id="brandTitle"></h1>
+      <p class="hero-sub" id="brandSubtitle"></p>
+      <div class="hero-meta">
+        <div class="obj-tags" id="objTags"></div>
+        <div class="hero-progress">
+          <span id="progressText">進度 0%</span>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div id="voiceWarn" class="notice warn hidden">
     <span>⚠️ 偵測到此瀏覽器尚未安裝日語（<code>ja-JP</code>）語音。建議用 <strong>Microsoft Edge</strong> 開啟（內建自然日語語音 Nanami / Keita），其餘互動卡片與測驗仍可正常使用。</span>
   </div>
-
   <div id="quickBanner" class="notice quick hidden">
     <div id="quickSummary"></div>
     <div style="display:flex;align-items:center;gap:6px;">
       <span class="timer-display" id="quickTimer">10:00</span>
-      <button class="btn btn-accent btn-sm" id="timerToggle">開始計時</button>
+      <button class="btn btn-primary btn-sm" id="timerToggle">開始計時</button>
     </div>
   </div>
 
   <nav class="tab-bar" role="tablist">
     <button class="tab-btn active" data-tab="warmup">0. 暖身重點 <span class="tab-badge" id="badge-warmup">0/4</span></button>
-    <button class="tab-btn" data-tab="cards" id="tabCardsLabel">1. 核心詞彙閃卡 <span class="tab-badge" id="badge-cards">0/0</span></button>
+    <button class="tab-btn" data-tab="cards" id="tabCardsLabel">1. 核心閃卡 <span class="tab-badge" id="badge-cards">0/0</span></button>
     <button class="tab-btn" data-tab="grammar" id="tabGrammarLabel">2. 句型練習 <span class="tab-badge" id="badge-grammar">0/6</span></button>
     <button class="tab-btn" data-tab="trainer" id="tabTrainerLabel">3. 速查表與訓練器</button>
-    <button class="tab-btn" data-tab="dialogue" id="tabDialogueLabel">4. 實用句與對話</button>
+    <button class="tab-btn" data-tab="dialogue" id="tabDialogueLabel">4. 情境實用句與對話</button>
     <button class="tab-btn" data-tab="quiz">5. 課後小測驗 <span class="tab-badge" id="badge-quiz">0/6</span></button>
   </nav>
 
-  <!-- TAB 0 -->
   <section class="panel active" id="panel-warmup">
     <div class="card">
       <h2 id="warmupTitle"></h2>
       <p class="card-sub" id="warmupSub"></p>
       <div class="warmup-grid" id="warmupGrid"></div>
-      <div class="step-footer">
-        <span></span>
-        <button class="btn btn-primary" onclick="switchTab('cards')">下一步 →</button>
-      </div>
+      <div class="step-footer"><span></span><button class="btn btn-primary" onclick="switchTab('cards')">下一步 →</button></div>
     </div>
   </section>
 
-  <!-- TAB 1 -->
   <section class="panel" id="panel-cards">
     <div class="card">
       <h2 id="cardsTitle"></h2>
@@ -405,7 +443,6 @@
     </div>
   </section>
 
-  <!-- TAB 2 -->
   <section class="panel" id="panel-grammar">
     <div class="card">
       <h2 id="grammarTitle"></h2>
@@ -423,20 +460,13 @@
     </div>
   </section>
 
-  <!-- TAB 3 -->
   <section class="panel" id="panel-trainer">
     <div class="card">
       <h2 id="trainerTitle"></h2>
       <p class="card-sub" id="trainerSub"></p>
       <div class="ref-tables">
-        <div>
-          <h3 id="tableLeftTitle"></h3>
-          <table class="ref-table" id="tableLeft"><thead><tr><th>項目</th><th>讀法／變化</th><th>聽音</th></tr></thead><tbody></tbody></table>
-        </div>
-        <div>
-          <h3 id="tableRightTitle"></h3>
-          <table class="ref-table" id="tableRight"><thead><tr><th>項目</th><th>讀法／變化</th><th>聽音</th></tr></thead><tbody></tbody></table>
-        </div>
+        <div><h3 id="tableLeftTitle"></h3><table class="ref-table" id="tableLeft"><thead><tr><th>項目</th><th>讀法／變化</th><th>聽音</th></tr></thead><tbody></tbody></table></div>
+        <div><h3 id="tableRightTitle"></h3><table class="ref-table" id="tableRight"><thead><tr><th>項目</th><th>讀法／變化</th><th>聽音</th></tr></thead><tbody></tbody></table></div>
       </div>
     </div>
     <div class="card">
@@ -456,18 +486,17 @@
     </div>
   </section>
 
-  <!-- TAB 4 -->
   <section class="panel" id="panel-dialogue">
     <div class="card">
       <h2 id="rescueTitle"></h2>
-      <p class="card-sub" id="rescueSub"></p>
-      <div class="rescue-grid" id="rescueGrid"></div>
+      <p class="card-sub">真實 3 回合互動：<strong>對方先問 → 你的核心句（赤陶標示）→ 對方回應</strong>。沒學過的字也有繁體中文與「<strong>✨ 順便預習</strong>」幫你自然吸收！</p>
+      <div class="scenario-grid" id="scenarioGrid"></div>
     </div>
     <div class="card">
       <h2 id="dialogueTitle"></h2>
       <p class="card-sub">標記說明：<code>／</code> = 自然換氣停頓 · <code>↗</code> = 問句語調上揚。開啟「角色扮演模式」會遮住<strong>りん（你）</strong>的台詞，看著中文提示自己說出來！</p>
       <div class="shadow-controls">
-        <button class="btn btn-accent btn-sm" id="shadowStartBtn">▶ 開始自動跟讀 (Shadowing)</button>
+        <button class="btn btn-primary btn-sm" id="shadowStartBtn">▶ 開始自動跟讀 (Shadowing)</button>
         <button class="btn btn-outline btn-sm" id="shadowPauseBtn" disabled>⏸ 暫停</button>
         <button class="btn btn-outline btn-sm" id="shadowStopBtn" disabled>■ 停止</button>
         <button class="pill-btn" id="roleplayToggle">🎭 角色扮演：關</button>
@@ -482,7 +511,6 @@
     </div>
   </section>
 
-  <!-- TAB 5 -->
   <section class="panel" id="panel-quiz">
     <div class="card">
       <h2 id="quizTitle"></h2>
@@ -490,7 +518,7 @@
       <div id="quizList"></div>
       <div id="quizSummary" class="result-summary" style="display:none;"></div>
       <div class="step-footer">
-        <button class="btn btn-outline" onclick="switchTab('dialogue')">← 實用句與對話</button>
+        <button class="btn btn-outline" onclick="switchTab('dialogue')">← 情境實用句與對話</button>
         <button class="btn btn-outline" id="retryQuizBtn">↺ 重新作答測驗</button>
       </div>
     </div>
@@ -499,132 +527,783 @@
 
 <script>
 const LESSON_DATA = {
-  "id": "T11",
-  "fileBase": "T11_past_adjectives_and_wishes",
-  "storageKey": "jp_study_T11_v1",
-  "title": "過去形容詞・最高級與願望目的",
-  "subtitle": "大家的日本語 初級 I 完整延伸課｜離線互動版（繁體中文）",
-  "objectives": ["L12-01", "L12-02", "L12-04", "L13-01", "L13-02", "L13-03", "L13-04"],
-  "quickSummary": "<strong>⚡ 10 分鐘最低可行日：</strong> ① 朗讀 <code>おいしかったです / よかった</code> → ② 翻看 6 張「★重點」閃卡 → ③ 唸熟 <code>～たいです</code> 表達想吃想去 → ④ 完成課後測驗。",
-  "tabLabels": { "cards": "願望與旅遊詞彙", "grammar": "過去與願望練習", "trainer": "過去式表與訓練", "dialogue": "實用句與行程對話" },
-  "warmupTitle": "0. 本課核心暖身：聊旅遊感想與表達「想吃／想去／想買」",
-  "warmupSub": "學完這課就能用日文分享「昨天超好吃！」和「我想去京都賞櫻！」。",
-  "warmup": [
-    { "id": "w1", "tag": "L12-01（名詞／な形過去式）", "jp": "昨日は 雨（あめ）でした。／ 静かでした。", "tts": "きのうはあめでした。しずかでした。", "sub": "肯定：でした ／ 否定：じゃありませんでした", "tip": "與第 1 課學的 です 變化完全對應！", "quick": false },
-    { "id": "w2", "tag": "L12-02（い形過去式）", "jp": "とても おいしかったです！／ よかったですね。", "tts": "とてもおいしかったです。よかったですね。", "sub": "去 い ＋ かったです（いい → よかった）", "tip": "「太好了！」＝ よかった！日本旅遊超高頻。", "quick": true },
-    { "id": "w3", "tag": "L12-04（最高級 いちばん）", "jp": "日本料理の中で 寿司が いちばん 好きです。", "tts": "にほんりょうりのなかですしがいちばんすきです。", "sub": "範圍 の中で ～ が いちばん ～", "tip": "問「推薦什麼？」也能說：いちばんのおすすめは何ですか。", "quick": true },
-    { "id": "w4", "tag": "L13-02 / L13-03（願望＋目的）", "jp": "京都へ 紅葉（もみじ）を 見に 行きたいです。", "tts": "きょうとへもみじをみにいきたいです。", "sub": "Vます去ます ＋ たいです（想做） / ＋ に 行きます（去…）", "tip": "「行きたい・食べたい・買いたい」三大旅遊必背詞！", "quick": true }
-  ],
-  "cardsTitle": "1. 旅遊願望、最高級與不確定詞閃卡（12 張）",
-  "cardsSub": "記熟 Vます去ます 加 たい 就能立刻講出任何你想做的事！",
-  "cardFilters": [
-    { "id": "all", "label": "全部 (12)" },
-    { "id": "key", "label": "★重點 (6)" },
-    { "id": "wish", "label": "願望表達 (6)" },
-    { "id": "expr", "label": "感想與不定詞 (6)" }
-  ],
-  "cards": [
-    { "id": "c1", "jp": "行きたい（いきたい）", "tts": "いきたいです。", "sub": "行きます → 行きたい", "zh": "想去", "cat": "wish", "catLabel": "願望", "key": true },
-    { "id": "c2", "jp": "食べたい（たべたい）", "tts": "たべたいです。", "sub": "食べます → 食べたい", "zh": "想吃", "cat": "wish", "catLabel": "願望", "key": true },
-    { "id": "c3", "jp": "買いたい（かいたい）", "tts": "かいたいです。", "sub": "買います → 買いたい", "zh": "想買", "cat": "wish", "catLabel": "願望", "key": true },
-    { "id": "c4", "jp": "見たい（みたい）", "tts": "みたいです。", "sub": "見ます → 見たい", "zh": "想看", "cat": "wish", "catLabel": "願望", "key": false },
-    { "id": "c5", "jp": "～が ほしいです", "tts": "おみやげがほしいです。", "sub": "對象接「が」", "zh": "想要（某物品）", "cat": "wish", "catLabel": "願望", "key": false },
-    { "id": "c6", "jp": "買い物に 行きます", "tts": "かいものにいきます。", "sub": "場所 へ 目的 に 行きます", "zh": "去買東西／逛街", "cat": "wish", "catLabel": "目的", "key": true },
-    { "id": "c7", "jp": "おいしかったです", "tts": "おいしかったです。", "sub": "おいしい → 過去肯定", "zh": "昨天很好吃", "cat": "expr", "catLabel": "過去式", "key": true },
-    { "id": "c8", "jp": "よかったです", "tts": "よかったです。", "sub": "★例外：いい → よかった", "zh": "太好了／很棒", "cat": "expr", "catLabel": "過去式", "key": true },
-    { "id": "c9", "jp": "楽しかった（たのしかった）", "tts": "たのしかったです。", "sub": "楽しい → 過去肯定", "zh": "很開心／很好玩", "cat": "expr", "catLabel": "過去式", "key": false },
-    { "id": "c10", "jp": "いちばん", "tts": "いちばんすきです。", "sub": "～の中でいちばん", "zh": "最…（最高級）", "cat": "expr", "catLabel": "最高級", "key": false },
-    { "id": "c11", "jp": "何か（なにか）", "tts": "なにかのみますか。", "sub": "不確定詞（不加を）", "zh": "什麼東西／點什麼", "cat": "expr", "catLabel": "不定詞", "key": false },
-    { "id": "c12", "jp": "どこか", "tts": "どこかへいきますか。", "sub": "可省略 へ", "zh": "某個地方", "cat": "expr", "catLabel": "不定詞", "key": false }
-  ],
-  "grammarTitle": "2. 過去形容詞・最高級・願望與目的",
-  "grammarSub": "記住：<strong>「～が ほしい」想要東西</strong>；<strong>「Vます去ます＋たい」想做動作</strong>。",
-  "rules": [
-    { "badge": "過去形容詞 (L12-01/02)", "exc": true, "formula": "な形：でした ／ い形：かったです (いい→よかった)", "ex": "旅行はとても楽しかったです。", "tts": "りょこうはとてもたのしかったです。", "zh": "旅行非常開心。" },
-    { "badge": "最高級 (L12-04)", "exc": false, "formula": "範圍 の中で N が いちばん ～", "ex": "京都の中でここがいちばん有名です。", "tts": "きょうとのなかでここがいちばんゆうめいです。", "zh": "京都之中這裡最有名。" },
-    { "badge": "願望 (L13-01/02)", "exc": false, "formula": "N が ほしいです ／ Vたいです", "ex": "抹茶アイスが食べたいです。", "tts": "まっちゃアイスがたべたいです。", "zh": "我想吃抹茶冰淇淋。" },
-    { "badge": "移動目的 (L13-03/04)", "exc": false, "formula": "場所 へ 目的(名詞/Vます) に 行きます", "ex": "お土産を買いに行きます。", "tts": "おみやげをかいにいきます。", "zh": "去買伴手禮。" }
-  ],
-  "grammarDrills": [
-    { "id": "g1", "obj": "L12-01", "before": "昨日は とても 静か ", "after": " 。（昨天很安靜）", "ans": "でした", "options": ["でした", "かったです", "です", "ました"], "fullTts": "きのうはとてもしずかでした。", "zh": "昨天非常安靜。", "note": "な形容詞過去肯定用「でした」。" },
-    { "id": "g2", "obj": "L12-02", "before": "天気は とても ", "after": " です。（天氣很好）", "ans": "よかった", "options": ["よかった", "いかった", "よくかった", "いいでした"], "fullTts": "てんきはとてもよかったです。", "zh": "天氣非常好。", "note": "「いい」的過去式是例外「よかった」。" },
-    { "id": "g3", "obj": "L12-04", "before": "日本料理の 中で、ラーメンが ", "after": " 好きです。", "ans": "いちばん", "options": ["いちばん", "とても", "より", "あまり"], "fullTts": "にほんりょうりのなかで、ラーメンがいちばんすきです。", "zh": "日本料理中我最喜歡拉麵。", "note": "「～の中で ～が いちばん ～」。" },
-    { "id": "g4", "obj": "L13-01", "before": "私は 新しい カメラ ", "after": " ほしいです。", "ans": "が", "options": ["が", "を", "に", "で"], "fullTts": "わたしはあたらしいカメラがほしいです。", "zh": "我想要新相機。", "note": "「ほしい」前面接助詞「が」。" },
-    { "id": "g5", "obj": "L13-02", "before": "寿司を ", "after": " です。（想吃）", "ans": "食べたい", "options": ["食べたい", "食べたいの", "食べほしい", "食べるたい"], "fullTts": "すしをたべたいです。", "zh": "我想吃壽司。", "note": "Vます形去掉 ます 加「たいです」。" },
-    { "id": "g6", "obj": "L13-03", "before": "東京へ 買い物 ", "after": " 行きます。", "ans": "に", "options": ["に", "で", "を", "へ"], "fullTts": "とうきょうへかいものにいきます。", "zh": "去東京買東西。", "note": "前往某地的目的接「に」。" }
-  ],
-  "trainerTitle": "3. 形容詞過去式 ＆ Vたい 速查表",
-  "trainerSub": "點擊喇叭練習節奏，尤其熟記「よかった」與「くなかった」！",
-  "tableLeftTitle": "過去式變化對照",
-  "tableLeft": [
-    { "label": "名詞・な形 肯定", "val": "～でした（雨でした）", "tts": "あめでした。", "hl": false },
-    { "label": "名詞・な形 否定", "val": "～じゃありませんでした", "tts": "あめじゃありませんでした。", "hl": false },
-    { "label": "い形 肯定", "val": "～かったです（おいしかった）", "tts": "おいしかったです。", "hl": true },
-    { "label": "い形 否定", "val": "～くなかったです", "tts": "おいしくなかったです。", "hl": true },
-    { "label": "★いい（過去）", "val": "よかった ／ よくなかった", "tts": "よかったです。よくなかったです。", "hl": true }
-  ],
-  "tableRightTitle": "願望與目的常用組合",
-  "tableRight": [
-    { "label": "想去", "val": "行きたい（いきたい）", "tts": "いきたいです。", "hl": false },
-    { "label": "想吃", "val": "食べたい（たべたい）", "tts": "たべたいです。", "hl": false },
-    { "label": "去拍照", "val": "写真を 撮りに 行きます", "tts": "しゃしんをとりにいきます。", "hl": true },
-    { "label": "去買東西", "val": "買い物に 行きます", "tts": "かいものにいきます。", "hl": true },
-    { "label": "想喝點什麼嗎？", "val": "何か 飲みますか", "tts": "なにかのみますか。", "hl": false }
-  ],
-  "trainerBoxTitle": "🎲 過去式與願望句型訓練器",
-  "trainerItems": [
-    { "prompt": "昨天很好吃", "answer": "きのうは おいしかったです", "tts": "きのうはおいしかったです", "zh": "い形過去肯定" },
-    { "prompt": "天氣很好（過去）", "answer": "てんきは よかったです", "tts": "てんきはよかったです", "zh": "例外：いい→よかった" },
-    { "prompt": "昨天很安靜", "answer": "きのうは しずかでした", "tts": "きのうはしずかでした", "zh": "な形過去肯定" },
-    { "prompt": "我想吃壽司", "answer": "すしを たべたいです", "tts": "すしをたべたいです", "zh": "Vたい" },
-    { "prompt": "我去買伴手禮", "answer": "おみやげを かいに いきます", "tts": "おみやげをかいにいきます", "zh": "目的に行きます" },
-    { "prompt": "我想要地圖", "answer": "ちずが ほしいです", "tts": "ちずがほしいです", "zh": "がほしい" },
-    { "prompt": "要喝點什麼嗎？", "answer": "なにか のみますか", "tts": "なにかのみますか", "zh": "不確定詞 何か" },
-    { "prompt": "拉麵最喜歡", "answer": "ラーメンが いちばん すきです", "tts": "ラーメンがいちばんすきです", "zh": "最高級 いちばん" }
-  ],
-  "rescueTitle": "4. 表達願望與分享旅遊心得 4 句",
-  "rescueSub": "跟日本店員或旅伴聊天時，這 4 句最容易開啟話題！",
-  "rescue": [
-    { "jp": "とても おいしかったです！ごちそうさまでした。", "tts": "とてもおいしかったです。ごちそうさまでした。", "zh": "非常好吃！謝謝款待。（離開餐廳必說）" },
-    { "jp": "お土産（みやげ）を 買（か）いに 行きたいです。", "tts": "おみやげをかいにいきたいです。", "zh": "我想去買伴手禮。" },
-    { "jp": "この中で いちばん 人気（にんき）は 何ですか。↗", "tts": "このなかでいちばんにんきはなんですか。", "zh": "請問這裡面最受歡迎的是什麼？" },
-    { "jp": "何か 飲（の）みたいですね。", "tts": "なにかのみたいですね。", "zh": "好想喝點什麼呢。" }
-  ],
-  "dialogueTitle": "🍁 規劃明日京都行程對話（角色扮演＋自動跟讀）",
-  "dialogue": [
-    { "speaker": "櫃台", "role": "staff", "display": "昨日の 奈良（なら）は どうでしたか。↗", "tts": "きのうのならはどうでしたか。", "zh": "昨天的奈良覺得怎麼樣呢？" },
-    { "speaker": "りん", "role": "you", "display": "とても 楽（たの）しかったです！／ 天気（てんき）も よかったです。", "tts": "とてもたのしかったです。てんきもよかったです。", "zh": "非常開心！／天氣也很好。" },
-    { "speaker": "櫃台", "role": "staff", "display": "よかったですね！／ 今日は どこか へ 行きますか。↗", "tts": "よかったですね。きょうはどこかへいきますか。", "zh": "太好了呢！／今天要去哪裡嗎？" },
-    { "speaker": "りん", "role": "you", "display": "はい、／ 嵐山（あらしやま）へ 紅葉（もみじ）を 見（み）に 行きたいです。", "tts": "はい、あらしやまへもみじをみにいきたいです。", "zh": "是的，／我想去嵐山看紅葉。" },
-    { "speaker": "りん", "role": "you", "display": "あと、／ おいしい 抹茶（まっちゃ）も 飲みたいです。", "tts": "あと、おいしいまっちゃものみたいです。", "zh": "另外，／我也想喝好喝的抹茶。" },
-    { "speaker": "櫃台", "role": "staff", "display": "嵐山の 中で、／ あのカフェが いちばん 有名（ゆうめい）ですよ。", "tts": "あらしやまのなかで、あのカフェがいちばんゆうめいですよ。", "zh": "在嵐山之中，／那間咖啡廳最有名喔。" },
-    { "speaker": "りん", "role": "you", "display": "わあ、／ お土産（みやげ）も 買いたいので、／ 行って みます！", "tts": "わあ、おみやげもかいたいので、いってみます。", "zh": "哇，／我也想買伴手禮，／去看看！" }
-  ],
-  "quiz": [
-    { "id": "q1", "objs": ["L12-01"], "type": "mcq", "prompt": "「昨天是雨天。」（名詞過去肯定）正確是：", "tts": "きのうはあめでした。", "options": ["昨日は 雨でした。", "昨日は 雨かったです。", "昨日は 雨です。", "昨日は 雨ました。"], "ans": 0, "explain": "名詞與 な形 過去肯定 = でした。" },
-    { "id": "q2", "objs": ["L12-02"], "type": "mcq", "prompt": "「非常好吃！」＋「太好了！」的正確過去式是：", "tts": "おいしかったです。よかったです。", "options": ["おいしかったです ／ よかったです", "おいしいでした ／ いいでした", "おいしかった ／ いかった", "おいしくなかった ／ よくかった"], "ans": 0, "explain": "い形去 い 加 かったです；いい → よかった。" },
-    { "id": "q3", "objs": ["L12-04"], "type": "mcq", "prompt": "「在京都之中，這裡最有名。」：", "tts": "きょうとのなかでここがいちばんゆうめいです。", "options": ["京都の中で ここが いちばん 有名です。", "京都より ここが とても 有名です。", "京都で ここが あまり 有名です。", "京都に ここが 少し 有名です。"], "ans": 0, "explain": "最高級句型：～の中で ～が いちばん ～。" },
-    { "id": "q4", "objs": ["L13-01", "L13-02"], "type": "mcq", "prompt": "「我想要護照套」vs.「我想買護照套」：", "tts": "ほしいです。かいたいです。", "options": ["が ほしいです ／ を 買いたいです", "を ほしいです ／ が 買いたいです", "に ほしいです ／ で 買いたいです", "は ほしいです ／ へ 買いたいです"], "ans": 0, "explain": "物品用「がほしい」，動作受詞用「を買いたい」。" },
-    { "id": "q5", "objs": ["L13-03", "L13-04"], "type": "mcq", "prompt": "「今天要去某個地方吃拉麵嗎？」括號應填：", "tts": "どこかへラーメンをたべにいきますか。", "options": ["どこか ／ に", "なにか ／ で", "だれか ／ を", "いつか ／ より"], "ans": 0, "explain": "「某個地方」= どこか；目的 = 食べに。" },
-    { "id": "q6", "objs": ["L12-02", "L13-02"], "type": "self", "prompt": "口說自評：大聲說出「非常好吃！謝謝款待」＋「我想去買伴手禮」。", "modelJp": "とてもおいしかったです。ごちそうさまでした。お土産を買いに行きたいです。", "tts": "とてもおいしかったです。ごちそうさまでした。おみやげをかいにいきたいです。" }
-  ]
+    "id":  "T11",
+    "fileBase":  "T11_past_adjectives_and_wishes",
+    "storageKey":  "jp_study_T11_v1",
+    "title":  "過去形容詞・最高級與願望目的",
+    "subtitle":  "大家的日本語 初級 I 完整延伸課｜離線互動版（繁體中文）",
+    "objectives":  [
+                       "L12-01",
+                       "L12-02",
+                       "L12-04",
+                       "L13-01",
+                       "L13-02",
+                       "L13-03",
+                       "L13-04"
+                   ],
+    "quickSummary":  "\u003cstrong\u003e⚡ 10 分鐘最低可行日：\u003c/strong\u003e ① 朗讀 \u003ccode\u003eおいしかったです / よかった\u003c/code\u003e → ② 翻看 6 張「★重點」閃卡 → ③ 唸熟 \u003ccode\u003e～たいです\u003c/code\u003e 表達想吃想去 → ④ 完成課後測驗。",
+    "tabLabels":  {
+                      "cards":  "願望與旅遊詞彙",
+                      "grammar":  "過去與願望練習",
+                      "trainer":  "過去式表與訓練",
+                      "dialogue":  "實用句與行程對話"
+                  },
+    "warmupTitle":  "0. 本課核心暖身：聊旅遊感想與表達「想吃／想去／想買」",
+    "warmupSub":  "學完這課就能用日文分享「昨天超好吃！」和「我想去京都賞櫻！」。",
+    "warmup":  [
+                   {
+                       "id":  "w1",
+                       "tag":  "L12-01（名詞／な形過去式）",
+                       "jp":  "昨日は 雨（あめ）でした。／ 静かでした。",
+                       "tts":  "きのうはあめでした。しずかでした。",
+                       "sub":  "肯定：でした ／ 否定：じゃありませんでした",
+                       "tip":  "與第 1 課學的 です 變化完全對應！",
+                       "quick":  false
+                   },
+                   {
+                       "id":  "w2",
+                       "tag":  "L12-02（い形過去式）",
+                       "jp":  "とても おいしかったです！／ よかったですね。",
+                       "tts":  "とてもおいしかったです。よかったですね。",
+                       "sub":  "去 い ＋ かったです（いい → よかった）",
+                       "tip":  "「太好了！」＝ よかった！日本旅遊超高頻。",
+                       "quick":  true
+                   },
+                   {
+                       "id":  "w3",
+                       "tag":  "L12-04（最高級 いちばん）",
+                       "jp":  "日本料理の中で 寿司が いちばん 好きです。",
+                       "tts":  "にほんりょうりのなかですしがいちばんすきです。",
+                       "sub":  "範圍 の中で ～ が いちばん ～",
+                       "tip":  "問「推薦什麼？」也能說：いちばんのおすすめは何ですか。",
+                       "quick":  true
+                   },
+                   {
+                       "id":  "w4",
+                       "tag":  "L13-02 / L13-03（願望＋目的）",
+                       "jp":  "京都へ 紅葉（もみじ）を 見に 行きたいです。",
+                       "tts":  "きょうとへもみじをみにいきたいです。",
+                       "sub":  "Vます去ます ＋ たいです（想做） / ＋ に 行きます（去…）",
+                       "tip":  "「行きたい・食べたい・買いたい」三大旅遊必背詞！",
+                       "quick":  true
+                   }
+               ],
+    "cardsTitle":  "1. 旅遊願望、最高級與不確定詞閃卡（12 張）",
+    "cardsSub":  "記熟 Vます去ます 加 たい 就能立刻講出任何你想做的事！",
+    "cardFilters":  [
+                        {
+                            "id":  "all",
+                            "label":  "全部 (12)"
+                        },
+                        {
+                            "id":  "key",
+                            "label":  "★重點 (6)"
+                        },
+                        {
+                            "id":  "wish",
+                            "label":  "願望表達 (6)"
+                        },
+                        {
+                            "id":  "expr",
+                            "label":  "感想與不定詞 (6)"
+                        }
+                    ],
+    "cards":  [
+                  {
+                      "id":  "c1",
+                      "jp":  "行きたい（いきたい）",
+                      "tts":  "いきたいです。",
+                      "sub":  "行きます → 行きたい",
+                      "zh":  "想去",
+                      "cat":  "wish",
+                      "catLabel":  "願望",
+                      "key":  true,
+                      "img":  "assets/photo_shrine_torii.svg"
+                  },
+                  {
+                      "id":  "c2",
+                      "jp":  "食べたい（たべたい）",
+                      "tts":  "たべたいです。",
+                      "sub":  "食べます → 食べたい",
+                      "zh":  "想吃",
+                      "cat":  "wish",
+                      "catLabel":  "願望",
+                      "key":  true,
+                      "img":  "assets/photo_izakaya_sushi.svg"
+                  },
+                  {
+                      "id":  "c3",
+                      "jp":  "買いたい（かいたい）",
+                      "tts":  "かいたいです。",
+                      "sub":  "買います → 買いたい",
+                      "zh":  "想買",
+                      "cat":  "wish",
+                      "catLabel":  "願望",
+                      "key":  true
+                  },
+                  {
+                      "id":  "c4",
+                      "jp":  "見たい（みたい）",
+                      "tts":  "みたいです。",
+                      "sub":  "見ます → 見たい",
+                      "zh":  "想看",
+                      "cat":  "wish",
+                      "catLabel":  "願望",
+                      "key":  false
+                  },
+                  {
+                      "id":  "c5",
+                      "jp":  "～が ほしいです",
+                      "tts":  "おみやげがほしいです。",
+                      "sub":  "對象接「が」",
+                      "zh":  "想要（某物品）",
+                      "cat":  "wish",
+                      "catLabel":  "願望",
+                      "key":  false
+                  },
+                  {
+                      "id":  "c6",
+                      "jp":  "買い物に 行きます",
+                      "tts":  "かいものにいきます。",
+                      "sub":  "場所 へ 目的 に 行きます",
+                      "zh":  "去買東西／逛街",
+                      "cat":  "wish",
+                      "catLabel":  "目的",
+                      "key":  true,
+                      "img":  "assets/photo_takeout_bag.svg"
+                  },
+                  {
+                      "id":  "c7",
+                      "jp":  "おいしかったです",
+                      "tts":  "おいしかったです。",
+                      "sub":  "おいしい → 過去肯定",
+                      "zh":  "昨天很好吃",
+                      "cat":  "expr",
+                      "catLabel":  "過去式",
+                      "key":  true,
+                      "img":  "assets/photo_ramen_bowl.svg"
+                  },
+                  {
+                      "id":  "c8",
+                      "jp":  "よかったです",
+                      "tts":  "よかったです。",
+                      "sub":  "★例外：いい → よかった",
+                      "zh":  "太好了／很棒",
+                      "cat":  "expr",
+                      "catLabel":  "過去式",
+                      "key":  true
+                  },
+                  {
+                      "id":  "c9",
+                      "jp":  "楽しかった（たのしかった）",
+                      "tts":  "たのしかったです。",
+                      "sub":  "楽しい → 過去肯定",
+                      "zh":  "很開心／很好玩",
+                      "cat":  "expr",
+                      "catLabel":  "過去式",
+                      "key":  false
+                  },
+                  {
+                      "id":  "c10",
+                      "jp":  "いちばん",
+                      "tts":  "いちばんすきです。",
+                      "sub":  "～の中でいちばん",
+                      "zh":  "最…（最高級）",
+                      "cat":  "expr",
+                      "catLabel":  "最高級",
+                      "key":  false
+                  },
+                  {
+                      "id":  "c11",
+                      "jp":  "何か（なにか）",
+                      "tts":  "なにかのみますか。",
+                      "sub":  "不確定詞（不加を）",
+                      "zh":  "什麼東西／點什麼",
+                      "cat":  "expr",
+                      "catLabel":  "不定詞",
+                      "key":  false
+                  },
+                  {
+                      "id":  "c12",
+                      "jp":  "どこか",
+                      "tts":  "どこかへいきますか。",
+                      "sub":  "可省略 へ",
+                      "zh":  "某個地方",
+                      "cat":  "expr",
+                      "catLabel":  "不定詞",
+                      "key":  false
+                  }
+              ],
+    "grammarTitle":  "2. 過去形容詞・最高級・願望與目的",
+    "grammarSub":  "記住：\u003cstrong\u003e「～が ほしい」想要東西\u003c/strong\u003e；\u003cstrong\u003e「Vます去ます＋たい」想做動作\u003c/strong\u003e。",
+    "rules":  [
+                  {
+                      "badge":  "過去形容詞 (L12-01/02)",
+                      "exc":  true,
+                      "formula":  "な形：でした ／ い形：かったです (いい→よかった)",
+                      "ex":  "旅行はとても楽しかったです。",
+                      "tts":  "りょこうはとてもたのしかったです。",
+                      "zh":  "旅行非常開心。"
+                  },
+                  {
+                      "badge":  "最高級 (L12-04)",
+                      "exc":  false,
+                      "formula":  "範圍 の中で N が いちばん ～",
+                      "ex":  "京都の中でここがいちばん有名です。",
+                      "tts":  "きょうとのなかでここがいちばんゆうめいです。",
+                      "zh":  "京都之中這裡最有名。",
+                      "img":  "assets/photo_shrine_torii.svg"
+                  },
+                  {
+                      "badge":  "願望 (L13-01/02)",
+                      "exc":  false,
+                      "formula":  "N が ほしいです ／ Vたいです",
+                      "ex":  "抹茶アイスが食べたいです。",
+                      "tts":  "まっちゃアイスがたべたいです。",
+                      "zh":  "我想吃抹茶冰淇淋。",
+                      "img":  "assets/photo_matcha_icecream.svg"
+                  },
+                  {
+                      "badge":  "移動目的 (L13-03/04)",
+                      "exc":  false,
+                      "formula":  "場所 へ 目的(名詞/Vます) に 行きます",
+                      "ex":  "お土産を買いに行きます。",
+                      "tts":  "おみやげをかいにいきます。",
+                      "zh":  "去買伴手禮。",
+                      "img":  "assets/photo_gift_box.svg"
+                  }
+              ],
+    "grammarDrills":  [
+                          {
+                              "id":  "g1",
+                              "obj":  "L12-01",
+                              "before":  "昨日は とても 静か ",
+                              "after":  " 。（昨天很安靜）",
+                              "ans":  "でした",
+                              "options":  [
+                                              "でした",
+                                              "かったです",
+                                              "です",
+                                              "ました"
+                                          ],
+                              "fullTts":  "きのうはとてもしずかでした。",
+                              "zh":  "昨天非常安靜。",
+                              "note":  "な形容詞過去肯定用「でした」。"
+                          },
+                          {
+                              "id":  "g2",
+                              "obj":  "L12-02",
+                              "before":  "天気は とても ",
+                              "after":  " です。（天氣很好）",
+                              "ans":  "よかった",
+                              "options":  [
+                                              "よかった",
+                                              "いかった",
+                                              "よくかった",
+                                              "いいでした"
+                                          ],
+                              "fullTts":  "てんきはとてもよかったです。",
+                              "zh":  "天氣非常好。",
+                              "note":  "「いい」的過去式是例外「よかった」。"
+                          },
+                          {
+                              "id":  "g3",
+                              "obj":  "L12-04",
+                              "before":  "日本料理の 中で、ラーメンが ",
+                              "after":  " 好きです。",
+                              "ans":  "いちばん",
+                              "options":  [
+                                              "いちばん",
+                                              "とても",
+                                              "より",
+                                              "あまり"
+                                          ],
+                              "fullTts":  "にほんりょうりのなかで、ラーメンがいちばんすきです。",
+                              "zh":  "日本料理中我最喜歡拉麵。",
+                              "note":  "「～の中で ～が いちばん ～」。"
+                          },
+                          {
+                              "id":  "g4",
+                              "obj":  "L13-01",
+                              "before":  "私は 新しい カメラ ",
+                              "after":  " ほしいです。",
+                              "ans":  "が",
+                              "options":  [
+                                              "が",
+                                              "を",
+                                              "に",
+                                              "で"
+                                          ],
+                              "fullTts":  "わたしはあたらしいカメラがほしいです。",
+                              "zh":  "我想要新相機。",
+                              "note":  "「ほしい」前面接助詞「が」。"
+                          },
+                          {
+                              "id":  "g5",
+                              "obj":  "L13-02",
+                              "before":  "寿司を ",
+                              "after":  " です。（想吃）",
+                              "ans":  "食べたい",
+                              "options":  [
+                                              "食べたい",
+                                              "食べたいの",
+                                              "食べほしい",
+                                              "食べるたい"
+                                          ],
+                              "fullTts":  "すしをたべたいです。",
+                              "zh":  "我想吃壽司。",
+                              "note":  "Vます形去掉 ます 加「たいです」。"
+                          },
+                          {
+                              "id":  "g6",
+                              "obj":  "L13-03",
+                              "before":  "東京へ 買い物 ",
+                              "after":  " 行きます。",
+                              "ans":  "に",
+                              "options":  [
+                                              "に",
+                                              "で",
+                                              "を",
+                                              "へ"
+                                          ],
+                              "fullTts":  "とうきょうへかいものにいきます。",
+                              "zh":  "去東京買東西。",
+                              "note":  "前往某地的目的接「に」。"
+                          }
+                      ],
+    "trainerTitle":  "3. 形容詞過去式 ＆ Vたい 速查表",
+    "trainerSub":  "點擊喇叭練習節奏，尤其熟記「よかった」與「くなかった」！",
+    "tableLeftTitle":  "過去式變化對照",
+    "tableLeft":  [
+                      {
+                          "label":  "名詞・な形 肯定",
+                          "val":  "～でした（雨でした）",
+                          "tts":  "あめでした。",
+                          "hl":  false
+                      },
+                      {
+                          "label":  "名詞・な形 否定",
+                          "val":  "～じゃありませんでした",
+                          "tts":  "あめじゃありませんでした。",
+                          "hl":  false
+                      },
+                      {
+                          "label":  "い形 肯定",
+                          "val":  "～かったです（おいしかった）",
+                          "tts":  "おいしかったです。",
+                          "hl":  true
+                      },
+                      {
+                          "label":  "い形 否定",
+                          "val":  "～くなかったです",
+                          "tts":  "おいしくなかったです。",
+                          "hl":  true
+                      },
+                      {
+                          "label":  "★いい（過去）",
+                          "val":  "よかった ／ よくなかった",
+                          "tts":  "よかったです。よくなかったです。",
+                          "hl":  true
+                      }
+                  ],
+    "tableRightTitle":  "願望與目的常用組合",
+    "tableRight":  [
+                       {
+                           "label":  "想去",
+                           "val":  "行きたい（いきたい）",
+                           "tts":  "いきたいです。",
+                           "hl":  false
+                       },
+                       {
+                           "label":  "想吃",
+                           "val":  "食べたい（たべたい）",
+                           "tts":  "たべたいです。",
+                           "hl":  false
+                       },
+                       {
+                           "label":  "去拍照",
+                           "val":  "写真を 撮りに 行きます",
+                           "tts":  "しゃしんをとりにいきます。",
+                           "hl":  true
+                       },
+                       {
+                           "label":  "去買東西",
+                           "val":  "買い物に 行きます",
+                           "tts":  "かいものにいきます。",
+                           "hl":  true
+                       },
+                       {
+                           "label":  "想喝點什麼嗎？",
+                           "val":  "何か 飲みますか",
+                           "tts":  "なにかのみますか。",
+                           "hl":  false
+                       }
+                   ],
+    "trainerBoxTitle":  "🎲 過去式與願望句型訓練器",
+    "trainerItems":  [
+                         {
+                             "prompt":  "昨天很好吃",
+                             "answer":  "きのうは おいしかったです",
+                             "tts":  "きのうはおいしかったです",
+                             "zh":  "い形過去肯定"
+                         },
+                         {
+                             "prompt":  "天氣很好（過去）",
+                             "answer":  "てんきは よかったです",
+                             "tts":  "てんきはよかったです",
+                             "zh":  "例外：いい→よかった"
+                         },
+                         {
+                             "prompt":  "昨天很安靜",
+                             "answer":  "きのうは しずかでした",
+                             "tts":  "きのうはしずかでした",
+                             "zh":  "な形過去肯定"
+                         },
+                         {
+                             "prompt":  "我想吃壽司",
+                             "answer":  "すしを たべたいです",
+                             "tts":  "すしをたべたいです",
+                             "zh":  "Vたい"
+                         },
+                         {
+                             "prompt":  "我去買伴手禮",
+                             "answer":  "おみやげを かいに いきます",
+                             "tts":  "おみやげをかいにいきます",
+                             "zh":  "目的に行きます"
+                         },
+                         {
+                             "prompt":  "我想要地圖",
+                             "answer":  "ちずが ほしいです",
+                             "tts":  "ちずがほしいです",
+                             "zh":  "がほしい"
+                         },
+                         {
+                             "prompt":  "要喝點什麼嗎？",
+                             "answer":  "なにか のみますか",
+                             "tts":  "なにかのみますか",
+                             "zh":  "不確定詞 何か"
+                         },
+                         {
+                             "prompt":  "拉麵最喜歡",
+                             "answer":  "ラーメンが いちばん すきです",
+                             "tts":  "ラーメンがいちばんすきです",
+                             "zh":  "最高級 いちばん"
+                         }
+                     ],
+    "rescueTitle":  "4. 表達願望與分享旅遊心得 4 句",
+    "rescueSub":  "跟日本店員或旅伴聊天時，這 4 句最容易開啟話題！",
+    "rescue":  [
+                   {
+                       "jp":  "とても おいしかったです！ごちそうさまでした。",
+                       "tts":  "とてもおいしかったです。ごちそうさまでした。",
+                       "zh":  "非常好吃！謝謝款待。（離開餐廳必說）"
+                   },
+                   {
+                       "jp":  "お土産（みやげ）を 買（か）いに 行きたいです。",
+                       "tts":  "おみやげをかいにいきたいです。",
+                       "zh":  "我想去買伴手禮。"
+                   },
+                   {
+                       "jp":  "この中で いちばん 人気（にんき）は 何ですか。↗",
+                       "tts":  "このなかでいちばんにんきはなんですか。",
+                       "zh":  "請問這裡面最受歡迎的是什麼？"
+                   },
+                   {
+                       "jp":  "何か 飲（の）みたいですね。",
+                       "tts":  "なにかのみたいですね。",
+                       "zh":  "好想喝點什麼呢。"
+                   }
+               ],
+    "dialogueTitle":  "🍁 規劃明日京都行程對話（角色扮演＋自動跟讀）",
+    "dialogue":  [
+                     {
+                         "speaker":  "櫃台",
+                         "role":  "staff",
+                         "display":  "昨日の 奈良（なら）は どうでしたか。↗",
+                         "tts":  "きのうのならはどうでしたか。",
+                         "zh":  "昨天的奈良覺得怎麼樣呢？"
+                     },
+                     {
+                         "speaker":  "りん",
+                         "role":  "you",
+                         "display":  "とても 楽（たの）しかったです！／ 天気（てんき）も よかったです。",
+                         "tts":  "とてもたのしかったです。てんきもよかったです。",
+                         "zh":  "非常開心！／天氣也很好。"
+                     },
+                     {
+                         "speaker":  "櫃台",
+                         "role":  "staff",
+                         "display":  "よかったですね！／ 今日は どこか へ 行きますか。↗",
+                         "tts":  "よかったですね。きょうはどこかへいきますか。",
+                         "zh":  "太好了呢！／今天要去哪裡嗎？"
+                     },
+                     {
+                         "speaker":  "りん",
+                         "role":  "you",
+                         "display":  "はい、／ 嵐山（あらしやま）へ 紅葉（もみじ）を 見（み）に 行きたいです。",
+                         "tts":  "はい、あらしやまへもみじをみにいきたいです。",
+                         "zh":  "是的，／我想去嵐山看紅葉。"
+                     },
+                     {
+                         "speaker":  "りん",
+                         "role":  "you",
+                         "display":  "あと、／ おいしい 抹茶（まっちゃ）も 飲みたいです。",
+                         "tts":  "あと、おいしいまっちゃものみたいです。",
+                         "zh":  "另外，／我也想喝好喝的抹茶。"
+                     },
+                     {
+                         "speaker":  "櫃台",
+                         "role":  "staff",
+                         "display":  "嵐山の 中で、／ あのカフェが いちばん 有名（ゆうめい）ですよ。",
+                         "tts":  "あらしやまのなかで、あのカフェがいちばんゆうめいですよ。",
+                         "zh":  "在嵐山之中，／那間咖啡廳最有名喔。"
+                     },
+                     {
+                         "speaker":  "りん",
+                         "role":  "you",
+                         "display":  "わあ、／ お土産（みやげ）も 買いたいので、／ 行って みます！",
+                         "tts":  "わあ、おみやげもかいたいので、いってみます。",
+                         "zh":  "哇，／我也想買伴手禮，／去看看！"
+                     }
+                 ],
+    "quiz":  [
+                 {
+                     "id":  "q1",
+                     "objs":  [
+                                  "L12-01"
+                              ],
+                     "type":  "mcq",
+                     "prompt":  "「昨天是雨天。」（名詞過去肯定）正確是：",
+                     "tts":  "きのうはあめでした。",
+                     "options":  [
+                                     "昨日は 雨でした。",
+                                     "昨日は 雨かったです。",
+                                     "昨日は 雨です。",
+                                     "昨日は 雨ました。"
+                                 ],
+                     "ans":  0,
+                     "explain":  "名詞與 な形 過去肯定 = でした。"
+                 },
+                 {
+                     "id":  "q2",
+                     "objs":  [
+                                  "L12-02"
+                              ],
+                     "type":  "mcq",
+                     "prompt":  "「非常好吃！」＋「太好了！」的正確過去式是：",
+                     "tts":  "おいしかったです。よかったです。",
+                     "options":  [
+                                     "おいしかったです ／ よかったです",
+                                     "おいしいでした ／ いいでした",
+                                     "おいしかった ／ いかった",
+                                     "おいしくなかった ／ よくかった"
+                                 ],
+                     "ans":  0,
+                     "explain":  "い形去 い 加 かったです；いい → よかった。"
+                 },
+                 {
+                     "id":  "q3",
+                     "objs":  [
+                                  "L12-04"
+                              ],
+                     "type":  "mcq",
+                     "prompt":  "「在京都之中，這裡最有名。」：",
+                     "tts":  "きょうとのなかでここがいちばんゆうめいです。",
+                     "options":  [
+                                     "京都の中で ここが いちばん 有名です。",
+                                     "京都より ここが とても 有名です。",
+                                     "京都で ここが あまり 有名です。",
+                                     "京都に ここが 少し 有名です。"
+                                 ],
+                     "ans":  0,
+                     "explain":  "最高級句型：～の中で ～が いちばん ～。"
+                 },
+                 {
+                     "id":  "q4",
+                     "objs":  [
+                                  "L13-01",
+                                  "L13-02"
+                              ],
+                     "type":  "mcq",
+                     "prompt":  "「我想要護照套」vs.「我想買護照套」：",
+                     "tts":  "ほしいです。かいたいです。",
+                     "options":  [
+                                     "が ほしいです ／ を 買いたいです",
+                                     "を ほしいです ／ が 買いたいです",
+                                     "に ほしいです ／ で 買いたいです",
+                                     "は ほしいです ／ へ 買いたいです"
+                                 ],
+                     "ans":  0,
+                     "explain":  "物品用「がほしい」，動作受詞用「を買いたい」。"
+                 },
+                 {
+                     "id":  "q5",
+                     "objs":  [
+                                  "L13-03",
+                                  "L13-04"
+                              ],
+                     "type":  "mcq",
+                     "prompt":  "「今天要去某個地方吃拉麵嗎？」括號應填：",
+                     "tts":  "どこかへラーメンをたべにいきますか。",
+                     "options":  [
+                                     "どこか ／ に",
+                                     "なにか ／ で",
+                                     "だれか ／ を",
+                                     "いつか ／ より"
+                                 ],
+                     "ans":  0,
+                     "explain":  "「某個地方」= どこか；目的 = 食べに。"
+                 },
+                 {
+                     "id":  "q6",
+                     "objs":  [
+                                  "L12-02",
+                                  "L13-02"
+                              ],
+                     "type":  "self",
+                     "prompt":  "口說自評：大聲說出「非常好吃！謝謝款待」＋「我想去買伴手禮」。",
+                     "modelJp":  "とてもおいしかったです。ごちそうさまでした。お土産を買いに行きたいです。",
+                     "tts":  "とてもおいしかったです。ごちそうさまでした。おみやげをかいにいきたいです。"
+                 }
+             ],
+    "heroImg":  "assets/photo_shrine_torii.svg",
+    "scenarios":  [
+                      {
+                          "id":  "s1",
+                          "title":  "離開餐廳稱讚好吃",
+                          "turns":  [
+                                        {
+                                            "role":  "other",
+                                            "label":  "店員送客",
+                                            "jp":  "お味（あじ）は いかがでしたか。↗ ありがとうございました！",
+                                            "tts":  "おあじはいかがでしたか。ありがとうございました。",
+                                            "zh":  "請問味道合您口味嗎？謝謝光臨！"
+                                        },
+                                        {
+                                            "role":  "you",
+                                            "label":  "你的核心句",
+                                            "jp":  "とても おいしかったです！ごちそうさまでした。",
+                                            "tts":  "とてもおいしかったです。ごちそうさまでした。",
+                                            "zh":  "非常好吃！謝謝款待。"
+                                        },
+                                        {
+                                            "role":  "other",
+                                            "label":  "店員回應",
+                                            "jp":  "お口（くち）に合って よかったです！また お越（こ）しください。",
+                                            "tts":  "おくちにあってよかったです。またおこしください。",
+                                            "zh":  "合您胃口太好了！歡迎下次再來。"
+                                        }
+                                    ],
+                          "prelearn":  [
+                                           "お口に合う＝合胃口",
+                                           "ごちそうさまでした＝謝謝款待（餐後必說）",
+                                           "またお越しください＝歡迎再次光臨"
+                                       ]
+                      },
+                      {
+                          "id":  "s2",
+                          "title":  "告訴計程車想去買伴手禮",
+                          "turns":  [
+                                        {
+                                            "role":  "other",
+                                            "label":  "司機詢問",
+                                            "jp":  "次（つぎ）は どちらへ 向（む）かわれますか。↗",
+                                            "tts":  "つぎはどちらへむかわれますか。",
+                                            "zh":  "請問接下來要往哪裡去呢？"
+                                        },
+                                        {
+                                            "role":  "you",
+                                            "label":  "你的核心句",
+                                            "jp":  "お土産（みやげ）を 買（か）いに 行きたいです。東京駅へ お願いします。",
+                                            "tts":  "おみやげをかいにいきたいです。とうきょうえきへおねがいします。",
+                                            "zh":  "我想去買伴手禮。麻煩去東京車站。"
+                                        },
+                                        {
+                                            "role":  "other",
+                                            "label":  "司機回應",
+                                            "jp":  "承知しました。駅ビルなら お土産がたくさん ありますよ。",
+                                            "tts":  "しょうちしました。えきビルならおみやげがたくさんありますよ。",
+                                            "zh":  "明白了。車站大樓的話有很多伴手禮喔。"
+                                        }
+                                    ],
+                          "prelearn":  [
+                                           "向かわれますか＝前往哪裡",
+                                           "駅ビル＝車站共構大樓",
+                                           "たくさん＝很多"
+                                       ]
+                      },
+                      {
+                          "id":  "s3",
+                          "title":  "問店員最受歡迎的商品",
+                          "turns":  [
+                                        {
+                                            "role":  "other",
+                                            "label":  "店員招呼",
+                                            "jp":  "ご試食（ししょく）も できますので、どうぞ ご覧ください。",
+                                            "tts":  "ごししょくもできますので、どうぞごらんください。",
+                                            "zh":  "這裡也可以試吃，歡迎慢慢看喔。"
+                                        },
+                                        {
+                                            "role":  "you",
+                                            "label":  "你的核心句",
+                                            "jp":  "この中で いちばん 人気（にんき）は 何ですか。↗",
+                                            "tts":  "このなかでいちばんにんきはなんですか。",
+                                            "zh":  "請問這裡面最受歡迎的是什麼？"
+                                        },
+                                        {
+                                            "role":  "other",
+                                            "label":  "店員回應",
+                                            "jp":  "こちらの 宇治抹茶（うじまっちゃ）クッキーが 一番売（う）れています！",
+                                            "tts":  "こちらのうじまっちゃクッキーがいちばんうれています。",
+                                            "zh":  "這款宇治抹茶餅乾賣得最好！"
+                                        }
+                                    ],
+                          "prelearn":  [
+                                           "試食（ししょく）＝試吃",
+                                           "一番売れています＝賣得最好",
+                                           "ご覧ください＝請看"
+                                       ]
+                      },
+                      {
+                          "id":  "s4",
+                          "title":  "與旅伴提議找地方喝飲料",
+                          "turns":  [
+                                        {
+                                            "role":  "other",
+                                            "label":  "旅伴說",
+                                            "jp":  "たくさん 歩きましたね。少し 疲（つか）れました。",
+                                            "tts":  "たくさんあるきましたね。すこしつかれました。",
+                                            "zh":  "走了好多路呢。有點累了。"
+                                        },
+                                        {
+                                            "role":  "you",
+                                            "label":  "你的核心句",
+                                            "jp":  "そうですね。どこかで 何か 飲（の）みたいですね。",
+                                            "tts":  "そうですね。どこかでなにかのみたいですね。",
+                                            "zh":  "對呀。好想在某個地方喝點什麼呢。"
+                                        },
+                                        {
+                                            "role":  "other",
+                                            "label":  "旅伴回應",
+                                            "jp":  "あ、あそこに いい カフェが ありますよ！行ってみましょう。",
+                                            "tts":  "あ、あそこにいいカフェがありますよ。いってみましょう。",
+                                            "zh":  "啊，那邊有間不錯的咖啡廳喔！去看看吧。"
+                                        }
+                                    ],
+                          "prelearn":  [
+                                           "疲れました＝累了",
+                                           "いいカフェ＝不錯的咖啡廳",
+                                           "行ってみましょう＝去看看吧"
+                                       ]
+                      }
+                  ]
 };
 
 const defaultState = {
-  theme: "light",
-  rate: 1.0,
-  mode: "full",
-  activeTab: "warmup",
-  warmupDone: {},
-  cardsMastered: {},
-  cardFilter: "all",
-  blindMode: true,
-  grammarAns: {},
-  quizAns: {},
-  quizSelf: null,
-  roleplay: false
+  theme: "light", rate: 1.0, mode: "full", activeTab: "warmup",
+  warmupDone: {}, cardsMastered: {}, cardFilter: "all", blindMode: true,
+  grammarAns: {}, quizAns: {}, quizSelf: null, roleplay: false
 };
-
 let state = loadState();
 function loadState() {
   try {
@@ -633,29 +1312,18 @@ function loadState() {
     return { ...structuredClone(defaultState), ...JSON.parse(raw) };
   } catch { return structuredClone(defaultState); }
 }
-function saveState() {
-  try { localStorage.setItem(LESSON_DATA.storageKey, JSON.stringify(state)); } catch {}
-}
+function saveState() { try { localStorage.setItem(LESSON_DATA.storageKey, JSON.stringify(state)); } catch {} }
 
-// TTS
 let jaVoices = [], selectedVoiceURI = null;
 let shadowTimer = null, shadowRunning = false, shadowPaused = false, shadowIndex = 0;
+let scPlayToken = 0;
 
 function initVoices() {
   const voiceSelect = document.getElementById("voiceSelect");
   const voiceWarn = document.getElementById("voiceWarn");
-  if (!("speechSynthesis" in window)) {
-    voiceWarn.classList.remove("hidden");
-    voiceSelect.style.display = "none";
-    return;
-  }
-  const all = window.speechSynthesis.getVoices();
-  jaVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith("ja"));
-  if (jaVoices.length === 0) {
-    voiceWarn.classList.remove("hidden");
-    voiceSelect.innerHTML = `<option value="">無 ja-JP 語音</option>`;
-    return;
-  }
+  if (!("speechSynthesis" in window)) { voiceWarn.classList.remove("hidden"); voiceSelect.style.display = "none"; return; }
+  jaVoices = window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith("ja"));
+  if (jaVoices.length === 0) { voiceWarn.classList.remove("hidden"); voiceSelect.innerHTML = `<option value="">無 ja-JP 語音</option>`; return; }
   voiceWarn.classList.add("hidden");
   const preferred = ["Nanami", "Keita", "Google 日本語", "Kyoko", "Otoya", "Haruka", "Ayumi", "Ichiro"];
   jaVoices.sort((a, b) => {
@@ -663,7 +1331,7 @@ function initVoices() {
     const bi = preferred.findIndex(p => b.name.includes(p));
     return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
   });
-  voiceSelect.innerHTML = jaVoices.map(v => `<option value="${v.voiceURI}">${v.name.replace(/Microsoft |Google /g, "").slice(0, 22)}</option>`).join("");
+  voiceSelect.innerHTML = jaVoices.map(v => `<option value="${v.voiceURI}">${v.name.replace(/Microsoft |Google /g, "").slice(0, 20)}</option>`).join("");
   if (!selectedVoiceURI || !jaVoices.some(v => v.voiceURI === selectedVoiceURI)) selectedVoiceURI = jaVoices[0].voiceURI;
   voiceSelect.value = selectedVoiceURI;
 }
@@ -686,24 +1354,20 @@ function speak(text, opts = {}) {
 }
 
 function bindSpeakButtons(root) {
-  root.querySelectorAll(".speak-btn[data-tts]").forEach(btn => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      speak(btn.dataset.tts, { btn });
-    });
-  });
+  root.querySelectorAll(".speak-btn[data-tts]").forEach(btn => btn.addEventListener("click", (e) => { e.stopPropagation(); speak(btn.dataset.tts, { btn }); }));
 }
 
-// Header & Mode
 function hydrateStaticHeaders() {
+  document.getElementById("headerBrand").textContent = `${LESSON_DATA.id} · 京都旅人日語筆記`;
   document.getElementById("brandStamp").textContent = LESSON_DATA.id;
   document.getElementById("brandTitle").textContent = LESSON_DATA.title;
   document.getElementById("brandSubtitle").textContent = LESSON_DATA.subtitle;
+  document.getElementById("heroImg").src = LESSON_DATA.heroImg || "assets/t01_hero_kyoto_cafe.svg";
   document.getElementById("quickSummary").innerHTML = LESSON_DATA.quickSummary;
   document.getElementById("tabCardsLabel").innerHTML = `1. ${LESSON_DATA.tabLabels.cards} <span class="tab-badge" id="badge-cards">0/${LESSON_DATA.cards.length}</span>`;
   document.getElementById("tabGrammarLabel").innerHTML = `2. ${LESSON_DATA.tabLabels.grammar} <span class="tab-badge" id="badge-grammar">0/${LESSON_DATA.grammarDrills.length}</span>`;
   document.getElementById("tabTrainerLabel").textContent = `3. ${LESSON_DATA.tabLabels.trainer}`;
-  document.getElementById("tabDialogueLabel").textContent = `4. ${LESSON_DATA.tabLabels.dialogue}`;
+  document.getElementById("tabDialogueLabel").textContent = `4. 情境實用句與對話`;
   document.getElementById("warmupTitle").textContent = LESSON_DATA.warmupTitle;
   document.getElementById("warmupSub").textContent = LESSON_DATA.warmupSub;
   document.getElementById("cardsTitle").textContent = LESSON_DATA.cardsTitle;
@@ -716,30 +1380,19 @@ function hydrateStaticHeaders() {
   document.getElementById("tableRightTitle").textContent = LESSON_DATA.tableRightTitle;
   document.getElementById("trainerBoxTitle").textContent = LESSON_DATA.trainerBoxTitle;
   document.getElementById("rescueTitle").textContent = LESSON_DATA.rescueTitle;
-  document.getElementById("rescueSub").textContent = LESSON_DATA.rescueSub;
   document.getElementById("dialogueTitle").textContent = LESSON_DATA.dialogueTitle;
   document.getElementById("quizTitle").textContent = `${LESSON_DATA.id} 課後小測驗（6 題即時批改）`;
 }
 
-function applyTheme() {
-  document.documentElement.setAttribute("data-theme", state.theme);
-  document.getElementById("themeToggle").textContent = state.theme === "dark" ? "☀️" : "🌙";
-}
-function applySpeed() {
-  document.getElementById("speed075").classList.toggle("active", state.rate === 0.75);
-  document.getElementById("speed100").classList.toggle("active", state.rate === 1.0);
-}
+function applyTheme() { document.documentElement.setAttribute("data-theme", state.theme); document.getElementById("themeToggle").textContent = state.theme === "dark" ? "☀️" : "🌙"; }
+function applySpeed() { document.getElementById("speed075").classList.toggle("active", state.rate === 0.75); document.getElementById("speed100").classList.toggle("active", state.rate === 1.0); }
 let quickInterval = null, quickSeconds = 600;
 function applyMode() {
   const isQuick = state.mode === "quick";
   document.getElementById("modeFull").classList.toggle("active", !isQuick);
   document.getElementById("modeQuick").classList.toggle("active", isQuick);
   document.getElementById("quickBanner").classList.toggle("hidden", !isQuick);
-  if (isQuick && state.cardFilter === "all") {
-    state.cardFilter = "key";
-    renderCardFilters();
-    renderCardGrid();
-  }
+  if (isQuick && state.cardFilter === "all") { state.cardFilter = "key"; renderCardFilters(); renderCardGrid(); }
   renderWarmup();
 }
 
@@ -761,28 +1414,22 @@ function renderProgress() {
   const cDone = LESSON_DATA.cards.filter(c => state.cardsMastered[c.id]).length;
   const gDone = LESSON_DATA.grammarDrills.filter(g => state.grammarAns[g.id] === g.ans).length;
   const qDone = LESSON_DATA.quiz.filter(q => q.type === "mcq" ? state.quizAns[q.id] === q.ans : state.quizSelf !== null).length;
-
   document.getElementById("badge-warmup").textContent = `${wDone}/${LESSON_DATA.warmup.length}`;
   document.getElementById("badge-cards").textContent = `${cDone}/${LESSON_DATA.cards.length}`;
   document.getElementById("badge-grammar").textContent = `${gDone}/${LESSON_DATA.grammarDrills.length}`;
   document.getElementById("badge-quiz").textContent = `${qDone}/${LESSON_DATA.quiz.length}`;
-
   const total = LESSON_DATA.warmup.length + LESSON_DATA.cards.length + LESSON_DATA.grammarDrills.length + LESSON_DATA.quiz.length;
   const pct = Math.round(((wDone + cDone + gDone + qDone) / total) * 100);
   document.getElementById("progressText").textContent = `進度 ${pct}%`;
   document.getElementById("progressFill").style.width = `${pct}%`;
-
   const objStatus = computeObjectiveStatus();
-  document.getElementById("objTags").innerHTML = LESSON_DATA.objectives.map(obj => {
-    const cls = objStatus[obj] === "強項" ? "obj-tag done" : "obj-tag";
-    return `<span class="${cls}">${obj}${objStatus[obj] === "強項" ? " ✓" : ""}</span>`;
-  }).join("");
+  document.getElementById("objTags").innerHTML = LESSON_DATA.objectives.map(obj => `<span class="${objStatus[obj] === "強項" ? "obj-tag done" : "obj-tag"}">${obj}${objStatus[obj] === "強項" ? " ✓" : ""}</span>`).join("");
 }
 
 function switchTab(tabId) {
-  stopShadowing();
-  state.activeTab = tabId;
-  saveState();
+  stopShadowing(); scPlayToken++;
+  document.querySelectorAll(".sc-turn.playing").forEach(el => el.classList.remove("playing"));
+  state.activeTab = tabId; saveState();
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `panel-${tabId}`));
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -796,14 +1443,9 @@ document.getElementById("modeQuick").addEventListener("click", () => { state.mod
 document.getElementById("themeToggle").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); });
 document.getElementById("resetBtn").addEventListener("click", () => {
   if (confirm(`確定要重置 ${LESSON_DATA.id} 的所有學習紀錄與測驗答案嗎？`)) {
-    stopShadowing();
-    state = structuredClone(defaultState);
-    saveState();
-    renderAll();
-    switchTab("warmup");
+    stopShadowing(); state = structuredClone(defaultState); saveState(); renderAll(); switchTab("warmup");
   }
 });
-
 document.getElementById("timerToggle").addEventListener("click", () => {
   const btn = document.getElementById("timerToggle");
   if (quickInterval) { clearInterval(quickInterval); quickInterval = null; btn.textContent = "繼續計時"; return; }
@@ -815,199 +1457,128 @@ document.getElementById("timerToggle").addEventListener("click", () => {
   }, 1000);
 });
 
-// Tab 0: Warmup
 function renderWarmup() {
   const grid = document.getElementById("warmupGrid");
   grid.innerHTML = LESSON_DATA.warmup.map(item => {
     const done = !!state.warmupDone[item.id];
     const dim = state.mode === "quick" && !item.quick ? "hidden-in-quick" : "";
-    return `
-      <div class="warmup-item ${done ? "checked" : ""} ${dim}">
-        <div class="warmup-tag">${item.tag}</div>
-        <div class="warmup-right jp">${item.jp}</div>
-        <div class="warmup-romaji">${item.sub}</div>
-        <div style="font-size:0.84rem;color:var(--ink-muted);">${item.tip}</div>
-        <div class="warmup-actions">
-          <button class="speak-btn" data-tts="${item.tts || item.jp}">🔊 聽發音</button>
-          <label class="check-label"><input type="checkbox" ${done ? "checked" : ""} onchange="toggleWarmup('${item.id}', this.checked)"> 已完成跟讀</label>
-        </div>
-      </div>`;
+    return `<div class="warmup-item ${done ? "checked" : ""} ${dim}">
+      <div class="warmup-tag">${item.tag}</div>
+      <div class="warmup-right jp">${item.jp}</div>
+      <div class="warmup-romaji">${item.sub}</div>
+      <div style="font-size:0.84rem;color:var(--ink-muted);">${item.tip}</div>
+      <div class="warmup-actions">
+        <button class="speak-btn" data-tts="${item.tts || item.jp}">🔊 聽發音</button>
+        <label class="check-label"><input type="checkbox" ${done ? "checked" : ""} onchange="toggleWarmup('${item.id}', this.checked)"> 已完成跟讀</label>
+      </div>
+    </div>`;
   }).join("");
   bindSpeakButtons(grid);
 }
 function toggleWarmup(id, checked) { state.warmupDone[id] = checked; saveState(); renderWarmup(); renderProgress(); }
 
-// Tab 1: Flip Cards & Drill
 function renderCardFilters() {
   const el = document.getElementById("cardFilters");
-  el.innerHTML = LESSON_DATA.cardFilters.map(f =>
-    `<button class="pill-btn ${state.cardFilter === f.id ? "active" : ""}" data-filter="${f.id}">${f.label}</button>`
-  ).join("");
-  el.querySelectorAll(".pill-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      state.cardFilter = btn.dataset.filter;
-      saveState();
-      renderCardFilters();
-      renderCardGrid();
-    });
-  });
+  el.innerHTML = LESSON_DATA.cardFilters.map(f => `<button class="pill-btn ${state.cardFilter === f.id ? "active" : ""}" data-filter="${f.id}">${f.label}</button>`).join("");
+  el.querySelectorAll(".pill-btn").forEach(btn => btn.addEventListener("click", () => { state.cardFilter = btn.dataset.filter; saveState(); renderCardFilters(); renderCardGrid(); }));
 }
 document.getElementById("blindToggle").addEventListener("click", () => {
-  state.blindMode = !state.blindMode;
-  saveState();
+  state.blindMode = !state.blindMode; saveState();
   document.getElementById("blindToggle").textContent = `👁 盲讀提示：${state.blindMode ? "開" : "關"}`;
   renderCardGrid();
 });
 
 function renderCardGrid() {
   const grid = document.getElementById("cardGrid");
-  const list = LESSON_DATA.cards.filter(c => {
-    if (state.cardFilter === "all") return true;
-    if (state.cardFilter === "key") return c.key;
-    return c.cat === state.cardFilter;
-  });
+  const list = LESSON_DATA.cards.filter(c => state.cardFilter === "all" ? true : (state.cardFilter === "key" ? c.key : c.cat === state.cardFilter));
   grid.innerHTML = list.map(c => {
     const mastered = !!state.cardsMastered[c.id];
-    return `
-      <div class="flip-card" data-id="${c.id}">
-        <div class="flip-inner">
-          <div class="flip-face flip-front ${mastered ? "mastered" : ""}">
-            <div class="card-top">
-              <span class="cat-chip ${c.key ? "key" : ""}">${c.key ? "★重點" : c.catLabel}</span>
-              <button class="speak-btn" data-tts="${c.tts || c.jp}" title="聽發音">🔊</button>
-            </div>
-            <div class="fc-word jp">${c.jp}</div>
-            <div class="fc-hint">${state.blindMode ? "點擊翻面核對意思" : c.sub}</div>
-          </div>
-          <div class="flip-face flip-back ${mastered ? "mastered" : ""}">
-            <div class="card-top">
-              <span class="cat-chip">${c.catLabel}</span>
-              <button class="speak-btn" data-tts="${c.tts || c.jp}" title="聽發音">🔊</button>
-            </div>
-            <div>
-              <div class="fc-zh">${c.zh}</div>
-              <div class="fc-sub">${c.sub}</div>
-            </div>
-            <button class="master-btn ${mastered ? "on" : ""}" data-master="${c.id}">${mastered ? "✓ 已熟記" : "標記熟記"}</button>
-          </div>
-        </div>
-      </div>`;
+    const front = c.img
+      ? `<div class="card-photo-wrap"><img src="${c.img}" alt="${c.jp}"><div class="card-photo-overlay"><span class="cat-chip ${c.key ? "key" : ""}">${c.key ? "★重點" : c.catLabel}</span><button class="speak-btn" data-tts="${c.tts || c.jp}">🔊</button></div></div>
+         <div class="card-body-pad"><div class="fc-word jp">${c.jp}</div><div class="fc-hint">${state.blindMode ? "點擊翻面核對" : c.sub}</div></div>`
+      : `<div class="card-body-pad" style="height:100%;"><div class="card-top"><span class="cat-chip ${c.key ? "key" : ""}">${c.key ? "★重點" : c.catLabel}</span><button class="speak-btn" data-tts="${c.tts || c.jp}">🔊</button></div>
+         <div class="fc-word jp">${c.jp}</div><div class="fc-hint">${state.blindMode ? "點擊翻面核對" : c.sub}</div></div>`;
+    return `<div class="flip-card" data-id="${c.id}"><div class="flip-inner">
+      <div class="flip-face flip-front ${c.img ? "" : "plain-card"} ${c.key ? "key-card" : ""} ${mastered ? "mastered" : ""}">${front}</div>
+      <div class="flip-face flip-back ${mastered ? "mastered" : ""}">
+        <div class="card-top"><span class="cat-chip">${c.catLabel}</span><button class="speak-btn" data-tts="${c.tts || c.jp}">🔊</button></div>
+        <div><div class="fc-zh">${c.zh}</div><div class="fc-sub">${c.sub}</div></div>
+        <button class="master-btn ${mastered ? "on" : ""}" data-master="${c.id}">${mastered ? "✓ 已熟記" : "標記熟記"}</button>
+      </div></div></div>`;
   }).join("");
-  grid.querySelectorAll(".flip-card").forEach(card => {
-    card.addEventListener("click", (e) => {
-      if (e.target.closest(".speak-btn") || e.target.closest(".master-btn")) return;
-      card.classList.toggle("flipped");
-    });
-  });
-  grid.querySelectorAll(".master-btn").forEach(btn => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const id = btn.dataset.master;
-      state.cardsMastered[id] = !state.cardsMastered[id];
-      saveState();
-      btn.closest(".flip-card").querySelectorAll(".flip-face").forEach(f => f.classList.toggle("mastered", state.cardsMastered[id]));
-      btn.classList.toggle("on", state.cardsMastered[id]);
-      btn.textContent = state.cardsMastered[id] ? "✓ 已熟記" : "標記熟記";
-      renderProgress();
-    });
-  });
+  grid.querySelectorAll(".flip-card").forEach(card => card.addEventListener("click", (e) => { if (e.target.closest(".speak-btn") || e.target.closest(".master-btn")) return; card.classList.toggle("flipped"); }));
+  grid.querySelectorAll(".master-btn").forEach(btn => btn.addEventListener("click", (e) => {
+    e.stopPropagation(); const id = btn.dataset.master;
+    state.cardsMastered[id] = !state.cardsMastered[id]; saveState();
+    btn.closest(".flip-card").querySelectorAll(".flip-face").forEach(f => f.classList.toggle("mastered", state.cardsMastered[id]));
+    btn.classList.toggle("on", state.cardsMastered[id]); btn.textContent = state.cardsMastered[id] ? "✓ 已熟記" : "標記熟記";
+    renderProgress();
+  }));
   bindSpeakButtons(grid);
 }
 
 let cDrill = { items: [], idx: 0, score: 0, answered: false };
-function startCardDrill() {
-  cDrill = { items: [...LESSON_DATA.cards].sort(() => Math.random() - 0.5).slice(0, 5), idx: 0, score: 0, answered: false };
-  renderCardDrill();
-}
+function startCardDrill() { cDrill = { items: [...LESSON_DATA.cards].sort(() => Math.random() - 0.5).slice(0, 5), idx: 0, score: 0, answered: false }; renderCardDrill(); }
 function renderCardDrill() {
   const box = document.getElementById("cardDrillBox");
   if (cDrill.idx >= cDrill.items.length) {
-    box.innerHTML = `<div style="font-size:1.1rem;font-weight:800;color:var(--indigo);">快篩完成！得分：${cDrill.score} / 5</div>
-      <p style="font-size:0.86rem;color:var(--ink-muted);margin:6px 0 12px;">多練習幾輪，讓反應速度加快到 2 秒內！</p>
-      <button class="btn btn-primary btn-sm" onclick="startCardDrill()">🎲 再測 5 題</button>`;
-    return;
+    box.innerHTML = `<div style="font-size:1.1rem;font-weight:800;color:var(--secondary);">快篩完成！得分：${cDrill.score} / 5</div>
+      <p style="font-size:0.86rem;color:var(--ink-muted);margin:6px 0 12px;">多刷幾輪，目標反應速度 2 秒內！</p>
+      <button class="btn btn-primary btn-sm" onclick="startCardDrill()">🎲 再測 5 題</button>`; return;
   }
   const cur = cDrill.items[cDrill.idx];
-  const distractors = LESSON_DATA.cards.filter(x => x.id !== cur.id).sort(() => Math.random() - 0.5).slice(0, 3);
-  const options = [cur, ...distractors].sort(() => Math.random() - 0.5);
-  box.innerHTML = `
-    <div style="font-size:0.8rem;color:var(--ink-muted);font-weight:700;margin-bottom:6px;">第 ${cDrill.idx + 1} / 5 題 ｜ 目前得分 ${cDrill.score}</div>
+  const options = [cur, ...LESSON_DATA.cards.filter(x => x.id !== cur.id).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+  box.innerHTML = `<div style="font-size:0.8rem;color:var(--ink-muted);font-weight:700;margin-bottom:6px;">第 ${cDrill.idx + 1} / 5 題 ｜ 目前得分 ${cDrill.score}</div>
     <div class="drill-prompt jp"><span>${cur.jp}</span><button class="speak-btn" data-tts="${cur.tts || cur.jp}">🔊 聽音提示</button></div>
     <div class="choice-grid">${options.map(o => `<button class="choice-btn" data-id="${o.id}">${o.zh}</button>`).join("")}</div>
     <div class="feedback" id="cDrillFb"></div>`;
   bindSpeakButtons(box);
-  box.querySelectorAll(".choice-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      if (cDrill.answered) return;
-      cDrill.answered = true;
-      const ok = btn.dataset.id === cur.id;
-      if (ok) cDrill.score++;
-      box.querySelectorAll(".choice-btn").forEach(b => { b.disabled = true; if (b.dataset.id === cur.id) b.classList.add("correct"); });
-      if (!ok) btn.classList.add("wrong");
-      const fb = document.getElementById("cDrillFb");
-      fb.className = `feedback show ${ok ? "ok" : "err"}`;
-      fb.innerHTML = `${ok ? "✓ 答對了！" : "✗ 正解：" + cur.zh}（${cur.sub}） <button class="btn btn-outline btn-sm" style="margin-left:8px;" onclick="nextCardDrill()">下一題 →</button>`;
-    });
-  });
+  box.querySelectorAll(".choice-btn").forEach(btn => btn.addEventListener("click", () => {
+    if (cDrill.answered) return; cDrill.answered = true;
+    const ok = btn.dataset.id === cur.id; if (ok) cDrill.score++;
+    box.querySelectorAll(".choice-btn").forEach(b => { b.disabled = true; if (b.dataset.id === cur.id) b.classList.add("correct"); });
+    if (!ok) btn.classList.add("wrong");
+    const fb = document.getElementById("cDrillFb"); fb.className = `feedback show ${ok ? "ok" : "err"}`;
+    fb.innerHTML = `${ok ? "✓ 答對了！" : "✗ 正解：" + cur.zh}（${cur.sub}） <button class="btn btn-outline btn-sm" style="margin-left:8px;" onclick="nextCardDrill()">下一題 →</button>`;
+  }));
 }
 function nextCardDrill() { cDrill.idx++; cDrill.answered = false; renderCardDrill(); }
 
-// Tab 2: Grammar Rules & Drills
 function renderRules() {
   const el = document.getElementById("ruleGrid");
   el.innerHTML = LESSON_DATA.rules.map(r => `
     <div class="rule-card">
-      <span class="rule-badge ${r.exc ? "exc" : ""}">${r.badge}</span>
-      <div style="font-size:0.86rem;font-weight:700;margin-bottom:4px;">${r.formula}</div>
-      <div class="jp" style="font-size:1rem;font-weight:800;margin-bottom:2px;">${r.ex}</div>
-      <div style="font-size:0.8rem;color:var(--ink-muted);margin-bottom:6px;">${r.zh}</div>
-      <button class="speak-btn" data-tts="${r.tts}">🔊 聽例句</button>
+      ${r.img ? `<img class="rule-img" src="${r.img}" alt="${r.ex}">` : ""}
+      <div class="rule-card-body">
+        <span class="rule-badge ${r.exc ? "exc" : ""}">${r.badge}</span>
+        <div style="font-size:0.84rem;font-weight:700;">${r.formula}</div>
+        <div class="jp" style="font-size:0.98rem;font-weight:800;">${r.ex}</div>
+        <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:6px;">${r.zh}</div>
+        <button class="speak-btn" style="align-self:flex-start;margin-top:auto;" data-tts="${r.tts}">🔊 聽例句</button>
+      </div>
     </div>`).join("");
   bindSpeakButtons(el);
 }
 function renderGrammarDrills() {
   const el = document.getElementById("grammarDrills");
   el.innerHTML = LESSON_DATA.grammarDrills.map((g, i) => {
-    const picked = state.grammarAns[g.id];
-    const isOk = picked === g.ans;
-    return `
-      <div class="grammar-item">
-        <div style="font-size:0.74rem;color:var(--ink-muted);font-weight:700;">第 ${i + 1} 題 · <span class="obj-tag">${g.obj}</span></div>
-        <div class="grammar-sentence jp">${g.before}<span class="blank-slot ${picked ? (isOk ? "ok" : "err") : ""}">${picked || "＿"}</span>${g.after}</div>
-        <div style="font-size:0.84rem;color:var(--ink-muted);">${g.zh}</div>
-        <div class="chip-row">
-          ${g.options.map(opt => {
-            let cls = "chip-opt";
-            if (picked === opt) cls += isOk ? " correct" : " wrong";
-            else if (picked && opt === g.ans) cls += " correct";
-            return `<button class="${cls}" onclick="pickGrammar('${g.id}','${opt.replace(/'/g, "\\'")}')">${opt}</button>`;
-          }).join("")}
-          <button class="speak-btn" data-tts="${g.fullTts}">🔊 聽完整句</button>
-        </div>
-        ${picked ? `<div class="feedback show ${isOk ? "ok" : "err"}">${isOk ? "✓ 正確！" : "✗ 正解是「" + g.ans + "」。"}${g.note}</div>` : ""}
-      </div>`;
+    const picked = state.grammarAns[g.id], isOk = picked === g.ans;
+    return `<div class="grammar-item">
+      <div style="font-size:0.74rem;color:var(--ink-muted);font-weight:700;">第 ${i + 1} 題 · <span class="obj-tag">${g.obj}</span></div>
+      <div class="grammar-sentence jp">${g.before}<span class="blank-slot ${picked ? (isOk ? "ok" : "err") : ""}">${picked || "＿"}</span>${g.after}</div>
+      <div style="font-size:0.84rem;color:var(--ink-muted);">${g.zh}</div>
+      <div class="chip-row">${g.options.map(opt => `<button class="chip-opt ${picked === opt ? (isOk ? "correct" : "wrong") : (picked && opt === g.ans ? "correct" : "")}" onclick="pickGrammar('${g.id}','${opt.replace(/'/g, "\\'")}')">${opt}</button>`).join("")}<button class="speak-btn" data-tts="${g.fullTts}">🔊 聽完整句</button></div>
+      ${picked ? `<div class="feedback show ${isOk ? "ok" : "err"}">${isOk ? "✓ 正確！" : "✗ 正解是「" + g.ans + "」。"}${g.note}</div>` : ""}
+    </div>`;
   }).join("");
   bindSpeakButtons(el);
 }
-function pickGrammar(id, opt) {
-  state.grammarAns[id] = opt;
-  saveState();
-  renderGrammarDrills();
-  renderProgress();
-  const item = LESSON_DATA.grammarDrills.find(x => x.id === id);
-  if (item) speak(item.fullTts);
-}
+function pickGrammar(id, opt) { state.grammarAns[id] = opt; saveState(); renderGrammarDrills(); renderProgress(); const item = LESSON_DATA.grammarDrills.find(x => x.id === id); if (item) speak(item.fullTts); }
 
-// Tab 3: Reference Tables & Dual-Mode Trainer
 function renderRefTables() {
-  const fill = (selector, rows) => {
-    const tb = document.querySelector(selector + " tbody");
-    tb.innerHTML = rows.map(r => `
-      <tr class="${r.hl ? "highlight" : ""}">
-        <td class="jp">${r.label}${r.hl ? '<span class="star-tag">★</span>' : ""}</td>
-        <td class="jp">${r.val}</td>
-        <td><button class="speak-btn" data-tts="${r.tts}">🔊</button></td>
-      </tr>`).join("");
+  const fill = (sel, rows) => {
+    const tb = document.querySelector(sel + " tbody");
+    tb.innerHTML = rows.map(r => `<tr class="${r.hl ? "highlight" : ""}"><td class="jp">${r.label}${r.hl ? '<span class="star-tag">★</span>' : ""}</td><td class="jp">${r.val}</td><td><button class="speak-btn" data-tts="${r.tts}">🔊</button></td></tr>`).join("");
     bindSpeakButtons(tb);
   };
   fill("#tableLeft", LESSON_DATA.tableLeft);
@@ -1016,21 +1587,15 @@ function renderRefTables() {
 
 let tMode = "read", tIdx = 0, tRevealed = false, tListenAns = null, tOptions = [];
 function nextTrainerItem() {
-  tIdx = Math.floor(Math.random() * LESSON_DATA.trainerItems.length);
-  tRevealed = false;
-  tListenAns = null;
+  tIdx = Math.floor(Math.random() * LESSON_DATA.trainerItems.length); tRevealed = false; tListenAns = null;
   const cur = LESSON_DATA.trainerItems[tIdx];
-  const others = LESSON_DATA.trainerItems.filter((_, i) => i !== tIdx).sort(() => Math.random() - 0.5).slice(0, 3);
-  tOptions = [cur, ...others].sort(() => Math.random() - 0.5);
-  renderTrainer();
-  if (tMode === "listen") speak(cur.tts);
+  tOptions = [cur, ...LESSON_DATA.trainerItems.filter((_, i) => i !== tIdx).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+  renderTrainer(); if (tMode === "listen") speak(cur.tts);
 }
 function renderTrainer() {
-  const box = document.getElementById("trainerBox");
-  const cur = LESSON_DATA.trainerItems[tIdx];
+  const box = document.getElementById("trainerBox"), cur = LESSON_DATA.trainerItems[tIdx];
   if (tMode === "read") {
-    box.innerHTML = `
-      <div style="font-size:0.84rem;color:var(--ink-muted);font-weight:700;">先試著大聲唸出對應日文，再點擊顯示答案：</div>
+    box.innerHTML = `<div style="font-size:0.84rem;color:var(--ink-muted);font-weight:700;">先試著大聲唸出對應日文，再點擊顯示答案：</div>
       <div class="trainer-display jp">${cur.prompt}</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
         <button class="btn btn-primary btn-sm" onclick="revealTrainer()">${tRevealed ? "已顯示答案" : "顯示答案＋發音"}</button>
@@ -1038,64 +1603,79 @@ function renderTrainer() {
       </div>
       ${tRevealed ? `<div class="feedback show ok" style="text-align:center;font-size:1.1rem;margin-top:12px;"><span class="jp">${cur.answer}</span><br><span style="font-size:0.84rem;color:var(--ink-muted);">${cur.zh}</span></div>` : ""}`;
   } else {
-    box.innerHTML = `
-      <div style="font-size:0.84rem;color:var(--ink-muted);font-weight:700;">聽音辨識：點擊喇叭，選出正確項目！</div>
-      <div style="text-align:center;margin:14px 0;"><button class="btn btn-accent" data-tts="${cur.tts}">🔊 播放日語（${state.rate}×）</button></div>
-      <div class="choice-grid">
-        ${tOptions.map(o => {
-          let cls = "choice-btn";
-          if (tListenAns !== null) {
-            if (o.prompt === cur.prompt) cls += " correct";
-            else if (o.prompt === tListenAns) cls += " wrong";
-          }
-          return `<button class="${cls}" ${tListenAns !== null ? "disabled" : ""} onclick="pickListenTrainer('${o.prompt.replace(/'/g, "\\'")}')">${o.zh}</button>`;
-        }).join("")}
-      </div>
+    box.innerHTML = `<div style="font-size:0.84rem;color:var(--ink-muted);font-weight:700;">聽音辨識：點擊喇叭，選出正確項目！</div>
+      <div style="text-align:center;margin:14px 0;"><button class="btn btn-secondary" data-tts="${cur.tts}">🔊 播放日語（${state.rate}×）</button></div>
+      <div class="choice-grid">${tOptions.map(o => `<button class="choice-btn ${tListenAns !== null ? (o.prompt === cur.prompt ? "correct" : (o.prompt === tListenAns ? "wrong" : "")) : ""}" ${tListenAns !== null ? "disabled" : ""} onclick="pickListenTrainer('${o.prompt.replace(/'/g, "\\'")}')">${o.zh}</button>`).join("")}</div>
       ${tListenAns !== null ? `<div class="feedback show ${tListenAns === cur.prompt ? "ok" : "err"}">${tListenAns === cur.prompt ? "✓ 聽懂了！" : "✗ 正解：" + cur.zh}（<span class="jp">${cur.answer}</span>）</div>` : ""}`;
   }
   bindSpeakButtons(box);
 }
 function revealTrainer() { tRevealed = true; renderTrainer(); speak(LESSON_DATA.trainerItems[tIdx].tts); }
 function pickListenTrainer(val) { tListenAns = val; renderTrainer(); }
-
-document.getElementById("tModeRead").addEventListener("click", () => {
-  tMode = "read";
-  document.getElementById("tModeRead").classList.add("active");
-  document.getElementById("tModeListen").classList.remove("active");
-  nextTrainerItem();
-});
-document.getElementById("tModeListen").addEventListener("click", () => {
-  tMode = "listen";
-  document.getElementById("tModeListen").classList.add("active");
-  document.getElementById("tModeRead").classList.remove("active");
-  nextTrainerItem();
-});
+document.getElementById("tModeRead").addEventListener("click", () => { tMode = "read"; document.getElementById("tModeRead").classList.add("active"); document.getElementById("tModeListen").classList.remove("active"); nextTrainerItem(); });
+document.getElementById("tModeListen").addEventListener("click", () => { tMode = "listen"; document.getElementById("tModeListen").classList.add("active"); document.getElementById("tModeRead").classList.remove("active"); nextTrainerItem(); });
 document.getElementById("newTrainerBtn").addEventListener("click", nextTrainerItem);
 
-// Tab 4: Rescue Phrases & Dialogue + Shadowing
-function renderRescue() {
-  const el = document.getElementById("rescueGrid");
-  el.innerHTML = LESSON_DATA.rescue.map(r => `
-    <div class="rescue-card">
-      <div><div class="jp" style="font-size:0.96rem;font-weight:800;">${r.jp}</div><div style="font-size:0.8rem;color:var(--ink-muted);">${r.zh}</div></div>
-      <button class="speak-btn" data-tts="${r.tts}">🔊</button>
-    </div>`).join("");
-  bindSpeakButtons(el);
+// TAB 4: 3-TURN SCENARIOS
+const scHidden = {};
+function renderScenarios() {
+  const grid = document.getElementById("scenarioGrid");
+  const list = Array.isArray(LESSON_DATA.scenarios) ? LESSON_DATA.scenarios : (LESSON_DATA.scenarios && Array.isArray(LESSON_DATA.scenarios.value) ? LESSON_DATA.scenarios.value : []);
+  grid.innerHTML = list.map((sc, si) => {
+    const isBlur = !!scHidden[sc.id];
+    return `<div class="scenario-card" id="sc-${sc.id}">
+      <div class="scenario-head">
+        <div class="scenario-title"><span class="scenario-num">情境 ${si + 1}</span>${sc.title}</div>
+        <div class="scenario-actions">
+          <button class="pill-btn ${isBlur ? "active" : ""}" onclick="toggleScenarioBlur('${sc.id}')">🙈 ${isBlur ? "顯示核心句" : "遮住我的核心句"}</button>
+          <button class="btn btn-primary btn-sm" onclick="playScenario('${sc.id}')">▶ 播放整段情境</button>
+        </div>
+      </div>
+      <div class="scenario-turns">
+        ${sc.turns.map((t, ti) => `<div class="sc-turn ${t.role === "you" ? "core" : ""}" id="sc-${sc.id}-t${ti}">
+          <span class="sc-role ${t.role}">${t.label}</span>
+          <div class="sc-body">
+            <div class="sc-jp jp ${t.role === "you" && isBlur ? "blurred" : ""}" onclick="this.classList.toggle('revealed')">${t.jp}</div>
+            <div class="sc-zh">${t.zh}</div>
+          </div>
+          <button class="speak-btn" data-tts="${t.tts}">🔊</button>
+        </div>`).join("")}
+      </div>
+      <div class="sc-prelearn"><span class="prelearn-label">✨ 順便預習</span>${sc.prelearn.map(p => `<span class="prelearn-chip">${p}</span>`).join("")}</div>
+    </div>`;
+  }).join("");
+  bindSpeakButtons(grid);
 }
+function toggleScenarioBlur(id) { scHidden[id] = !scHidden[id]; renderScenarios(); }
+function playScenario(id) {
+  stopShadowing();
+  const scList = Array.isArray(LESSON_DATA.scenarios) ? LESSON_DATA.scenarios : (LESSON_DATA.scenarios && Array.isArray(LESSON_DATA.scenarios.value) ? LESSON_DATA.scenarios.value : []); const sc = scList.find(x => x.id === id); if (!sc) return;
+  const token = ++scPlayToken;
+  document.querySelectorAll(".sc-turn.playing").forEach(el => el.classList.remove("playing"));
+  let idx = 0;
+  function step() {
+    if (token !== scPlayToken) return;
+    document.querySelectorAll(".sc-turn.playing").forEach(el => el.classList.remove("playing"));
+    if (idx >= sc.turns.length) return;
+    const row = document.getElementById(`sc-${id}-t${idx}`); if (row) row.classList.add("playing");
+    speak(sc.turns[idx].tts, { onend: () => { if (token !== scPlayToken) return; idx++; setTimeout(step, 700); } });
+  }
+  step();
+}
+
 function renderDialogue() {
   const el = document.getElementById("dialogueList");
   el.innerHTML = LESSON_DATA.dialogue.map((line, i) => {
     const blur = state.roleplay && line.role === "you";
-    return `
-      <div class="dlg-line" id="dlg-${i}">
-        <span class="dlg-speaker ${line.role}">${line.speaker}</span>
-        <div class="dlg-body">
-          <div class="dlg-jp jp ${blur ? "blurred" : ""}" onclick="this.classList.toggle('revealed')">${line.display}</div>
-          <div class="dlg-zh">${line.zh}</div>
-          ${blur ? `<div class="roleplay-tip">輪到你了！看中文說出口後，點擊日文區顯示答案</div>` : ""}
-        </div>
-        <button class="speak-btn" data-tts="${line.tts}">🔊</button>
-      </div>`;
+    return `<div class="dlg-line" id="dlg-${i}">
+      <span class="dlg-speaker ${line.role}">${line.speaker}</span>
+      <div class="dlg-body">
+        <div class="dlg-jp jp ${blur ? "blurred" : ""}" onclick="this.classList.toggle('revealed')">${line.display}</div>
+        <div class="dlg-zh">${line.zh}</div>
+        ${blur ? `<div class="roleplay-tip">輪到你了！看中文說出口後，點擊日文區顯示答案</div>` : ""}
+      </div>
+      <button class="speak-btn" data-tts="${line.tts}">🔊</button>
+    </div>`;
   }).join("");
   bindSpeakButtons(el);
 }
@@ -1112,20 +1692,12 @@ function setShadowButtons(running, paused) {
   document.getElementById("shadowPauseBtn").textContent = paused ? "▶ 繼續" : "⏸ 暫停";
   document.getElementById("shadowStopBtn").disabled = !running;
 }
-function highlightDlg(idx) {
-  document.querySelectorAll(".dlg-line").forEach((el, i) => el.classList.toggle("active-line", i === idx));
-  const target = document.getElementById(`dlg-${idx}`);
-  if (target) target.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
 function runShadowStep() {
   if (!shadowRunning || shadowPaused) return;
-  if (shadowIndex >= LESSON_DATA.dialogue.length) {
-    stopShadowing();
-    document.getElementById("shadowStatus").textContent = "✓ 跟讀完成！做得很好！";
-    return;
-  }
+  if (shadowIndex >= LESSON_DATA.dialogue.length) { stopShadowing(); document.getElementById("shadowStatus").textContent = "✓ 跟讀完成！做得很好！"; return; }
   const line = LESSON_DATA.dialogue[shadowIndex];
-  highlightDlg(shadowIndex);
+  document.querySelectorAll(".dlg-line").forEach((el, i) => el.classList.toggle("active-line", i === shadowIndex));
+  document.getElementById(`dlg-${shadowIndex}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   const barWrap = document.getElementById("shadowBarWrap"), bar = document.getElementById("shadowBar");
   barWrap.classList.remove("show"); bar.style.width = "0%";
   document.getElementById("shadowStatus").textContent = `▶ 第 ${shadowIndex + 1}/${LESSON_DATA.dialogue.length} 句（${line.speaker}）播放中…`;
@@ -1133,8 +1705,7 @@ function runShadowStep() {
     onend: () => {
       if (!shadowRunning || shadowPaused) return;
       const gapMs = Math.max(2200, Math.min(6000, line.tts.length * 130));
-      const startTime = Date.now();
-      barWrap.classList.add("show");
+      const startTime = Date.now(); barWrap.classList.add("show");
       document.getElementById("shadowStatus").textContent = `🎤 輪到你跟讀！（${(gapMs / 1000).toFixed(1)} 秒後下一句）`;
       clearInterval(shadowTimer);
       shadowTimer = setInterval(() => {
@@ -1155,12 +1726,12 @@ function stopShadowing() {
   setShadowButtons(false, false);
 }
 document.getElementById("shadowStartBtn").addEventListener("click", () => {
+  scPlayToken++; document.querySelectorAll(".sc-turn.playing").forEach(el => el.classList.remove("playing"));
   if (shadowPaused) { shadowPaused = false; setShadowButtons(true, false); runShadowStep(); return; }
   shadowRunning = true; shadowPaused = false; shadowIndex = 0; setShadowButtons(true, false); runShadowStep();
 });
 document.getElementById("shadowPauseBtn").addEventListener("click", () => {
-  if (!shadowRunning) return;
-  shadowPaused = !shadowPaused; clearInterval(shadowTimer);
+  if (!shadowRunning) return; shadowPaused = !shadowPaused; clearInterval(shadowTimer);
   if (shadowPaused && "speechSynthesis" in window) window.speechSynthesis.cancel();
   setShadowButtons(true, shadowPaused);
   document.getElementById("shadowStatus").textContent = shadowPaused ? "⏸ 已暫停，按「繼續」從目前這句接續" : "▶ 繼續跟讀…";
@@ -1168,71 +1739,36 @@ document.getElementById("shadowPauseBtn").addEventListener("click", () => {
 });
 document.getElementById("shadowStopBtn").addEventListener("click", stopShadowing);
 
-// Tab 5: Quiz & Copy
 function renderQuiz() {
   const el = document.getElementById("quizList");
   el.innerHTML = LESSON_DATA.quiz.map((q, idx) => {
     const tags = q.objs.map(o => `<span class="obj-tag">${o}</span>`).join(" ");
     if (q.type === "mcq") {
-      const picked = state.quizAns[q.id];
-      const isOk = picked === q.ans;
-      return `
-        <div class="quiz-q">
-          <div class="quiz-header"><span class="quiz-title">Q${idx + 1}. ${q.prompt}</span><div>${tags}</div></div>
-          ${q.tts ? `<div style="margin-bottom:8px;"><button class="speak-btn" data-tts="${q.tts}">🔊 聽題目／發音</button></div>` : ""}
-          <div class="choice-grid">
-            ${q.options.map((opt, oi) => {
-              let cls = "choice-btn";
-              if (picked !== undefined) { if (oi === q.ans) cls += " correct"; else if (oi === picked) cls += " wrong"; }
-              return `<button class="${cls}" ${picked !== undefined ? "disabled" : ""} onclick="answerQuiz('${q.id}', ${oi})">${opt}</button>`;
-            }).join("")}
-          </div>
-          ${picked !== undefined ? `<div class="feedback show ${isOk ? "ok" : "err"}">${isOk ? "✓ 答對了！" : "✗ 再記一下："} ${q.explain}</div>` : ""}
-        </div>`;
-    } else {
-      return `
-        <div class="quiz-q">
-          <div class="quiz-header"><span class="quiz-title">Q${idx + 1}. ${q.prompt}</span><div>${tags}</div></div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;">
-            <button class="speak-btn" data-tts="${q.tts}">🔊 聽示範解答</button>
-            <span class="jp" style="font-size:0.9rem;color:var(--ink-muted);">示範：${q.modelJp}</span>
-          </div>
-          <div class="chip-row">
-            <button class="btn ${state.quizSelf === true ? "btn-matcha" : "btn-outline"} btn-sm" onclick="rateQuizSelf(true)">✓ 我能流暢說出</button>
-            <button class="btn ${state.quizSelf === false ? "btn-accent" : "btn-outline"} btn-sm" onclick="rateQuizSelf(false)">↻ 還需要多練習</button>
-          </div>
-        </div>`;
+      const picked = state.quizAns[q.id], isOk = picked === q.ans;
+      return `<div class="quiz-q">
+        <div class="quiz-header"><span class="quiz-title">Q${idx + 1}. ${q.prompt}</span><div>${tags}</div></div>
+        ${q.tts ? `<div style="margin-bottom:8px;"><button class="speak-btn" data-tts="${q.tts}">🔊 聽題目／發音</button></div>` : ""}
+        <div class="choice-grid">${q.options.map((opt, oi) => `<button class="choice-btn ${picked !== undefined ? (oi === q.ans ? "correct" : (oi === picked ? "wrong" : "")) : ""}" ${picked !== undefined ? "disabled" : ""} onclick="answerQuiz('${q.id}', ${oi})">${opt}</button>`).join("")}</div>
+        ${picked !== undefined ? `<div class="feedback show ${isOk ? "ok" : "err"}">${isOk ? "✓ 答對了！" : "✗ 再記一下："} ${q.explain}</div>` : ""}
+      </div>`;
     }
+    return `<div class="quiz-q">
+      <div class="quiz-header"><span class="quiz-title">Q${idx + 1}. ${q.prompt}</span><div>${tags}</div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;">
+        <button class="speak-btn" data-tts="${q.tts}">🔊 聽示範解答</button>
+        <span class="jp" style="font-size:0.9rem;color:var(--ink-muted);">示範：${q.modelJp}</span>
+      </div>
+      <div class="chip-row">
+        <button class="btn ${state.quizSelf === true ? "btn-secondary" : "btn-outline"} btn-sm" onclick="rateQuizSelf(true)">✓ 我能流暢說出</button>
+        <button class="btn ${state.quizSelf === false ? "btn-primary" : "btn-outline"} btn-sm" onclick="rateQuizSelf(false)">↻ 還需要多練習</button>
+      </div>
+    </div>`;
   }).join("");
-  bindSpeakButtons(el);
-  renderQuizSummary();
+  bindSpeakButtons(el); renderQuizSummary();
 }
 function answerQuiz(id, oi) { state.quizAns[id] = oi; saveState(); renderQuiz(); renderProgress(); }
 function rateQuizSelf(ok) { state.quizSelf = ok; saveState(); renderQuiz(); renderProgress(); }
 document.getElementById("retryQuizBtn").addEventListener("click", () => { state.quizAns = {}; state.quizSelf = null; saveState(); renderQuiz(); renderProgress(); });
-
-function buildResultText() {
-  const status = computeObjectiveStatus();
-  let correct = 0;
-  const lines = LESSON_DATA.quiz.map((q, i) => {
-    if (q.type === "mcq") {
-      const ok = state.quizAns[q.id] === q.ans;
-      if (ok) correct++;
-      return `Q${i + 1} (${q.objs.join("/")}): ${state.quizAns[q.id] === undefined ? "未作答" : (ok ? "✓ 正確" : "✗ 錯誤")}`;
-    }
-    if (state.quizSelf === true) correct++;
-    return `Q${i + 1} (${q.objs.join("/")}): ${state.quizSelf === null ? "未評分" : (state.quizSelf ? "✓ 流暢說出" : "↻ 需多練")}`;
-  });
-  const cDone = LESSON_DATA.cards.filter(c => state.cardsMastered[c.id]).length;
-  return `${LESSON_DATA.id} 課後測驗結果（${correct}/6 通過）
-閃卡已熟記：${cDone}/${LESSON_DATA.cards.length}
-${lines.join("\n")}
-
-建議更新 dashboard.md：
-${LESSON_DATA.objectives.map(o => `- ${o}: ${status[o]}`).join("\n")}
-
-請幫我更新 dashboard.md！`;
-}
 
 function renderQuizSummary() {
   const sum = document.getElementById("quizSummary");
@@ -1240,23 +1776,19 @@ function renderQuizSummary() {
   if (answeredCount === 0) { sum.style.display = "none"; return; }
   const status = computeObjectiveStatus();
   let correct = 0;
-  LESSON_DATA.quiz.forEach(q => {
-    if (q.type === "mcq" && state.quizAns[q.id] === q.ans) correct++;
-    if (q.type === "self" && state.quizSelf === true) correct++;
+  const lines = LESSON_DATA.quiz.map((q, i) => {
+    if (q.type === "mcq") { const ok = state.quizAns[q.id] === q.ans; if (ok) correct++; return `Q${i + 1} (${q.objs.join("/")}): ${state.quizAns[q.id] === undefined ? "未作答" : (ok ? "✓ 正確" : "✗ 錯誤")}`; }
+    if (state.quizSelf === true) correct++;
+    return `Q${i + 1} (${q.objs.join("/")}): ${state.quizSelf === null ? "未評分" : (state.quizSelf ? "✓ 流暢說出" : "↻ 需多練")}`;
   });
+  const cDone = LESSON_DATA.cards.filter(c => state.cardsMastered[c.id]).length;
+  const reportText = `${LESSON_DATA.id} 課後測驗結果（${correct}/6 通過）\n閃卡已熟記：${cDone}/${LESSON_DATA.cards.length}\n${lines.join("\n")}\n\n建議更新 dashboard.md：\n${LESSON_DATA.objectives.map(o => `- ${o}: ${status[o]}`).join("\n")}\n\n請幫我更新 dashboard.md！`;
   sum.style.display = "block";
-  sum.innerHTML = `
-    <div style="font-size:1.15rem;font-weight:800;">測驗總結：${correct} / 6 通過（已作答 ${answeredCount}/6）</div>
-    <div class="obj-result-grid">
-      ${LESSON_DATA.objectives.map(o => {
-        const s = status[o];
-        const cls = s === "強項" ? "strength" : (s === "加強重點" ? "focus" : "pending");
-        return `<div class="obj-result-card"><span>${o}</span><span class="status-pill ${cls}">${s}</span></div>`;
-      }).join("")}
-    </div>
+  sum.innerHTML = `<div style="font-size:1.15rem;font-weight:800;">測驗總結：${correct} / 6 通過（已作答 ${answeredCount}/6）</div>
+    <div class="obj-result-grid">${LESSON_DATA.objectives.map(o => `<div class="obj-result-card"><span>${o}</span><span class="status-pill ${status[o] === "強項" ? "strength" : (status[o] === "加強重點" ? "focus" : "pending")}">${status[o]}</span></div>`).join("")}</div>
     <button class="btn btn-primary" onclick="copyReport()">📋 複製測驗結果貼給 Antigravity</button>
-    <span id="copyMsg" style="margin-left:8px;font-size:0.84rem;font-weight:700;color:var(--matcha);"></span>
-    <textarea class="copy-box" id="reportTextarea" readonly>${buildResultText()}</textarea>`;
+    <span id="copyMsg" style="margin-left:8px;font-size:0.84rem;font-weight:700;color:var(--secondary);"></span>
+    <textarea class="copy-box" id="reportTextarea" readonly>${reportText}</textarea>`;
 }
 function copyReport() {
   const ta = document.getElementById("reportTextarea"), msg = document.getElementById("copyMsg");
@@ -1266,21 +1798,21 @@ function copyReport() {
 }
 function fallbackCopy(ta, msg) {
   ta.focus(); ta.select();
-  try { document.execCommand("copy"); msg.textContent = "✓ 已複製！直接貼回對話即可。"; }
-  catch { msg.textContent = "請手動全選下方文字複製。"; }
+  try { document.execCommand("copy"); msg.textContent = "✓ 已複製！直接貼回對話即可。"; } catch { msg.textContent = "請手動全選下方文字複製。"; }
 }
 
 function renderAll() {
-  hydrateStaticHeaders();
-  applyTheme(); applySpeed();
+  hydrateStaticHeaders(); applyTheme(); applySpeed();
   document.getElementById("blindToggle").textContent = `👁 盲讀提示：${state.blindMode ? "開" : "關"}`;
   document.getElementById("roleplayToggle").classList.toggle("active", state.roleplay);
   document.getElementById("roleplayToggle").textContent = `🎭 角色扮演：${state.roleplay ? "開" : "關"}`;
-  renderWarmup(); renderCardFilters(); renderCardGrid(); startCardDrill();
+  renderWarmup(); renderCardFilters(); renderKanaDrillSafe();
+  renderCardGrid(); startCardDrill();
   renderRules(); renderGrammarDrills(); renderRefTables(); nextTrainerItem();
-  renderRescue(); renderDialogue(); renderQuiz(); applyMode(); renderProgress();
+  renderScenarios(); renderDialogue(); renderQuiz(); applyMode(); renderProgress();
   switchTab(state.activeTab || "warmup");
 }
+function renderKanaDrillSafe() {}
 renderAll();
 </script>
 </body>

@@ -6,47 +6,50 @@
 <title>T01 — 旅遊片假名・助詞で・價錢・救援句｜互動日語課</title>
 <style>
   :root {
-    --bg: #FAF6F0;
-    --bg-pattern: rgba(44, 74, 112, 0.035);
-    --surface: #FFFFFF;
-    --surface-soft: #F3EDE3;
-    --ink: #262422;
-    --ink-muted: #665F57;
-    --border: #E2D9CC;
-    --indigo: #2C4A70;
-    --indigo-soft: #E8EEF5;
-    --vermilion: #C84B31;
-    --vermilion-soft: #FCEBE7;
-    --matcha: #3F704D;
-    --matcha-soft: #E6F2EA;
-    --amber: #B07219;
-    --amber-soft: #FDF3E1;
-    --shadow: 0 4px 16px rgba(38, 36, 34, 0.06);
-    --shadow-lg: 0 10px 28px rgba(38, 36, 34, 0.10);
-    --radius: 14px;
-    --radius-sm: 10px;
+    --bg: #F7F2EA;
+    --bg-dot: rgba(52, 42, 36, 0.045);
+    --surface: #FFFDF9;
+    --surface-soft: #EFE7DC;
+    --surface-elev: #FFFFFF;
+    --ink: #342A24;
+    --ink-muted: #75685E;
+    --border: #E2D7C8;
+    --primary: #B85D3B;
+    --primary-dark: #97482B;
+    --primary-soft: #F9EAE4;
+    --secondary: #5E7153;
+    --secondary-dark: #48583F;
+    --secondary-soft: #E9EFE6;
+    --ochre: #B8863B;
+    --ochre-soft: #FBF1DF;
+    --shadow: 0 6px 20px rgba(52, 42, 36, 0.06);
+    --shadow-lg: 0 12px 32px rgba(52, 42, 36, 0.11);
+    --radius: 16px;
+    --radius-sm: 11px;
+    --font-serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif TC", "PMingLiU", Georgia, serif;
     --font-sans: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
     --font-jp: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", "Microsoft JhengHei", sans-serif;
   }
 
   [data-theme="dark"] {
-    --bg: #1B1917;
-    --bg-pattern: rgba(250, 246, 240, 0.03);
-    --surface: #25221F;
-    --surface-soft: #2E2A26;
-    --ink: #F2ECE4;
-    --ink-muted: #B0A69A;
-    --border: #3D3731;
-    --indigo: #7FA4D4;
-    --indigo-soft: #243040;
-    --vermilion: #E57A61;
-    --vermilion-soft: #3D2520;
-    --matcha: #6EB482;
-    --matcha-soft: #1F3326;
-    --amber: #E0A84B;
-    --amber-soft: #382D19;
-    --shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
-    --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.45);
+    --bg: #1B1613;
+    --bg-dot: rgba(243, 236, 226, 0.035);
+    --surface: #251F1B;
+    --surface-soft: #302823;
+    --surface-elev: #2B2420;
+    --ink: #F3ECE2;
+    --ink-muted: #B5A89B;
+    --border: #423730;
+    --primary: #D97D5B;
+    --primary-dark: #E89373;
+    --primary-soft: #3D241B;
+    --secondary: #8BA880;
+    --secondary-dark: #A0BC96;
+    --secondary-soft: #212E1F;
+    --ochre: #DEB065;
+    --ochre-soft: #362B19;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -54,259 +57,214 @@
   body {
     font-family: var(--font-sans);
     background-color: var(--bg);
-    background-image: radial-gradient(var(--bg-pattern) 1px, transparent 1px);
-    background-size: 20px 20px;
+    background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+    background-size: 22px 22px;
     color: var(--ink);
     line-height: 1.65;
     min-height: 100vh;
-    padding-bottom: 64px;
+    padding-bottom: 72px;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   .jp { font-family: var(--font-jp); }
+  .serif { font-family: var(--font-serif); }
+  .container { max-width: 980px; margin: 0 auto; padding: 0 18px; }
 
-  .container {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 16px;
-  }
-
-  /* Header */
+  /* Sticky Compact Control Bar */
   header.app-header {
-    background: var(--surface);
-    border-bottom: 2px solid var(--border);
-    box-shadow: var(--shadow);
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid var(--border);
     position: sticky;
     top: 0;
-    z-index: 50;
+    z-index: 60;
   }
-
   .header-inner {
-    max-width: 960px;
+    max-width: 980px;
     margin: 0 auto;
-    padding: 14px 16px 12px;
-  }
-
-  .header-top {
+    padding: 10px 18px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
   }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .brand-stamp {
-    background: var(--vermilion);
-    color: #FFF;
-    font-weight: 800;
-    font-size: 0.9rem;
-    padding: 5px 10px;
-    border-radius: 8px;
-    letter-spacing: 0.05em;
-    flex-shrink: 0;
-  }
-
-  .brand h1 {
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: var(--ink);
-    line-height: 1.25;
-  }
-
-  .brand p {
+  .header-left { display: flex; align-items: center; gap: 10px; }
+  .back-link {
+    text-decoration: none;
     font-size: 0.78rem;
+    font-weight: 700;
     color: var(--ink-muted);
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    transition: all 0.15s ease;
   }
-
-  .header-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-  }
+  .back-link:hover { border-color: var(--primary); color: var(--primary); }
+  .header-brand { font-family: var(--font-serif); font-size: 0.96rem; font-weight: 700; color: var(--ink); }
+  .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
   .pill-btn, .icon-btn, .voice-select {
     font-family: inherit;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
     border: 1px solid var(--border);
     background: var(--surface-soft);
     color: var(--ink);
-    padding: 6px 10px;
+    padding: 5px 10px;
     border-radius: 999px;
     cursor: pointer;
     transition: all 0.15s ease;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     white-space: nowrap;
   }
+  .pill-btn:hover, .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .pill-btn.active { background: var(--primary); border-color: var(--primary); color: #FFFDF9; }
+  [data-theme="dark"] .pill-btn.active { color: #1B1613; }
+  .voice-select { max-width: 140px; }
 
-  .pill-btn:hover, .icon-btn:hover {
-    border-color: var(--indigo);
-    color: var(--indigo);
+  /* Editorial Hero Banner */
+  .hero {
+    position: relative;
+    margin-top: 18px;
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 225px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: flex-end;
+    background: #342A24;
   }
-
-  .pill-btn.active {
-    background: var(--indigo);
-    border-color: var(--indigo);
-    color: #FFF;
+  .hero img.hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
-
-  [data-theme="dark"] .pill-btn.active {
-    color: #1B1917;
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(95deg, rgba(36, 26, 21, 0.88) 0%, rgba(36, 26, 21, 0.56) 55%, rgba(36, 26, 21, 0.18) 100%);
   }
-
-  .voice-select {
-    max-width: 150px;
-    padding-right: 8px;
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 26px 28px;
+    width: 100%;
+    color: #F7F2EA;
   }
-
-  .header-meta {
+  .hero-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .hanko-stamp {
+    background: #B85D3B;
+    color: #FFFDF9;
+    font-family: var(--font-serif);
+    font-weight: 800;
+    font-size: 0.88rem;
+    padding: 4px 12px;
+    border-radius: 6px;
+    letter-spacing: 0.08em;
+    border: 1.5px solid rgba(255, 253, 249, 0.35);
+  }
+  .hero-kicker {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #E8D9C5;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+  .hero p.hero-sub {
+    font-size: 0.9rem;
+    color: #EDE2D3;
+    max-width: 600px;
+    margin-bottom: 14px;
+  }
+  .hero-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-top: 10px;
+    gap: 12px;
   }
-
-  .obj-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-
+  .obj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .obj-tag {
     font-size: 0.72rem;
     font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 6px;
-    background: var(--indigo-soft);
-    color: var(--indigo);
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--secondary-soft);
+    color: var(--secondary);
     border: 1px solid transparent;
   }
-
-  .obj-tag.done {
-    background: var(--matcha-soft);
-    color: var(--matcha);
-    border-color: var(--matcha);
+  .hero .obj-tag {
+    background: rgba(247, 242, 234, 0.16);
+    color: #F7F2EA;
+    border-color: rgba(247, 242, 234, 0.32);
+    backdrop-filter: blur(4px);
   }
-
-  .progress-wrap {
+  .obj-tag.done, .hero .obj-tag.done {
+    background: var(--secondary);
+    color: #FFFDF9;
+    border-color: var(--secondary);
+  }
+  .hero-progress {
     display: flex;
     align-items: center;
-    gap: 8px;
-    min-width: 180px;
-    font-size: 0.78rem;
-    color: var(--ink-muted);
-    font-weight: 600;
+    gap: 10px;
+    min-width: 210px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #F7F2EA;
   }
-
   .progress-bar {
     flex: 1;
     height: 8px;
-    background: var(--surface-soft);
+    background: rgba(247, 242, 234, 0.25);
     border-radius: 999px;
     overflow: hidden;
-    border: 1px solid var(--border);
   }
-
   .progress-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, var(--indigo), var(--matcha));
-    transition: width 0.3s ease;
+    background: linear-gradient(90deg, #D97D5B, #A4BF97);
+    transition: width 0.35s ease;
   }
 
-  /* Tabs */
-  nav.tab-bar {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding: 16px 0 6px;
-    scrollbar-width: thin;
-  }
-
-  .tab-btn {
-    font-family: inherit;
-    font-size: 0.86rem;
-    font-weight: 700;
-    padding: 9px 14px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--ink-muted);
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.15s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-  }
-
-  .tab-btn:hover {
-    color: var(--indigo);
-    border-color: var(--indigo);
-  }
-
-  .tab-btn.active {
-    background: var(--indigo);
-    color: #FFF;
-    border-color: var(--indigo);
-    box-shadow: var(--shadow);
-  }
-
-  [data-theme="dark"] .tab-btn.active {
-    color: #1B1917;
-  }
-
-  .tab-badge {
-    font-size: 0.7rem;
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.22);
-  }
-
-  .tab-btn:not(.active) .tab-badge {
-    background: var(--surface-soft);
-    color: var(--ink-muted);
-  }
-
-  /* Notices & Mode Banner */
+  /* Notices */
   .notice {
     border-radius: var(--radius-sm);
-    padding: 10px 14px;
+    padding: 11px 15px;
     font-size: 0.85rem;
-    margin-top: 12px;
+    margin-top: 14px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
   }
-
-  .notice.warn {
-    background: var(--amber-soft);
-    border: 1px solid var(--amber);
-    color: var(--ink);
-  }
-
-  .notice.quick {
-    background: var(--vermilion-soft);
-    border: 1px solid var(--vermilion);
-    color: var(--ink);
-  }
-
+  .notice.warn { background: var(--ochre-soft); border: 1px solid var(--ochre); color: var(--ink); }
+  .notice.quick { background: var(--primary-soft); border: 1px solid var(--primary); color: var(--ink); }
   .notice.hidden { display: none; }
-
   .timer-display {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-weight: 800;
@@ -317,56 +275,89 @@
     border: 1px solid var(--border);
   }
 
-  /* Sections / Cards */
-  .panel { display: none; margin-top: 12px; }
-  .panel.active { display: block; animation: fadeIn 0.2s ease; }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
+  /* Tabs */
+  nav.tab-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 18px 0 8px;
+    scrollbar-width: thin;
   }
+  .tab-btn {
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(52, 42, 36, 0.04);
+  }
+  .tab-btn:hover { color: var(--primary); border-color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #FFFDF9;
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+  }
+  [data-theme="dark"] .tab-btn.active { color: #1B1613; }
+  .tab-badge {
+    font-size: 0.7rem;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.24);
+  }
+  .tab-btn:not(.active) .tab-badge { background: var(--surface-soft); color: var(--ink-muted); }
+
+  /* Panels & Cards */
+  .panel { display: none; margin-top: 10px; }
+  .panel.active { display: block; animation: fadeIn 0.22s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 18px 20px;
+    padding: 22px 24px;
     box-shadow: var(--shadow);
-    margin-bottom: 16px;
+    margin-bottom: 18px;
   }
-
   .card h2 {
-    font-size: 1.12rem;
-    font-weight: 800;
+    font-family: var(--font-serif);
+    font-size: 1.24rem;
+    font-weight: 700;
     margin-bottom: 4px;
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
+    color: var(--ink);
   }
-
   .card h3 {
-    font-size: 0.98rem;
+    font-family: var(--font-serif);
+    font-size: 1.04rem;
     font-weight: 700;
     margin-bottom: 8px;
-    color: var(--indigo);
+    color: var(--secondary);
   }
+  .card-sub { font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 16px; }
 
-  .card-sub {
-    font-size: 0.88rem;
-    color: var(--ink-muted);
-    margin-bottom: 14px;
-  }
-
-  /* Speak button */
+  /* Buttons */
   .speak-btn {
     font-family: inherit;
     border: 1px solid var(--border);
-    background: var(--indigo-soft);
-    color: var(--indigo);
+    background: var(--secondary-soft);
+    color: var(--secondary);
     border-radius: 999px;
     padding: 4px 10px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
@@ -375,26 +366,13 @@
     transition: all 0.15s ease;
     flex-shrink: 0;
   }
+  .speak-btn:hover { background: var(--secondary); color: #FFFDF9; border-color: var(--secondary); }
+  [data-theme="dark"] .speak-btn:hover { color: #1B1613; }
+  .speak-btn.speaking { background: var(--primary); border-color: var(--primary); color: #FFFDF9; }
 
-  .speak-btn:hover {
-    background: var(--indigo);
-    color: #FFF;
-  }
-
-  [data-theme="dark"] .speak-btn:hover {
-    color: #1B1917;
-  }
-
-  .speak-btn.speaking {
-    background: var(--vermilion);
-    border-color: var(--vermilion);
-    color: #FFF;
-  }
-
-  /* Primary / Secondary Buttons */
   .btn {
     font-family: inherit;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 700;
     border-radius: 10px;
     padding: 9px 16px;
@@ -405,146 +383,43 @@
     gap: 6px;
     transition: all 0.15s ease;
   }
-
-  .btn-primary {
-    background: var(--indigo);
-    color: #FFF;
-  }
-
-  [data-theme="dark"] .btn-primary { color: #1B1917; }
-
-  .btn-primary:hover { filter: brightness(1.08); }
-
-  .btn-accent {
-    background: var(--vermilion);
-    color: #FFF;
-  }
-
-  .btn-accent:hover { filter: brightness(1.08); }
-
-  .btn-outline {
-    background: var(--surface);
-    color: var(--ink);
-    border-color: var(--border);
-  }
-
-  .btn-outline:hover {
-    border-color: var(--indigo);
-    color: var(--indigo);
-  }
-
-  .btn-matcha {
-    background: var(--matcha);
-    color: #FFF;
-  }
-
+  .btn-primary { background: var(--primary); color: #FFFDF9; }
+  [data-theme="dark"] .btn-primary { color: #1B1613; }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-secondary { background: var(--secondary); color: #FFFDF9; }
+  [data-theme="dark"] .btn-secondary { color: #1B1613; }
+  .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border); }
+  .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
   .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
 
   /* Warmup Grid */
-  .warmup-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 12px;
-  }
-
+  .warmup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
   .warmup-item {
     border: 1px solid var(--border);
+    border-top: 3px solid var(--primary);
     border-radius: var(--radius-sm);
-    padding: 14px;
+    padding: 15px;
     background: var(--surface-soft);
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
+  .warmup-item.checked { border-color: var(--secondary); border-top-color: var(--secondary); background: var(--secondary-soft); }
+  .warmup-wrong { font-size: 0.8rem; color: var(--primary); text-decoration: line-through; font-weight: 600; }
+  .warmup-right { font-size: 1.24rem; font-weight: 800; color: var(--ink); }
+  .warmup-romaji { font-size: 0.82rem; font-weight: 700; color: var(--secondary); }
+  .warmup-actions { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 6px; }
+  .check-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer; color: var(--ink-muted); }
+  .check-label input { width: 16px; height: 16px; accent-color: var(--secondary); }
+  .hidden-in-quick { opacity: 0.48; }
 
-  .warmup-item.checked {
-    border-color: var(--matcha);
-    background: var(--matcha-soft);
-  }
-
-  .warmup-wrong {
-    font-size: 0.8rem;
-    color: var(--vermilion);
-    text-decoration: line-through;
-    font-weight: 600;
-  }
-
-  .warmup-right {
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: var(--ink);
-  }
-
-  .warmup-romaji {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--indigo);
-  }
-
-  .warmup-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: auto;
-    padding-top: 6px;
-  }
-
-  .check-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    cursor: pointer;
-    color: var(--ink-muted);
-  }
-
-  .check-label input {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--matcha);
-  }
-
-  /* Katakana Filter Bar & Flip Grid */
-  .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-
-  .filter-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .kana-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-    gap: 12px;
-  }
-
-  .flip-card {
-    perspective: 900px;
-    height: 152px;
-    cursor: pointer;
-  }
-
-  .flip-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transition: transform 0.45s cubic-bezier(.22,.61,.36,1);
-    transform-style: preserve-3d;
-  }
-
-  .flip-card.flipped .flip-inner {
-    transform: rotateY(180deg);
-  }
-
+  /* Katakana Flip Grid (With Photo Banners) */
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kana-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 14px; }
+  .flip-card { perspective: 900px; height: 252px; cursor: pointer; }
+  .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.48s cubic-bezier(.22,.61,.36,1); transform-style: preserve-3d; }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
   .flip-face {
     position: absolute;
     inset: 0;
@@ -552,498 +427,246 @@
     -webkit-backface-visibility: hidden;
     border: 1.5px solid var(--border);
     border-radius: var(--radius-sm);
-    padding: 12px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background: var(--surface);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    background: var(--surface-elev);
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(52, 42, 36, 0.05);
   }
+  .flip-front.plain-card { border-top: 3px solid var(--secondary); }
+  .flip-front.plain-card.diag-card { border-top: 3px solid var(--primary); }
+  .flip-front.mastered, .flip-back.mastered { border-color: var(--secondary); }
+  .flip-back { transform: rotateY(180deg); background: var(--surface-soft); padding: 14px; }
 
-  .flip-front.mastered, .flip-back.mastered {
-    border-color: var(--matcha);
-  }
-
-  .flip-back {
-    transform: rotateY(180deg);
+  .card-photo-wrap {
+    position: relative;
+    aspect-ratio: 16 / 10; height: auto;
+    max-height: 136px;
+    width: 100%;
+    overflow: hidden;
     background: var(--surface-soft);
+    flex-shrink: 0;
   }
-
-  .kana-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 4px;
+  .card-photo-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .card-photo-overlay {
+    position: absolute;
+    top: 7px; left: 8px; right: 8px;
+    display: flex; justify-content: space-between; align-items: center;
   }
-
+  .card-body-pad { padding: 10px 12px 12px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; min-height: 0; }
+  .kana-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
   .cat-chip {
-    font-size: 0.68rem;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 6px;
-    background: var(--surface-soft);
-    color: var(--ink-muted);
+    font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: var(--surface-soft); color: var(--ink-muted);
   }
-
-  .cat-chip.diag {
-    background: var(--vermilion-soft);
-    color: var(--vermilion);
-  }
-
-  .kana-word {
-    font-size: 1.25rem;
-    font-weight: 800;
-    text-align: center;
-    letter-spacing: 0.02em;
-    color: var(--ink);
-  }
-
-  .kana-hint {
-    font-size: 0.72rem;
-    color: var(--ink-muted);
-    text-align: center;
-  }
-
-  .kana-zh {
-    font-size: 1.02rem;
-    font-weight: 800;
-    color: var(--indigo);
-    text-align: center;
-  }
-
-  .kana-romaji {
-    font-size: 0.78rem;
-    color: var(--ink-muted);
-    text-align: center;
-    font-weight: 600;
-  }
-
+  .cat-chip.diag { background: var(--primary); color: #FFFDF9; }
+  .card-photo-overlay .cat-chip:not(.diag) { background: rgba(52, 42, 36, 0.72); color: #FFFDF9; }
+  .kana-word { font-size: 1.24rem; font-weight: 800; text-align: center; color: var(--ink); margin: auto 0; line-height: 1.3; }
+  .kana-hint { font-size: 0.72rem; color: var(--ink-muted); text-align: center; line-height: 1.35; }
+  .kana-zh { font-size: 1.05rem; font-weight: 800; color: var(--primary); text-align: center; }
+  .kana-romaji { font-size: 0.8rem; color: var(--ink-muted); text-align: center; font-weight: 600; margin-top: 4px; }
   .master-btn {
-    font-family: inherit;
-    font-size: 0.72rem;
-    font-weight: 700;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--ink-muted);
-    padding: 3px 8px;
-    cursor: pointer;
-    align-self: center;
+    font-family: inherit; font-size: 0.74rem; font-weight: 700; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted);
+    padding: 4px 12px; cursor: pointer; align-self: center;
   }
+  .master-btn.on { background: var(--secondary); border-color: var(--secondary); color: #FFFDF9; }
 
-  .master-btn.on {
-    background: var(--matcha);
-    border-color: var(--matcha);
-    color: #FFF;
-  }
-
-  .hidden-in-quick {
-    opacity: 0.48;
-  }
-
-  /* Mini-drill / Quiz Options */
-  .drill-box {
-    background: var(--surface-soft);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 16px;
-    margin-top: 12px;
-  }
-
-  .drill-prompt {
-    font-size: 1.35rem;
-    font-weight: 800;
-    margin-bottom: 10px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .choice-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 8px;
-    margin-top: 10px;
-  }
-
-  .choice-btn {
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 700;
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: 1.5px solid var(--border);
-    background: var(--surface);
-    color: var(--ink);
-    cursor: pointer;
-    text-align: left;
-    transition: all 0.15s ease;
-  }
-
-  .choice-btn:hover:not(:disabled) {
-    border-color: var(--indigo);
-    background: var(--indigo-soft);
-  }
-
-  .choice-btn.correct {
-    border-color: var(--matcha);
-    background: var(--matcha-soft);
-    color: var(--matcha);
-  }
-
-  .choice-btn.wrong {
-    border-color: var(--vermilion);
-    background: var(--vermilion-soft);
-    color: var(--vermilion);
-  }
-
-  .feedback {
-    margin-top: 10px;
-    font-size: 0.86rem;
-    font-weight: 600;
-    padding: 8px 12px;
-    border-radius: 8px;
-    display: none;
-  }
-
-  .feedback.show { display: block; }
-  .feedback.ok { background: var(--matcha-soft); color: var(--matcha); }
-  .feedback.err { background: var(--vermilion-soft); color: var(--vermilion); }
-
-  /* Rule table */
-  .rule-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-
+  /* Rule cards with illustrations */
+  .rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
   .rule-card {
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    padding: 12px;
     background: var(--surface-soft);
-  }
-
-  .rule-badge {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 800;
-    padding: 2px 8px;
-    border-radius: 6px;
-    background: var(--indigo);
-    color: #FFF;
-    margin-bottom: 6px;
-  }
-
-  [data-theme="dark"] .rule-badge { color: #1B1917; }
-
-  .rule-badge.exc { background: var(--vermilion); color: #FFF; }
-
-  .particle-item {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 14px;
-    margin-bottom: 10px;
-    background: var(--surface);
-  }
-
-  .particle-sentence {
-    font-size: 1.08rem;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
-  .blank-slot {
-    display: inline-block;
-    min-width: 34px;
-    text-align: center;
-    border-bottom: 2.5px solid var(--indigo);
-    color: var(--indigo);
-    padding: 0 6px;
-    margin: 0 3px;
-  }
-
-  .blank-slot.ok { border-color: var(--matcha); color: var(--matcha); }
-  .blank-slot.err { border-color: var(--vermilion); color: var(--vermilion); }
-
-  .chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 8px;
-    align-items: center;
-  }
-
-  .particle-chip {
-    font-family: var(--font-jp);
-    font-size: 0.95rem;
-    font-weight: 800;
-    padding: 6px 14px;
-    border-radius: 999px;
-    border: 1.5px solid var(--border);
-    background: var(--surface-soft);
-    color: var(--ink);
-    cursor: pointer;
-  }
-
-  .particle-chip:hover { border-color: var(--indigo); color: var(--indigo); }
-  .particle-chip.correct { background: var(--matcha); border-color: var(--matcha); color: #FFF; }
-  .particle-chip.wrong { background: var(--vermilion); border-color: var(--vermilion); color: #FFF; }
-
-  /* Price Table */
-  .price-tables {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 12px;
-  }
-
-  table.price-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9rem;
-  }
-
-  table.price-table th, table.price-table td {
-    border-bottom: 1px solid var(--border);
-    padding: 8px 6px;
-    text-align: left;
-  }
-
-  table.price-table th {
-    color: var(--ink-muted);
-    font-size: 0.78rem;
-  }
-
-  table.price-table tr.irregular td {
-    background: var(--vermilion-soft);
-    font-weight: 800;
-  }
-
-  .star-tag {
-    color: var(--vermilion);
-    font-size: 0.75rem;
-    font-weight: 800;
-    margin-left: 4px;
-  }
-
-  .price-display {
-    font-size: 2rem;
-    font-weight: 800;
-    color: var(--indigo);
-    text-align: center;
-    padding: 16px;
-    background: var(--surface);
-    border: 2px dashed var(--border);
-    border-radius: var(--radius-sm);
-    margin: 10px 0;
-  }
-
-  /* Rescue & Dialogue */
-  .rescue-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 10px;
-  }
-
-  .rescue-card {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 12px;
-    background: var(--surface-soft);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .shadow-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    padding: 12px;
-    background: var(--indigo-soft);
-    border-radius: var(--radius-sm);
-    margin-bottom: 14px;
-  }
-
-  .shadow-status {
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: var(--indigo);
-    flex: 1;
-    min-width: 180px;
-  }
-
-  .shadow-bar-wrap {
-    width: 100%;
-    height: 8px;
-    background: var(--surface);
-    border-radius: 999px;
     overflow: hidden;
-    display: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .rule-card img.rule-img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: contain; background: var(--surface-soft); display: block; border-bottom: 1px solid var(--border); }
+  .rule-card-body { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .rule-badge {
+    display: inline-block; align-self: flex-start; font-size: 0.72rem; font-weight: 800;
+    padding: 2px 8px; border-radius: 6px; background: var(--secondary); color: #FFFDF9; margin-bottom: 2px;
+  }
+  [data-theme="dark"] .rule-badge { color: #1B1613; }
+  .rule-badge.exc { background: var(--primary); color: #FFFDF9; }
+
+  /* Particle & Drill Boxes */
+  .drill-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; margin-top: 12px; }
+  .drill-prompt { font-size: 1.32rem; font-weight: 800; margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-top: 10px; }
+  .choice-btn {
+    font-family: inherit; font-size: 0.9rem; font-weight: 700; padding: 10px 12px; border-radius: 10px;
+    border: 1.5px solid var(--border); background: var(--surface); color: var(--ink);
+    cursor: pointer; text-align: left; transition: all 0.15s ease;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .choice-btn.correct { border-color: var(--secondary); background: var(--secondary-soft); color: var(--secondary); }
+  .choice-btn.wrong { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  .feedback { margin-top: 10px; font-size: 0.86rem; font-weight: 600; padding: 8px 12px; border-radius: 8px; display: none; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--secondary-soft); color: var(--secondary); }
+  .feedback.err { background: var(--primary-soft); color: var(--primary); }
+
+  .particle-item { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 10px; background: var(--surface); }
+  .particle-sentence { font-size: 1.08rem; font-weight: 700; margin-bottom: 4px; }
+  .blank-slot { display: inline-block; min-width: 34px; text-align: center; border-bottom: 2.5px solid var(--primary); color: var(--primary); padding: 0 6px; margin: 0 3px; }
+  .blank-slot.ok { border-color: var(--secondary); color: var(--secondary); }
+  .blank-slot.err { border-color: var(--primary); color: var(--primary); }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+  .particle-chip {
+    font-family: var(--font-jp); font-size: 0.95rem; font-weight: 800; padding: 6px 14px;
+    border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); cursor: pointer;
+  }
+  .particle-chip:hover { border-color: var(--primary); color: var(--primary); }
+  .particle-chip.correct { background: var(--secondary); border-color: var(--secondary); color: #FFFDF9; }
+  .particle-chip.wrong { background: var(--primary); border-color: var(--primary); color: #FFFDF9; }
+
+  /* Price Tables */
+  .price-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  table.price-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  table.price-table th, table.price-table td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
+  table.price-table th { color: var(--ink-muted); font-size: 0.78rem; }
+  table.price-table tr.irregular td { background: var(--primary-soft); font-weight: 800; }
+  .star-tag { color: var(--primary); font-size: 0.74rem; font-weight: 800; margin-left: 4px; }
+  .price-display {
+    font-family: var(--font-serif); font-size: 2.1rem; font-weight: 700; color: var(--primary);
+    text-align: center; padding: 16px; background: var(--surface); border: 2px dashed var(--border);
+    border-radius: var(--radius-sm); margin: 10px 0;
   }
 
-  .shadow-bar-wrap.show { display: block; }
-
-  .shadow-bar {
-    height: 100%;
-    width: 0%;
-    background: var(--vermilion);
-    transition: width 0.1s linear;
-  }
-
-  .dlg-line {
+  /* 3-TURN SCENARIO CARDS (NEW!) */
+  .scenario-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .scenario-card {
     border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 12px 14px;
-    margin-bottom: 10px;
-    background: var(--surface);
+    border-radius: var(--radius);
+    background: var(--surface-elev);
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(52, 42, 36, 0.04);
+  }
+  .scenario-head {
+    background: var(--surface-soft);
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .scenario-title { font-family: var(--font-serif); font-size: 0.98rem; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+  .scenario-num {
+    font-family: var(--font-sans); font-size: 0.7rem; font-weight: 800;
+    background: var(--secondary); color: #FFFDF9; padding: 2px 8px; border-radius: 999px;
+  }
+  .scenario-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .scenario-turns { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .sc-turn {
     display: flex;
     gap: 12px;
     align-items: flex-start;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: var(--surface);
     transition: all 0.2s ease;
   }
-
-  .dlg-line.active-line {
-    border-color: var(--vermilion);
-    background: var(--vermilion-soft);
-    box-shadow: var(--shadow);
+  .sc-turn.core {
+    background: var(--primary-soft);
+    border-color: var(--primary);
   }
-
-  .dlg-speaker {
-    font-size: 0.78rem;
+  .sc-turn.playing {
+    box-shadow: 0 0 0 2px var(--secondary);
+  }
+  .sc-role {
+    font-size: 0.72rem;
     font-weight: 800;
     padding: 3px 9px;
     border-radius: 999px;
-    min-width: 58px;
+    min-width: 72px;
     text-align: center;
     flex-shrink: 0;
   }
-
-  .dlg-speaker.staff { background: var(--indigo-soft); color: var(--indigo); }
-  .dlg-speaker.you { background: var(--matcha-soft); color: var(--matcha); }
-
-  .dlg-body { flex: 1; }
-
-  .dlg-jp {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .dlg-jp.blurred {
-    filter: blur(6px);
-    user-select: none;
-    cursor: pointer;
-    transition: filter 0.2s ease;
-  }
-
-  .dlg-jp.blurred.revealed {
-    filter: none;
-    user-select: auto;
-  }
-
-  .dlg-zh {
-    font-size: 0.84rem;
-    color: var(--ink-muted);
-    margin-top: 2px;
-  }
-
-  .roleplay-tip {
-    font-size: 0.74rem;
-    color: var(--matcha);
-    font-weight: 700;
-    margin-top: 2px;
-  }
-
-  /* Quiz */
-  .quiz-q {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 15px;
-    margin-bottom: 12px;
-    background: var(--surface);
-  }
-
-  .quiz-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-
-  .quiz-title {
-    font-size: 0.96rem;
-    font-weight: 800;
-  }
-
-  .result-summary {
-    border: 2px solid var(--indigo);
-    border-radius: var(--radius);
-    padding: 18px;
-    background: var(--indigo-soft);
-    margin-top: 16px;
-  }
-
-  .obj-result-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-    gap: 8px;
-    margin: 12px 0;
-  }
-
-  .obj-result-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 10px;
+  .sc-role.other { background: var(--secondary-soft); color: var(--secondary); }
+  .sc-role.you { background: var(--primary); color: #FFFDF9; }
+  .sc-body { flex: 1; }
+  .sc-jp { font-size: 1rem; font-weight: 700; color: var(--ink); }
+  .sc-jp.blurred { filter: blur(6px); user-select: none; cursor: pointer; transition: filter 0.2s ease; }
+  .sc-jp.blurred.revealed { filter: none; user-select: auto; }
+  .sc-zh { font-size: 0.82rem; color: var(--ink-muted); margin-top: 2px; }
+  .sc-prelearn {
+    background: var(--ochre-soft);
+    border-top: 1px dashed var(--ochre);
+    padding: 10px 16px;
     font-size: 0.82rem;
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
     align-items: center;
-    font-weight: 700;
   }
-
-  .status-pill {
-    font-size: 0.72rem;
-    padding: 2px 7px;
-    border-radius: 999px;
-  }
-
-  .status-pill.strength { background: var(--matcha-soft); color: var(--matcha); }
-  .status-pill.focus { background: var(--vermilion-soft); color: var(--vermilion); }
-  .status-pill.pending { background: var(--surface-soft); color: var(--ink-muted); }
-
-  textarea.copy-box {
-    width: 100%;
-    min-height: 110px;
-    margin-top: 10px;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
+  .prelearn-label { font-weight: 800; color: var(--ochre); flex-shrink: 0; }
+  .prelearn-chip {
     background: var(--surface);
-    color: var(--ink);
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.78rem;
   }
 
-  .step-footer {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 16px;
-    gap: 10px;
+  /* Shadowing & Full Dialogue */
+  .shadow-controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px;
+    background: var(--secondary-soft); border-radius: var(--radius-sm); margin-bottom: 14px;
   }
+  .shadow-status { font-size: 0.84rem; font-weight: 700; color: var(--secondary); flex: 1; min-width: 180px; }
+  .shadow-bar-wrap { width: 100%; height: 8px; background: var(--surface); border-radius: 999px; overflow: hidden; display: none; }
+  .shadow-bar-wrap.show { display: block; }
+  .shadow-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.1s linear; }
+
+  .dlg-line {
+    border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px;
+    margin-bottom: 10px; background: var(--surface); display: flex; gap: 12px; align-items: flex-start; transition: all 0.2s ease;
+  }
+  .dlg-line.active-line { border-color: var(--primary); background: var(--primary-soft); box-shadow: var(--shadow); }
+  .dlg-speaker { font-size: 0.78rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; min-width: 58px; text-align: center; flex-shrink: 0; }
+  .dlg-speaker.staff { background: var(--secondary-soft); color: var(--secondary); }
+  .dlg-speaker.you { background: var(--primary-soft); color: var(--primary); }
+  .dlg-body { flex: 1; }
+  .dlg-jp { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+  .dlg-jp.blurred { filter: blur(6px); user-select: none; cursor: pointer; transition: filter 0.2s ease; }
+  .dlg-jp.blurred.revealed { filter: none; user-select: auto; }
+  .dlg-zh { font-size: 0.84rem; color: var(--ink-muted); margin-top: 2px; }
+  .roleplay-tip { font-size: 0.74rem; color: var(--primary); font-weight: 700; margin-top: 2px; }
+
+  /* Quiz */
+  .quiz-q { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 15px; margin-bottom: 12px; background: var(--surface); }
+  .quiz-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .quiz-title { font-size: 0.96rem; font-weight: 800; }
+  .result-summary { border: 2px solid var(--secondary); border-radius: var(--radius); padding: 18px; background: var(--secondary-soft); margin-top: 16px; }
+  .obj-result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin: 12px 0; }
+  .obj-result-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 10px; font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; font-weight: 700;
+  }
+  .status-pill { font-size: 0.72rem; padding: 2px 7px; border-radius: 999px; }
+  .status-pill.strength { background: var(--secondary-soft); color: var(--secondary); }
+  .status-pill.focus { background: var(--primary-soft); color: var(--primary); }
+  .status-pill.pending { background: var(--surface-soft); color: var(--ink-muted); }
+  textarea.copy-box {
+    width: 100%; min-height: 112px; margin-top: 10px; padding: 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem;
+  }
+  .step-footer { display: flex; justify-content: space-between; margin-top: 16px; gap: 10px; }
 
   @media (max-width: 640px) {
-    .kana-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .flip-card { height: 158px; }
-    .kana-word { font-size: 1.05rem; }
-    .price-display { font-size: 1.6rem; }
-    .dlg-line { flex-direction: column; gap: 6px; }
+    .hero-content { padding: 20px 18px; }
+    .kana-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .flip-card { height: 238px; }
+    .card-photo-wrap { max-height: 120px; }
+    .sc-turn, .dlg-line { flex-direction: column; gap: 6px; }
+    .card { padding: 16px; }
   }
 </style>
 </head>
@@ -1051,47 +674,52 @@
 
 <header class="app-header">
   <div class="header-inner">
-    <div class="header-top">
-      <div class="brand">
-        <span class="brand-stamp">T01</span>
-        <div>
-          <h1>旅遊片假名・助詞で・價錢・救援句</h1>
-          <p>大家的日本語 初級 I 客製補強課｜離線互動版（繁體中文）</p>
-        </div>
-      </div>
-      <div class="header-controls">
-        <button class="pill-btn" id="speed075" title="切換為 0.75 倍慢速朗讀">🐢 0.75×</button>
-        <button class="pill-btn active" id="speed100" title="切換為 1.0 倍常速朗讀">▶ 1.0×</button>
-        <select class="voice-select" id="voiceSelect" title="選擇日語語音"></select>
-        <button class="pill-btn active" id="modeFull">60分完整課</button>
-        <button class="pill-btn" id="modeQuick">⚡10分快速版</button>
-        <button class="icon-btn" id="themeToggle" title="切換淺色／深色模式">🌙</button>
-        <button class="icon-btn" id="resetBtn" title="清除本課紀錄">↺ 重置</button>
-      </div>
+    <div class="header-left">
+      <a class="back-link" href="index.html">← 全部課程</a>
+      <span class="header-brand">T01 · 京都旅人日語筆記</span>
     </div>
-    <div class="header-meta">
-      <div class="obj-tags" id="objTags"></div>
-      <div class="progress-wrap">
-        <span id="progressText">進度 0%</span>
-        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-      </div>
+    <div class="header-controls">
+      <button class="pill-btn" id="speed075">🐢 0.75×</button>
+      <button class="pill-btn active" id="speed100">▶ 1.0×</button>
+      <select class="voice-select" id="voiceSelect" title="選擇日語語音"></select>
+      <button class="pill-btn active" id="modeFull">60分完整</button>
+      <button class="pill-btn" id="modeQuick">⚡10分快速</button>
+      <button class="icon-btn" id="themeToggle" title="切換淺色／深色模式">🌙</button>
+      <button class="icon-btn" id="resetBtn" title="清除本課紀錄">↺</button>
     </div>
   </div>
 </header>
 
 <main class="container">
+  <section class="hero">
+    <img class="hero-bg" src="assets/t01_hero_kyoto_cafe.svg" alt="京都町家咖啡廳插畫">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-top-row">
+        <span class="hanko-stamp">T01</span>
+        <span class="hero-kicker">Kyoto Terracotta Edition · 客製補強第一課</span>
+      </div>
+      <h1>旅遊片假名・助詞で・價錢・救援句</h1>
+      <p class="hero-sub">結合大地色插畫閃卡、視覺化文法對照與「對方問 → 你答 → 對方回」三回合真實生活情境，從京都咖啡廳出發練習開口。</p>
+      <div class="hero-meta">
+        <div class="obj-tags" id="objTags"></div>
+        <div class="hero-progress">
+          <span id="progressText">進度 0%</span>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div id="voiceWarn" class="notice warn hidden">
     <span>⚠️ 偵測到此瀏覽器尚未安裝日語（<code>ja-JP</code>）語音。建議用 <strong>Microsoft Edge</strong> 開啟（內建自然日語語音 Nanami / Keita），其餘互動卡片與測驗仍可正常使用。</span>
   </div>
 
   <div id="quickBanner" class="notice quick hidden">
-    <div>
-      <strong>⚡ 10 分鐘最低可行日：</strong>
-      ① 朗讀 4 句救援句各 2 次 → ② 翻看 6 張「★診斷必補」片假名 → ③ 唸出 <code>3,800円</code> → ④ 完成課後測驗。
-    </div>
+    <div><strong>⚡ 10 分鐘最低可行日：</strong> ① 練習 2 組三回合情境 → ② 翻看 6 張「★診斷」片假名 → ③ 唸出 <code>3,800円</code> → ④ 完成課後測驗。</div>
     <div style="display:flex;align-items:center;gap:6px;">
       <span class="timer-display" id="quickTimer">10:00</span>
-      <button class="btn btn-accent btn-sm" id="timerToggle">開始計時</button>
+      <button class="btn btn-primary btn-sm" id="timerToggle">開始計時</button>
     </div>
   </div>
 
@@ -1100,11 +728,11 @@
     <button class="tab-btn" data-tab="katakana">1. 旅遊片假名 <span class="tab-badge" id="badge-katakana">0/24</span></button>
     <button class="tab-btn" data-tab="particles">2. 助詞 で <span class="tab-badge" id="badge-particles">0/6</span></button>
     <button class="tab-btn" data-tab="prices">3. 價錢變音</button>
-    <button class="tab-btn" data-tab="dialogue">4. 救援句與對話</button>
+    <button class="tab-btn" data-tab="dialogue">4. 情境實用句與對話</button>
     <button class="tab-btn" data-tab="quiz">5. 課後小測驗 <span class="tab-badge" id="badge-quiz">0/6</span></button>
   </nav>
 
-  <!-- TAB 0: WARMUP -->
+  <!-- TAB 0 -->
   <section class="panel active" id="panel-warmup">
     <div class="card">
       <h2>0. 診斷微調：3 個立刻有感的發音小修正</h2>
@@ -1117,11 +745,11 @@
     </div>
   </section>
 
-  <!-- TAB 1: KATAKANA -->
+  <!-- TAB 1 -->
   <section class="panel" id="panel-katakana">
     <div class="card">
       <h2>1. 旅遊高頻片假名速讀 <span class="obj-tag">TRV-06</span></h2>
-      <p class="card-sub">點擊卡片翻面看「讀音拆解＋中文」；看到長音 <code>ー</code> 拉長一拍，小 <code>ッ</code> 停半拍。先試著盲讀，再按喇叭核對！</p>
+      <p class="card-sub">重點單字配有京都大地色插畫幫助聯想！點擊卡片翻面看「讀音拆解＋中文」；看到長音 <code>ー</code> 拉長一拍，小 <code>ッ</code> 停半拍。</p>
       <div class="toolbar">
         <div class="filter-group" id="kanaFilters">
           <button class="pill-btn active" data-filter="all">全部 (24)</button>
@@ -1146,7 +774,7 @@
     </div>
   </section>
 
-  <!-- TAB 2: PARTICLES -->
+  <!-- TAB 2 -->
   <section class="panel" id="panel-particles">
     <div class="card">
       <h2>2. 修正助詞 <code>で</code>（告別 Q10 混淆） <span class="obj-tag">L05-02</span> <span class="obj-tag">L06-03</span></h2>
@@ -1165,11 +793,11 @@
     </div>
   </section>
 
-  <!-- TAB 3: PRICES -->
+  <!-- TAB 3 -->
   <section class="panel" id="panel-prices">
     <div class="card">
       <h2>3. 百／千／萬價錢讀法與必背變音 <span class="obj-tag">L03-04</span></h2>
-      <p class="card-sub">標示紅底與 <strong>★</strong> 的就是發生「濁音／促音／半濁音」的數字，點擊任一列即可聽日語發音。</p>
+      <p class="card-sub">標示赤陶底與 <strong>★</strong> 的就是發生「濁音／促音／半濁音」的數字，點擊任一列即可聽日語發音。</p>
       <div class="price-tables">
         <div>
           <h3>百位（100–900）</h3>
@@ -1194,24 +822,24 @@
       <div id="priceTrainer" class="drill-box"></div>
       <div class="step-footer">
         <button class="btn btn-outline" onclick="switchTab('particles')">← 助詞 で</button>
-        <button class="btn btn-primary" onclick="switchTab('dialogue')">下一步：救援句與對話 →</button>
+        <button class="btn btn-primary" onclick="switchTab('dialogue')">下一步：情境實用句 →</button>
       </div>
     </div>
   </section>
 
-  <!-- TAB 4: DIALOGUE -->
+  <!-- TAB 4 -->
   <section class="panel" id="panel-dialogue">
     <div class="card">
-      <h2>4. 旅遊溝通救援句（4 句必背） <span class="obj-tag">TRV-08</span></h2>
-      <p class="card-sub">在日本聽不懂店員說話時，立刻就能派上用場的 4 句萬用救場句。點擊喇叭大聲跟著唸。</p>
-      <div class="rescue-grid" id="rescueGrid"></div>
+      <h2>4. 真實生活情境：對方問 → 你答 → 對方回 <span class="obj-tag">TRV-08</span></h2>
+      <p class="card-sub">把 4 句旅遊救場句放進真實 3 回合互動！就算裡面有還沒學過的字，也有繁體中文與「<strong>✨ 順便預習</strong>」幫你自然吸收。</p>
+      <div class="scenario-grid" id="scenarioGrid"></div>
     </div>
 
     <div class="card">
-      <h2>☕ 京都咖啡店實戰對話（角色扮演＋自動跟讀）</h2>
+      <h2>☕ 京都咖啡店完整對話（角色扮演＋自動跟讀）</h2>
       <p class="card-sub">標記說明：<code>／</code> = 自然換氣停頓 · <code>↗</code> = 問句語調上揚。開啟「角色扮演模式」會遮住<strong>りん（你）</strong>的台詞，看著中文提示自己說出來！</p>
       <div class="shadow-controls">
-        <button class="btn btn-accent btn-sm" id="shadowStartBtn">▶ 開始自動跟讀 (Shadowing)</button>
+        <button class="btn btn-primary btn-sm" id="shadowStartBtn">▶ 開始自動跟讀 (Shadowing)</button>
         <button class="btn btn-outline btn-sm" id="shadowPauseBtn" disabled>⏸ 暫停</button>
         <button class="btn btn-outline btn-sm" id="shadowStopBtn" disabled>■ 停止</button>
         <button class="pill-btn" id="roleplayToggle">🎭 角色扮演：關</button>
@@ -1226,15 +854,15 @@
     </div>
   </section>
 
-  <!-- TAB 5: QUIZ -->
+  <!-- TAB 5 -->
   <section class="panel" id="panel-quiz">
     <div class="card">
       <h2>5. T01 課後小測驗（6 題即時批改）</h2>
-      <p class="card-sub">完成後可一鍵<strong>複製測驗結果貼給 Antigravity</strong>，自動幫你更新 <code>dashboard.md</code> 並準備下一課 <strong>T02</strong>。</p>
+      <p class="card-sub">完成後可一鍵<strong>複製測驗結果貼給 Antigravity</strong>，自動幫你更新 <code>dashboard.md</code>。</p>
       <div id="quizList"></div>
       <div id="quizSummary" class="result-summary" style="display:none;"></div>
       <div class="step-footer">
-        <button class="btn btn-outline" onclick="switchTab('dialogue')">← 救援句與對話</button>
+        <button class="btn btn-outline" onclick="switchTab('dialogue')">← 情境實用句與對話</button>
         <button class="btn btn-outline" id="retryQuizBtn">↺ 重新作答測驗</button>
       </div>
     </div>
@@ -1242,81 +870,46 @@
 </main>
 
 <script>
-// ============================================================
-// REUSABLE LESSON DATA (Swap this object for T02, L01, etc.)
-// ============================================================
 const LESSON_DATA = {
   id: "T01",
   storageKey: "jp_study_T01_v1",
   objectives: ["TRV-06", "L05-02", "L06-03", "L03-04", "TRV-08"],
   warmup: [
-    {
-      id: "w1",
-      wrong: "su me ma sen",
-      jp: "すみません",
-      romaji: "su-mi-ma-sen",
-      tip: "中間是 mi（み），不是 me。",
-      quick: true
-    },
-    {
-      id: "w2",
-      wrong: "de s ga",
-      jp: "ですか",
-      romaji: "de-su-ka",
-      tip: "句尾問號是清脆的 ka（か），不是濁音 ga。",
-      quick: true
-    },
-    {
-      id: "w3",
-      wrong: "ha ji me mas te / lin des",
-      jp: "はじめまして。りんです。",
-      romaji: "ha-ji-me-ma-shi-te / rin de-su",
-      tip: "中間帶出輕輕的 shi（し），結尾清楚唸 de-su。",
-      quick: false
-    },
-    {
-      id: "w4",
-      wrong: "Q25 拍照許可修正（預告 T02）",
-      jp: "すみません、ここで写真を撮ってもいいですか。",
-      tts: "すみません、ここでしゃしんをとってもいいですか。",
-      romaji: "su-mi-ma-sen, ko-ko-de sha-shin-o to-tte-mo ii de-su-ka?",
-      tip: "先用「ここで（在這裡）」＋「撮ってもいいですか（可以拍嗎）」。",
-      quick: false
-    }
+    { id: "w1", wrong: "su me ma sen", jp: "すみません", romaji: "su-mi-ma-sen", tip: "中間是 mi（み），不是 me。", quick: true },
+    { id: "w2", wrong: "de s ga", jp: "ですか", romaji: "de-su-ka", tip: "句尾問號是清脆的 ka（か），不是濁音 ga。", quick: true },
+    { id: "w3", wrong: "ha ji me mas te / lin des", jp: "はじめまして。りんです。", romaji: "ha-ji-me-ma-shi-te / rin de-su", tip: "中間帶出輕輕的 shi（し），結尾清楚唸 de-su。", quick: false },
+    { id: "w4", wrong: "Q25 拍照許可修正（預告 T03）", jp: "すみません、ここで写真を撮ってもいいですか。", tts: "すみません、ここでしゃしんをとってもいいですか。", romaji: "su-mi-ma-sen, ko-ko-de sha-shin-o to-tte-mo ii de-su-ka?", tip: "先用「ここで（在這裡）」＋「撮ってもいいですか（可以拍嗎）」。", quick: false }
   ],
   katakana: [
-    // Hotel & Airport (8)
-    { id: "k1", jp: "チェックイン", romaji: "che-kku-in", zh: "入住登記（check-in）", cat: "hotel", catLabel: "飯店機場", diag: true },
+    { id: "k1", jp: "チェックイン", romaji: "che-kku-in", zh: "入住登記（check-in）", cat: "hotel", catLabel: "飯店機場", diag: true, img: "assets/photo_hotel_lobby.svg" },
     { id: "k2", jp: "チェックアウト", romaji: "che-kku-au-to", zh: "退房（check-out）", cat: "hotel", catLabel: "飯店機場", diag: false },
-    { id: "k3", jp: "ホテル", romaji: "ho-te-ru", zh: "飯店（hotel）", cat: "hotel", catLabel: "飯店機場", diag: false },
+    { id: "k3", jp: "ホテル", romaji: "ho-te-ru", zh: "飯店（hotel）", cat: "hotel", catLabel: "飯店機場", diag: false, img: "assets/photo_hotel_lobby.svg" },
     { id: "k4", jp: "パスポート", romaji: "pa-su-pō-to", zh: "護照（passport）", cat: "hotel", catLabel: "飯店機場", diag: false },
     { id: "k5", jp: "ロビー", romaji: "ro-bī", zh: "大廳（lobby）", cat: "hotel", catLabel: "飯店機場", diag: false },
     { id: "k6", jp: "フロント", romaji: "fu-ron-to", zh: "櫃台（front desk）", cat: "hotel", catLabel: "飯店機場", diag: false },
     { id: "k7", jp: "エレベーター", romaji: "e-re-bē-tā", zh: "電梯（elevator）", cat: "hotel", catLabel: "飯店機場", diag: false },
     { id: "k8", jp: "ワイファイ", romaji: "wa-i-fa-i", zh: "Wi-Fi", cat: "hotel", catLabel: "飯店機場", diag: false },
-    // Cafe & Restaurant (8)
-    { id: "k9", jp: "テイクアウト", romaji: "te-i-ku-au-to", zh: "外帶（takeout）", cat: "cafe", catLabel: "咖啡餐廳", diag: true },
-    { id: "k10", jp: "アイスコーヒー", romaji: "a-i-su-kō-hī", zh: "冰咖啡（iced coffee）", cat: "cafe", catLabel: "咖啡餐廳", diag: true },
+    { id: "k9", jp: "テイクアウト", romaji: "te-i-ku-au-to", zh: "外帶（takeout）", cat: "cafe", catLabel: "咖啡餐廳", diag: true, img: "assets/photo_takeout_bag.svg" },
+    { id: "k10", jp: "アイスコーヒー", romaji: "a-i-su-kō-hī", zh: "冰咖啡（iced coffee）", cat: "cafe", catLabel: "咖啡餐廳", diag: true, img: "assets/photo_iced_coffee.svg" },
     { id: "k11", jp: "ホット", romaji: "ho-tto", zh: "熱的（hot）", cat: "cafe", catLabel: "咖啡餐廳", diag: false },
     { id: "k12", jp: "ミルク", romaji: "mi-ru-ku", zh: "牛奶（milk）", cat: "cafe", catLabel: "咖啡餐廳", diag: true },
     { id: "k13", jp: "サイズ", romaji: "sa-i-zu", zh: "尺寸／大小（size）", cat: "cafe", catLabel: "咖啡餐廳", diag: true },
     { id: "k14", jp: "メニュー", romaji: "me-nyū", zh: "菜單（menu）", cat: "cafe", catLabel: "咖啡餐廳", diag: false },
     { id: "k15", jp: "オーダー", romaji: "ō-dā", zh: "點餐（order）", cat: "cafe", catLabel: "咖啡餐廳", diag: false },
     { id: "k16", jp: "イートイン", romaji: "ī-to-in", zh: "內用（eat-in）", cat: "cafe", catLabel: "咖啡餐廳", diag: false },
-    // Shopping & Transport (8)
-    { id: "k17", jp: "レジ", romaji: "re-ji", zh: "收銀台／結帳櫃台（register）", cat: "shop", catLabel: "購物交通", diag: true },
-    { id: "k18", jp: "クレジットカード", romaji: "ku-re-ji-tto-kā-do", zh: "信用卡（credit card）", cat: "shop", catLabel: "購物交通", diag: false },
+    { id: "k17", jp: "レジ", romaji: "re-ji", zh: "收銀台／結帳櫃台（register）", cat: "shop", catLabel: "購物交通", diag: true, img: "assets/photo_register_pay.svg" },
+    { id: "k18", jp: "クレジットカード", romaji: "ku-re-ji-tto-kā-do", zh: "信用卡（credit card）", cat: "shop", catLabel: "購物交通", diag: false, img: "assets/photo_credit_card.svg" },
     { id: "k19", jp: "キャッシュレス", romaji: "kya-sshu-re-su", zh: "無現金支付（cashless）", cat: "shop", catLabel: "購物交通", diag: false },
     { id: "k20", jp: "トイレ", romaji: "to-i-re", zh: "洗手間（toilet）", cat: "shop", catLabel: "購物交通", diag: false },
     { id: "k21", jp: "バス", romaji: "ba-su", zh: "公車（bus）", cat: "shop", catLabel: "購物交通", diag: false },
     { id: "k22", jp: "タクシー", romaji: "ta-ku-shī", zh: "計程車（taxi）", cat: "shop", catLabel: "購物交通", diag: false },
     { id: "k23", jp: "ビル", romaji: "bi-ru", zh: "大樓（building）", cat: "shop", catLabel: "購物交通", diag: false },
-    { id: "k24", jp: "チケット", romaji: "chi-ke-tto", zh: "票券（ticket）", cat: "shop", catLabel: "購物交通", diag: false }
+    { id: "k24", jp: "チケット", romaji: "chi-ke-tto", zh: "票券（ticket）", cat: "shop", catLabel: "購物交通", diag: false, img: "assets/photo_train_ticket.svg" }
   ],
   particleRules: [
-    { badge: "交通工具 で (L05-02)", exc: false, formula: "交通工具 ＋ で ＋ 行きます", ex: "電車で京都へ行きます。", tts: "でんしゃできょうとへいきます。", zh: "搭電車去京都。" },
+    { badge: "交通工具 で (L05-02)", exc: false, formula: "交通工具 ＋ で ＋ 行きます", ex: "電車で京都へ行きます。", tts: "でんしゃできょうとへいきます。", zh: "搭電車去京都。", img: "assets/photo_kyoto_train.svg" },
+    { badge: "動作場所 で (L06-03)", exc: false, formula: "場所 ＋ で ＋ 動作動詞", ex: "京都でラーメンを食べます。", tts: "きょうとでラーメンをたべます。", zh: "在京都吃拉麵。", img: "assets/photo_ramen_bowl.svg" },
     { badge: "必背例外！", exc: true, formula: "步行用 歩いて（不加 で）", ex: "歩いてホテルへ行きます。", tts: "あるいてホテルへいきます。", zh: "走路去飯店。" },
-    { badge: "動作場所 で (L06-03)", exc: false, formula: "場所 ＋ で ＋ 動作動詞", ex: "京都でラーメンを食べます。", tts: "きょうとでラーメンをたべます。", zh: "在京都吃拉麵。" },
     { badge: "移動方向 へ", exc: false, formula: "場所 ＋ へ ＋ 行きます／来ます", ex: "大阪へ行きます。", tts: "おおさかへいきます。", zh: "往大阪去。" }
   ],
   particleDrills: [
@@ -1328,34 +921,61 @@ const LESSON_DATA = {
     { id: "p6", obj: "L06-03", before: "レジ", after: "払（はら）います。", ans: "で", options: ["で", "へ", "は", "を"], fullTts: "レジではらいます。", zh: "在收銀台付款。", note: "「付款」是動作，發生地點用「で」。" }
   ],
   hundreds: [
-    { num: 100, kana: "ひゃく", irr: false },
-    { num: 200, kana: "にひゃく", irr: false },
-    { num: 300, kana: "さんびゃく", irr: true },
-    { num: 400, kana: "よんひゃく", irr: false },
-    { num: 500, kana: "ごひゃく", irr: false },
-    { num: 600, kana: "ろっぴゃく", irr: true },
-    { num: 700, kana: "ななひゃく", irr: false },
-    { num: 800, kana: "はっぴゃく", irr: true },
+    { num: 100, kana: "ひゃく", irr: false }, { num: 200, kana: "にひゃく", irr: false },
+    { num: 300, kana: "さんびゃく", irr: true }, { num: 400, kana: "よんひゃく", irr: false },
+    { num: 500, kana: "ごひゃく", irr: false }, { num: 600, kana: "ろっぴゃく", irr: true },
+    { num: 700, kana: "ななひゃく", irr: false }, { num: 800, kana: "はっぴゃく", irr: true },
     { num: 900, kana: "きゅうひゃく", irr: false }
   ],
   thousands: [
-    { num: 1000, kana: "せん", irr: false },
-    { num: 2000, kana: "にせん", irr: false },
-    { num: 3000, kana: "さんぜん", irr: true },
-    { num: 4000, kana: "よんせん", irr: false },
-    { num: 5000, kana: "ごせん", irr: false },
-    { num: 6000, kana: "ろくせん", irr: false },
-    { num: 7000, kana: "ななせん", irr: false },
-    { num: 8000, kana: "はっせん", irr: true },
-    { num: 9000, kana: "きゅうせん", irr: false },
-    { num: 10000, kana: "いちまん", irr: true, note: "不可只說 まん" }
+    { num: 1000, kana: "せん", irr: false }, { num: 2000, kana: "にせん", irr: false },
+    { num: 3000, kana: "さんぜん", irr: true }, { num: 4000, kana: "よんせん", irr: false },
+    { num: 5000, kana: "ごせん", irr: false }, { num: 6000, kana: "ろくせん", irr: false },
+    { num: 7000, kana: "ななせん", irr: false }, { num: 8000, kana: "はっせん", irr: true },
+    { num: 9000, kana: "きゅうせん", irr: false }, { num: 10000, kana: "いちまん", irr: true, note: "不可只說 まん" }
   ],
   featuredPrices: [3800, 650, 8300, 12600, 300, 600, 800, 3000, 8000, 1580, 4300, 9600],
-  rescue: [
-    { jp: "すみません、もういちど お願いします。", tts: "すみません、もういちどおねがいします。", zh: "不好意思，請再說一次。" },
-    { jp: "ゆっくり お願いします。", tts: "ゆっくりおねがいします。", zh: "請說慢一點。" },
-    { jp: "ここに 書いて ください。", tts: "ここにかいてください。", zh: "請寫在這裡。（問金額、月台超好用）" },
-    { jp: "英語の メニューは ありますか。↗", tts: "えいごのメニューはありますか。", zh: "請問有英文菜單嗎？" }
+  scenarios: [
+    {
+      id: "s1",
+      title: "結帳時沒聽清楚金額",
+      turns: [
+        { role: "other", label: "店員先問", jp: "お会計（かいけい）は 3,800円（さんぜんはっぴゃくえん）に なります。ポイントカードは お持（も）ちですか。↗", tts: "おかいけいはさんぜんはっぴゃくえんになります。ポイントカードはおもちですか。", zh: "結帳金額是 3,800 日圓。請問您有集點卡嗎？" },
+        { role: "you", label: "你的核心句", jp: "すみません、もういちど お願（ねが）いします。", tts: "すみません、もういちどおねがいします。", zh: "不好意思，請再說一次。" },
+        { role: "other", label: "店員回應", jp: "失礼（しつれい）いたしました。3,800円（さんぜんはっぴゃくえん）です。", tts: "しつれいいたしました。さんぜんはっぴゃくえんです。", zh: "不好意思。是 3,800 日圓。" }
+      ],
+      prelearn: ["ポイントカード＝集點卡", "お持ちですか＝您有攜帶…嗎？", "失礼いたしました＝失禮了（超禮貌）"]
+    },
+    {
+      id: "s2",
+      title: "咖啡店店員講話太快",
+      turns: [
+        { role: "other", label: "店員先問", jp: "お飲（の）み物（もの）の サイズは いかがなさい ますか。ミルクと お砂糖（さとう）は？↗", tts: "おのみもののサイズはいかがなさいますか。ミルクとおさとうは。", zh: "請問飲料的尺寸要怎麼選？牛奶和糖需要嗎？" },
+        { role: "you", label: "你的核心句", jp: "すみません、ゆっくり お願（ねが）いします。", tts: "すみません、ゆっくりおねがいします。", zh: "不好意思，請說慢一點。" },
+        { role: "other", label: "店員回應", jp: "かしこまりました。S、M、L、どれに しますか。↗", tts: "かしこまりました。エス、エム、エル、どれにしますか。", zh: "好的。S、M、L，您要哪一種？" }
+      ],
+      prelearn: ["いかがなさいますか＝您打算怎麼選擇？（店員敬語）", "お砂糖（さとう）＝糖", "どれにしますか＝您要選哪個？"]
+    },
+    {
+      id: "s3",
+      title: "問月台時間，請站員寫下來",
+      turns: [
+        { role: "other", label: "站員說明", jp: "次（つぎ）の 特急（とっきゅう）は 14時25分発（じゅうよじにじゅうごふんはつ）、7番線（ななばんせん）から 出（で）ますよ。", tts: "つぎのとっきゅうはじゅうよじにじゅうごふんはつ、ななばんせんからでますよ。", zh: "下一班特急 14 點 25 分發車，從 7 號月台出發喔。" },
+        { role: "you", label: "你的核心句", jp: "すみません、ここに 書（か）いて ください。", tts: "すみません、ここにかいてください。", zh: "不好意思，請寫在這裡。" },
+        { role: "other", label: "站員回應", jp: "いいですよ。はい、7番線（ななばんせん）ですね。どうぞ！", tts: "いいですよ。はい、ななばんせんですね。どうぞ。", zh: "好呀。好的，是 7 號月台呢。給您！" }
+      ],
+      prelearn: ["特急（とっきゅう）＝特急快車", "～発（はつ）＝幾點發車", "～番線（ばんせん）＝第幾月台"]
+    },
+    {
+      id: "s4",
+      title: "進餐廳詢問英文菜單",
+      turns: [
+        { role: "other", label: "店員先問", jp: "いらっしゃいませ！こちら、本日（ほんじつ）の おすすめメニューです。", tts: "いらっしゃいませ。こちら、ほんじつのおすすめメニューです。", zh: "歡迎光臨！這份是今天的推薦菜單。" },
+        { role: "you", label: "你的核心句", jp: "ありがとうございます。英語（えいご）の メニューは ありますか。↗", tts: "ありがとうございます。えいごのメニューはありますか。", zh: "謝謝。請問有英文菜單嗎？" },
+        { role: "other", label: "店員回應", jp: "はい、少々（しょうしょう）お待（ま）ちください。今（いま）お持（も）ちしますね。", tts: "はい、しょうしょうおまちください。いまおもちしますね。", zh: "有的，請稍等一下。我現在為您拿來喔。" }
+      ],
+      prelearn: ["本日の＝今天的（較正式）", "おすすめ＝推薦", "少々お待ちください＝請稍候"]
+    }
   ],
   dialogue: [
     { speaker: "店員", role: "staff", display: "いらっしゃいませ。／ イートインですか。／ テイクアウトですか。↗", tts: "いらっしゃいませ。イートインですか。テイクアウトですか。", zh: "歡迎光臨。／請問內用還是外帶？" },
@@ -1367,130 +987,40 @@ const LESSON_DATA = {
     { speaker: "店員", role: "staff", display: "お会計（かいけい）、／ レジで 650円（ろっぴゃくごじゅうえん）です。", tts: "おかいけい、レジでろっぴゃくごじゅうえんです。", zh: "結帳的話，／請到收銀台付 650 日圓。" }
   ],
   quiz: [
-    {
-      id: "q1", obj: "TRV-06", type: "mcq",
-      prompt: "選出這 3 個片假名的正確意思：チェックアウト ／ イートイン ／ クレジットカード",
-      options: [
-        "入住登記 ／ 外帶 ／ 現金",
-        "退房 ／ 內用 ／ 信用卡",
-        "退房 ／ 外帶 ／ 信用卡",
-        "預約 ／ 內用 ／ 交通卡"
-      ],
-      ans: 1,
-      explain: "チェックアウト = 退房；イートイン = 內用；クレジットカード = 信用卡。"
-    },
-    {
-      id: "q2", obj: "TRV-06", type: "mcq",
-      prompt: "店員問：「サイズは M で いいですか。」這句是什麼意思？",
-      tts: "サイズはエムでいいですか。",
-      options: [
-        "請問要內用還是外帶？",
-        "請問有需要加牛奶嗎？",
-        "尺寸用 M 號可以嗎？",
-        "請問要刷信用卡嗎？"
-      ],
-      ans: 2,
-      explain: "サイズ = 尺寸；「M で いいですか」= 用 M 號可以嗎？"
-    },
-    {
-      id: "q3", obj: "L05-02", type: "mcq",
-      prompt: "填入正確助詞：バス（ ＿ ）ホテルへ 行（い）きます。（搭公車去飯店。）",
-      tts: "バスでホテルへいきます。",
-      options: ["は", "へ", "で", "を"],
-      ans: 2,
-      explain: "標示交通工具用助詞「で」。"
-    },
-    {
-      id: "q4", obj: "L06-03", type: "mcq",
-      prompt: "填入正確助詞：レジ（ ＿ ）払（はら）います。（在收銀台付款。）",
-      tts: "レジではらいます。",
-      options: ["で", "へ", "は", "が"],
-      ans: 0,
-      explain: "標示動作發生地點用助詞「で」。"
-    },
-    {
-      id: "q5", obj: "L03-04", type: "mcq",
-      prompt: "選出 3,800円 和 600円 的正確讀法：",
-      tts: "さんぜんはっぴゃくえん。ろっぴゃくえん。",
-      options: [
-        "さんせん はちひゃく えん ／ ろくひゃく えん",
-        "さんぜん はっぴゃく えん ／ ろっぴゃく えん",
-        "さんびゃく はっせん えん ／ ろくぴゃく えん",
-        "さんぜん はぴゃく えん ／ ろっびゃく えん"
-      ],
-      ans: 1,
-      explain: "3,000=さんぜん、800=はっぴゃく、600=ろっぴゃく。"
-    },
-    {
-      id: "q6", obj: "TRV-08", type: "self",
-      prompt: "口說自評：店員報價太快沒聽懂，先大聲說出「不好意思，請說慢一點」或「請再說一次」，再按喇叭比對。",
-      modelJp: "すみません、ゆっくり お願いします。（或：もういちど お願いします。）",
-      tts: "すみません、ゆっくりおねがいします。"
-    }
+    { id: "q1", obj: "TRV-06", type: "mcq", prompt: "選出這 3 個片假名的正確意思：チェックアウト ／ イートイン ／ クレジットカード", options: ["入住登記 ／ 外帶 ／ 現金", "退房 ／ 內用 ／ 信用卡", "退房 ／ 外帶 ／ 信用卡", "預約 ／ 內用 ／ 交通卡"], ans: 1, explain: "チェックアウト = 退房；イートイン = 內用；クレジットカード = 信用卡。" },
+    { id: "q2", obj: "TRV-06", type: "mcq", prompt: "店員問：「サイズは M で いいですか。」這句是什麼意思？", tts: "サイズはエムでいいですか。", options: ["請問要內用還是外帶？", "請問有需要加牛奶嗎？", "尺寸用 M 號可以嗎？", "請問要刷信用卡嗎？"], ans: 2, explain: "サイズ = 尺寸；「M で いいですか」= 用 M 號可以嗎？" },
+    { id: "q3", obj: "L05-02", type: "mcq", prompt: "填入正確助詞：バス（ ＿ ）ホテルへ 行（い）きます。（搭公車去飯店。）", tts: "バスでホテルへいきます。", options: ["は", "へ", "で", "を"], ans: 2, explain: "標示交通工具用助詞「で」。" },
+    { id: "q4", obj: "L06-03", type: "mcq", prompt: "填入正確助詞：レジ（ ＿ ）払（はら）います。（在收銀台付款。）", tts: "レジではらいます。", options: ["で", "へ", "は", "が"], ans: 0, explain: "標示動作發生地點用助詞「で」。" },
+    { id: "q5", obj: "L03-04", type: "mcq", prompt: "選出 3,800円 和 600円 的正確讀法：", tts: "さんぜんはっぴゃくえん。ろっぴゃくえん。", options: ["さんせん はちひゃく えん ／ ろくひゃく えん", "さんぜん はっぴゃく えん ／ ろっぴゃく えん", "さんびゃく はっせん えん ／ ろくぴゃく えん", "さんぜん はぴゃく えん ／ ろっびゃく えん"], ans: 1, explain: "3,000=さんぜん、800=はっぴゃく、600=ろっぴゃく。" },
+    { id: "q6", obj: "TRV-08", type: "self", prompt: "口說自評：店員報價太快沒聽懂，先大聲說出「不好意思，請說慢一點」或「請再說一次」，再按喇叭比對。", modelJp: "すみません、ゆっくり お願いします。（或：もういちど お願いします。）", tts: "すみません、ゆっくりおねがいします。" }
   ]
 };
 
-// ============================================================
-// STATE & PERSISTENCE
-// ============================================================
 const defaultState = {
-  theme: "light",
-  rate: 1.0,
-  mode: "full",
-  activeTab: "warmup",
-  warmupDone: {},
-  kanaMastered: {},
-  kanaFilter: "all",
-  blindMode: true,
-  particleAns: {},
-  quizAns: {},
-  quizSelf: null,
-  roleplay: false
+  theme: "light", rate: 1.0, mode: "full", activeTab: "warmup",
+  warmupDone: {}, kanaMastered: {}, kanaFilter: "all", blindMode: true,
+  particleAns: {}, quizAns: {}, quizSelf: null, roleplay: false
 };
-
 let state = loadState();
-
 function loadState() {
   try {
     const raw = localStorage.getItem(LESSON_DATA.storageKey);
     if (!raw) return structuredClone(defaultState);
     return { ...structuredClone(defaultState), ...JSON.parse(raw) };
-  } catch {
-    return structuredClone(defaultState);
-  }
+  } catch { return structuredClone(defaultState); }
 }
+function saveState() { try { localStorage.setItem(LESSON_DATA.storageKey, JSON.stringify(state)); } catch {} }
 
-function saveState() {
-  try {
-    localStorage.setItem(LESSON_DATA.storageKey, JSON.stringify(state));
-  } catch {}
-}
-
-// ============================================================
-// JAPANESE TTS (WEB SPEECH API)
-// ============================================================
-let jaVoices = [];
-let selectedVoiceURI = null;
-let shadowTimer = null;
-let shadowRunning = false;
-let shadowPaused = false;
-let shadowIndex = 0;
+let jaVoices = [], selectedVoiceURI = null;
+let shadowTimer = null, shadowRunning = false, shadowPaused = false, shadowIndex = 0;
+let scPlayToken = 0;
 
 function initVoices() {
   const voiceSelect = document.getElementById("voiceSelect");
   const voiceWarn = document.getElementById("voiceWarn");
-  if (!("speechSynthesis" in window)) {
-    voiceWarn.classList.remove("hidden");
-    voiceSelect.style.display = "none";
-    return;
-  }
-  const all = window.speechSynthesis.getVoices();
-  jaVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith("ja"));
-  if (jaVoices.length === 0) {
-    voiceWarn.classList.remove("hidden");
-    voiceSelect.innerHTML = `<option value="">無 ja-JP 語音</option>`;
-    return;
-  }
+  if (!("speechSynthesis" in window)) { voiceWarn.classList.remove("hidden"); voiceSelect.style.display = "none"; return; }
+  jaVoices = window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith("ja"));
+  if (jaVoices.length === 0) { voiceWarn.classList.remove("hidden"); voiceSelect.innerHTML = `<option value="">無 ja-JP 語音</option>`; return; }
   voiceWarn.classList.add("hidden");
   const preferred = ["Nanami", "Keita", "Google 日本語", "Kyoko", "Otoya", "Haruka", "Ayumi", "Ichiro"];
   jaVoices.sort((a, b) => {
@@ -1498,21 +1028,12 @@ function initVoices() {
     const bi = preferred.findIndex(p => b.name.includes(p));
     return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
   });
-  voiceSelect.innerHTML = jaVoices.map(v => `<option value="${v.voiceURI}">${v.name.replace(/Microsoft |Google /g, "").slice(0, 22)}</option>`).join("");
-  if (!selectedVoiceURI || !jaVoices.some(v => v.voiceURI === selectedVoiceURI)) {
-    selectedVoiceURI = jaVoices[0].voiceURI;
-  }
+  voiceSelect.innerHTML = jaVoices.map(v => `<option value="${v.voiceURI}">${v.name.replace(/Microsoft |Google /g, "").slice(0, 20)}</option>`).join("");
+  if (!selectedVoiceURI || !jaVoices.some(v => v.voiceURI === selectedVoiceURI)) selectedVoiceURI = jaVoices[0].voiceURI;
   voiceSelect.value = selectedVoiceURI;
 }
-
-if ("speechSynthesis" in window) {
-  initVoices();
-  window.speechSynthesis.onvoiceschanged = initVoices;
-}
-
-document.getElementById("voiceSelect").addEventListener("change", (e) => {
-  selectedVoiceURI = e.target.value;
-});
+if ("speechSynthesis" in window) { initVoices(); window.speechSynthesis.onvoiceschanged = initVoices; }
+document.getElementById("voiceSelect").addEventListener("change", (e) => { selectedVoiceURI = e.target.value; });
 
 function speak(text, opts = {}) {
   if (!("speechSynthesis" in window)) return;
@@ -1524,83 +1045,52 @@ function speak(text, opts = {}) {
   const v = jaVoices.find(x => x.voiceURI === selectedVoiceURI);
   if (v) u.voice = v;
   if (opts.btn) opts.btn.classList.add("speaking");
-  u.onend = () => {
-    if (opts.btn) opts.btn.classList.remove("speaking");
-    if (opts.onend) opts.onend();
-  };
-  u.onerror = () => {
-    if (opts.btn) opts.btn.classList.remove("speaking");
-    if (opts.onend) opts.onend();
-  };
+  u.onend = () => { if (opts.btn) opts.btn.classList.remove("speaking"); if (opts.onend) opts.onend(); };
+  u.onerror = () => { if (opts.btn) opts.btn.classList.remove("speaking"); if (opts.onend) opts.onend(); };
   window.speechSynthesis.speak(u);
 }
 
-// Helper for Japanese price kana conversion (100 - 19,999)
 function numberToJaKana(n) {
   const ones = ["", "いち", "に", "さん", "よん", "ご", "ろく", "なな", "はち", "きゅう"];
   const hundreds = ["", "ひゃく", "にひゃく", "さんびゃく", "よんひゃく", "ごひゃく", "ろっぴゃく", "ななひゃく", "はっぴゃく", "きゅうひゃく"];
   const thousands = ["", "せん", "にせん", "さんぜん", "よんせん", "ごせん", "ろくせん", "ななせん", "はっせん", "きゅうせん"];
-  let rem = n;
-  const parts = [];
-  if (rem >= 10000) {
-    const m = Math.floor(rem / 10000);
-    parts.push(ones[m] + "まん");
-    rem %= 10000;
-  }
-  if (rem >= 1000) {
-    const t = Math.floor(rem / 1000);
-    parts.push(thousands[t]);
-    rem %= 1000;
-  }
-  if (rem >= 100) {
-    const h = Math.floor(rem / 100);
-    parts.push(hundreds[h]);
-    rem %= 100;
-  }
-  if (rem >= 10) {
-    const d = Math.floor(rem / 10);
-    parts.push((d === 1 ? "" : ones[d]) + "じゅう");
-    rem %= 10;
-  }
+  let rem = n, parts = [];
+  if (rem >= 10000) { parts.push(ones[Math.floor(rem / 10000)] + "まん"); rem %= 10000; }
+  if (rem >= 1000) { parts.push(thousands[Math.floor(rem / 1000)]); rem %= 1000; }
+  if (rem >= 100) { parts.push(hundreds[Math.floor(rem / 100)]); rem %= 100; }
+  if (rem >= 10) { const d = Math.floor(rem / 10); parts.push((d === 1 ? "" : ones[d]) + "じゅう"); rem %= 10; }
   if (rem > 0) parts.push(ones[rem]);
   return parts.join(" ");
 }
+function priceToSpeech(n) { return numberToJaKana(n).replace(/\s+/g, "") + "えん"; }
+function formatYen(n) { return n.toLocaleString("en-US") + "円"; }
 
-function priceToSpeech(n) {
-  return numberToJaKana(n).replace(/\s+/g, "") + "えん";
-}
-
-function formatYen(n) {
-  return n.toLocaleString("en-US") + "円";
-}
-
-// ============================================================
-// HEADER, THEME, SPEED, MODE & PROGRESS
-// ============================================================
 function applyTheme() {
   document.documentElement.setAttribute("data-theme", state.theme);
   document.getElementById("themeToggle").textContent = state.theme === "dark" ? "☀️" : "🌙";
 }
-
 function applySpeed() {
   document.getElementById("speed075").classList.toggle("active", state.rate === 0.75);
   document.getElementById("speed100").classList.toggle("active", state.rate === 1.0);
 }
-
-let quickInterval = null;
-let quickSeconds = 600;
-
+let quickInterval = null, quickSeconds = 600;
 function applyMode() {
   const isQuick = state.mode === "quick";
   document.getElementById("modeFull").classList.toggle("active", !isQuick);
   document.getElementById("modeQuick").classList.toggle("active", isQuick);
   document.getElementById("quickBanner").classList.toggle("hidden", !isQuick);
-  if (isQuick && state.kanaFilter === "all") {
-    state.kanaFilter = "diag";
-    renderKanaFilters();
-    renderKanaGrid();
-  }
+  if (isQuick && state.kanaFilter === "all") { state.kanaFilter = "diag"; renderKanaFilters(); renderKanaGrid(); }
   renderWarmup();
+}
+
+function computeObjectiveStatus() {
+  const status = {};
+  status["TRV-06"] = (state.quizAns.q1 !== undefined && state.quizAns.q2 !== undefined) ? ((state.quizAns.q1 === 1 && state.quizAns.q2 === 2) ? "強項" : "加強重點") : "未完成";
+  status["L05-02"] = state.quizAns.q3 !== undefined ? (state.quizAns.q3 === 2 ? "強項" : "加強重點") : "未完成";
+  status["L06-03"] = state.quizAns.q4 !== undefined ? (state.quizAns.q4 === 0 ? "強項" : "加強重點") : "未完成";
+  status["L03-04"] = state.quizAns.q5 !== undefined ? (state.quizAns.q5 === 1 ? "強項" : "加強重點") : "未完成";
+  status["TRV-08"] = state.quizSelf !== null ? (state.quizSelf ? "強項" : "加強重點") : "未完成";
+  return status;
 }
 
 function renderProgress() {
@@ -1608,26 +1098,22 @@ function renderProgress() {
   const kDone = LESSON_DATA.katakana.filter(k => state.kanaMastered[k.id]).length;
   const pDone = LESSON_DATA.particleDrills.filter(p => state.particleAns[p.id] === p.ans).length;
   const qDone = LESSON_DATA.quiz.filter(q => q.type === "mcq" ? state.quizAns[q.id] === q.ans : state.quizSelf !== null).length;
-
   document.getElementById("badge-warmup").textContent = `${wDone}/${LESSON_DATA.warmup.length}`;
   document.getElementById("badge-katakana").textContent = `${kDone}/${LESSON_DATA.katakana.length}`;
   document.getElementById("badge-particles").textContent = `${pDone}/${LESSON_DATA.particleDrills.length}`;
   document.getElementById("badge-quiz").textContent = `${qDone}/${LESSON_DATA.quiz.length}`;
-
-  const totalUnits = LESSON_DATA.warmup.length + LESSON_DATA.katakana.length + LESSON_DATA.particleDrills.length + LESSON_DATA.quiz.length;
-  const pct = Math.round(((wDone + kDone + pDone + qDone) / totalUnits) * 100);
+  const total = LESSON_DATA.warmup.length + LESSON_DATA.katakana.length + LESSON_DATA.particleDrills.length + LESSON_DATA.quiz.length;
+  const pct = Math.round(((wDone + kDone + pDone + qDone) / total) * 100);
   document.getElementById("progressText").textContent = `進度 ${pct}%`;
   document.getElementById("progressFill").style.width = `${pct}%`;
-
   const objStatus = computeObjectiveStatus();
-  document.getElementById("objTags").innerHTML = LESSON_DATA.objectives.map(obj => {
-    const cls = objStatus[obj] === "強項" ? "obj-tag done" : "obj-tag";
-    return `<span class="${cls}">${obj}${objStatus[obj] === "強項" ? " ✓" : ""}</span>`;
-  }).join("");
+  document.getElementById("objTags").innerHTML = LESSON_DATA.objectives.map(obj => `<span class="${objStatus[obj] === "強項" ? "obj-tag done" : "obj-tag"}">${obj}${objStatus[obj] === "強項" ? " ✓" : ""}</span>`).join("");
 }
 
 function switchTab(tabId) {
   stopShadowing();
+  scPlayToken++;
+  document.querySelectorAll(".sc-turn.playing").forEach(el => el.classList.remove("playing"));
   state.activeTab = tabId;
   saveState();
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
@@ -1650,33 +1136,17 @@ document.getElementById("resetBtn").addEventListener("click", () => {
     switchTab("warmup");
   }
 });
-
 document.getElementById("timerToggle").addEventListener("click", () => {
   const btn = document.getElementById("timerToggle");
-  if (quickInterval) {
-    clearInterval(quickInterval);
-    quickInterval = null;
-    btn.textContent = "繼續計時";
-    return;
-  }
+  if (quickInterval) { clearInterval(quickInterval); quickInterval = null; btn.textContent = "繼續計時"; return; }
   btn.textContent = "暫停計時";
   quickInterval = setInterval(() => {
-    if (quickSeconds <= 0) {
-      clearInterval(quickInterval);
-      quickInterval = null;
-      btn.textContent = "時間到！";
-      return;
-    }
+    if (quickSeconds <= 0) { clearInterval(quickInterval); quickInterval = null; btn.textContent = "時間到！"; return; }
     quickSeconds--;
-    const m = String(Math.floor(quickSeconds / 60)).padStart(2, "0");
-    const s = String(quickSeconds % 60).padStart(2, "0");
-    document.getElementById("quickTimer").textContent = `${m}:${s}`;
+    document.getElementById("quickTimer").textContent = `${String(Math.floor(quickSeconds/60)).padStart(2,"0")}:${String(quickSeconds%60).padStart(2,"0")}`;
   }, 1000);
 });
 
-// ============================================================
-// TAB 0: WARMUP
-// ============================================================
 function renderWarmup() {
   const grid = document.getElementById("warmupGrid");
   grid.innerHTML = LESSON_DATA.warmup.map(item => {
@@ -1690,175 +1160,121 @@ function renderWarmup() {
         <div style="font-size:0.84rem;color:var(--ink-muted);">${item.tip}</div>
         <div class="warmup-actions">
           <button class="speak-btn" data-tts="${item.tts || item.jp}">🔊 聽發音</button>
-          <label class="check-label">
-            <input type="checkbox" ${done ? "checked" : ""} onchange="toggleWarmup('${item.id}', this.checked)">
-            已完成跟讀
-          </label>
+          <label class="check-label"><input type="checkbox" ${done ? "checked" : ""} onchange="toggleWarmup('${item.id}', this.checked)"> 已完成跟讀</label>
         </div>
       </div>`;
   }).join("");
   bindSpeakButtons(grid);
 }
+function toggleWarmup(id, checked) { state.warmupDone[id] = checked; saveState(); renderWarmup(); renderProgress(); }
 
-function toggleWarmup(id, checked) {
-  state.warmupDone[id] = checked;
-  saveState();
-  renderWarmup();
-  renderProgress();
-}
-
-// ============================================================
-// TAB 1: KATAKANA FLIP CARDS + BLIND-READING DRILL
-// ============================================================
 function renderKanaFilters() {
-  document.querySelectorAll("#kanaFilters .pill-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.filter === state.kanaFilter);
-  });
+  document.querySelectorAll("#kanaFilters .pill-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.filter === state.kanaFilter));
 }
-
-document.querySelectorAll("#kanaFilters .pill-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    state.kanaFilter = btn.dataset.filter;
-    saveState();
-    renderKanaFilters();
-    renderKanaGrid();
-  });
-});
-
+document.querySelectorAll("#kanaFilters .pill-btn").forEach(btn => btn.addEventListener("click", () => { state.kanaFilter = btn.dataset.filter; saveState(); renderKanaFilters(); renderKanaGrid(); }));
 document.getElementById("blindToggle").addEventListener("click", () => {
-  state.blindMode = !state.blindMode;
-  saveState();
+  state.blindMode = !state.blindMode; saveState();
   document.getElementById("blindToggle").textContent = `👁 盲讀提示：${state.blindMode ? "開" : "關"}`;
   renderKanaGrid();
 });
 
 function renderKanaGrid() {
   const grid = document.getElementById("kanaGrid");
-  const list = LESSON_DATA.katakana.filter(k => {
-    if (state.kanaFilter === "all") return true;
-    if (state.kanaFilter === "diag") return k.diag;
-    return k.cat === state.kanaFilter;
-  });
+  const list = LESSON_DATA.katakana.filter(k => state.kanaFilter === "all" ? true : (state.kanaFilter === "diag" ? k.diag : k.cat === state.kanaFilter));
   grid.innerHTML = list.map(k => {
     const mastered = !!state.kanaMastered[k.id];
+    const frontContent = k.img
+      ? `<div class="card-photo-wrap">
+           <img src="${k.img}" alt="${k.jp}">
+           <div class="card-photo-overlay">
+             <span class="cat-chip ${k.diag ? "diag" : ""}">${k.diag ? "★診斷" : k.catLabel}</span>
+             <button class="speak-btn" data-tts="${k.jp}" title="聽發音">🔊</button>
+           </div>
+         </div>
+         <div class="card-body-pad">
+           <div class="kana-word jp">${k.jp}</div>
+           <div class="kana-hint">${state.blindMode ? "點擊翻面核對" : k.romaji}</div>
+         </div>`
+      : `<div class="card-body-pad" style="height:100%;">
+           <div class="kana-top">
+             <span class="cat-chip ${k.diag ? "diag" : ""}">${k.diag ? "★診斷" : k.catLabel}</span>
+             <button class="speak-btn" data-tts="${k.jp}" title="聽發音">🔊</button>
+           </div>
+           <div class="kana-word jp">${k.jp}</div>
+           <div class="kana-hint">${state.blindMode ? "點擊翻面核對" : k.romaji}</div>
+         </div>`;
     return `
       <div class="flip-card" data-id="${k.id}">
         <div class="flip-inner">
-          <div class="flip-face flip-front ${mastered ? "mastered" : ""}">
-            <div class="kana-top">
-              <span class="cat-chip ${k.diag ? "diag" : ""}">${k.diag ? "★診斷" : k.catLabel}</span>
-              <button class="speak-btn" data-tts="${k.jp}" title="聽發音">🔊</button>
-            </div>
-            <div class="kana-word jp">${k.jp}</div>
-            <div class="kana-hint">${state.blindMode ? "點擊翻面核對意思" : k.romaji}</div>
-          </div>
+          <div class="flip-face flip-front ${k.img ? "" : "plain-card"} ${k.diag ? "diag-card" : ""} ${mastered ? "mastered" : ""}">${frontContent}</div>
           <div class="flip-face flip-back ${mastered ? "mastered" : ""}">
-            <div class="kana-top">
-              <span class="cat-chip">${k.jp}</span>
-              <button class="speak-btn" data-tts="${k.jp}" title="聽發音">🔊</button>
-            </div>
-            <div>
-              <div class="kana-zh">${k.zh}</div>
-              <div class="kana-romaji">${k.romaji}</div>
-            </div>
+            <div class="kana-top"><span class="cat-chip">${k.jp}</span><button class="speak-btn" data-tts="${k.jp}">🔊</button></div>
+            <div><div class="kana-zh">${k.zh}</div><div class="kana-romaji">${k.romaji}</div></div>
             <button class="master-btn ${mastered ? "on" : ""}" data-master="${k.id}">${mastered ? "✓ 已熟記" : "標記熟記"}</button>
           </div>
         </div>
       </div>`;
   }).join("");
-
-  grid.querySelectorAll(".flip-card").forEach(card => {
-    card.addEventListener("click", (e) => {
-      if (e.target.closest(".speak-btn") || e.target.closest(".master-btn")) return;
-      card.classList.toggle("flipped");
-    });
-  });
-
-  grid.querySelectorAll(".master-btn").forEach(btn => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const id = btn.dataset.master;
-      state.kanaMastered[id] = !state.kanaMastered[id];
-      saveState();
-      const card = btn.closest(".flip-card");
-      card.querySelectorAll(".flip-face").forEach(f => f.classList.toggle("mastered", state.kanaMastered[id]));
-      btn.classList.toggle("on", state.kanaMastered[id]);
-      btn.textContent = state.kanaMastered[id] ? "✓ 已熟記" : "標記熟記";
-      renderProgress();
-    });
-  });
-
+  grid.querySelectorAll(".flip-card").forEach(card => card.addEventListener("click", (e) => {
+    if (e.target.closest(".speak-btn") || e.target.closest(".master-btn")) return;
+    card.classList.toggle("flipped");
+  }));
+  grid.querySelectorAll(".master-btn").forEach(btn => btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const id = btn.dataset.master;
+    state.kanaMastered[id] = !state.kanaMastered[id];
+    saveState();
+    btn.closest(".flip-card").querySelectorAll(".flip-face").forEach(f => f.classList.toggle("mastered", state.kanaMastered[id]));
+    btn.classList.toggle("on", state.kanaMastered[id]);
+    btn.textContent = state.kanaMastered[id] ? "✓ 已熟記" : "標記熟記";
+    renderProgress();
+  }));
   bindSpeakButtons(grid);
 }
 
-// 5-Question Random Katakana Drill
 let kDrill = { items: [], idx: 0, score: 0, answered: false };
-
-function startKanaDrill() {
-  const pool = [...LESSON_DATA.katakana].sort(() => Math.random() - 0.5).slice(0, 5);
-  kDrill = { items: pool, idx: 0, score: 0, answered: false };
-  renderKanaDrill();
-}
-
+function startKanaDrill() { kDrill = { items: [...LESSON_DATA.katakana].sort(() => Math.random() - 0.5).slice(0, 5), idx: 0, score: 0, answered: false }; renderKanaDrill(); }
 function renderKanaDrill() {
   const box = document.getElementById("kanaDrillBox");
   if (kDrill.idx >= kDrill.items.length) {
-    box.innerHTML = `
-      <div style="font-size:1.1rem;font-weight:800;color:var(--indigo);">快篩完成！得分：${kDrill.score} / 5</div>
-      <p style="font-size:0.86rem;color:var(--ink-muted);margin:6px 0 12px;">建議多刷幾輪，目標看到片假名 2 秒內就能反應出來！</p>
+    box.innerHTML = `<div style="font-size:1.1rem;font-weight:800;color:var(--secondary);">快篩完成！得分：${kDrill.score} / 5</div>
+      <p style="font-size:0.86rem;color:var(--ink-muted);margin:6px 0 12px;">目標看到片假名 2 秒內就能反應出來！</p>
       <button class="btn btn-primary btn-sm" onclick="startKanaDrill()">🎲 再測 5 題</button>`;
     return;
   }
   const cur = kDrill.items[kDrill.idx];
-  const distractors = LESSON_DATA.katakana.filter(x => x.id !== cur.id).sort(() => Math.random() - 0.5).slice(0, 3);
-  const options = [cur, ...distractors].sort(() => Math.random() - 0.5);
-  box.innerHTML = `
-    <div style="font-size:0.8rem;color:var(--ink-muted);font-weight:700;margin-bottom:6px;">第 ${kDrill.idx + 1} / 5 題 ｜ 目前得分 ${kDrill.score}</div>
-    <div class="drill-prompt jp">
-      <span>${cur.jp}</span>
-      <button class="speak-btn" data-tts="${cur.jp}">🔊 聽音提示</button>
-    </div>
-    <div class="choice-grid">
-      ${options.map(o => `<button class="choice-btn" data-id="${o.id}">${o.zh}</button>`).join("")}
-    </div>
+  const options = [cur, ...LESSON_DATA.katakana.filter(x => x.id !== cur.id).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+  box.innerHTML = `<div style="font-size:0.8rem;color:var(--ink-muted);font-weight:700;margin-bottom:6px;">第 ${kDrill.idx + 1} / 5 題 ｜ 目前得分 ${kDrill.score}</div>
+    <div class="drill-prompt jp"><span>${cur.jp}</span><button class="speak-btn" data-tts="${cur.jp}">🔊 聽音提示</button></div>
+    <div class="choice-grid">${options.map(o => `<button class="choice-btn" data-id="${o.id}">${o.zh}</button>`).join("")}</div>
     <div class="feedback" id="kDrillFb"></div>`;
   bindSpeakButtons(box);
-  box.querySelectorAll(".choice-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      if (kDrill.answered) return;
-      kDrill.answered = true;
-      const ok = btn.dataset.id === cur.id;
-      if (ok) kDrill.score++;
-      box.querySelectorAll(".choice-btn").forEach(b => {
-        b.disabled = true;
-        if (b.dataset.id === cur.id) b.classList.add("correct");
-      });
-      if (!ok) btn.classList.add("wrong");
-      const fb = document.getElementById("kDrillFb");
-      fb.className = `feedback show ${ok ? "ok" : "err"}`;
-      fb.innerHTML = `${ok ? "✓ 答對了！" : "✗ 正解：" + cur.zh}（${cur.romaji}） <button class="btn btn-outline btn-sm" style="margin-left:8px;" onclick="nextKanaDrill()">下一題 →</button>`;
-    });
-  });
+  box.querySelectorAll(".choice-btn").forEach(btn => btn.addEventListener("click", () => {
+    if (kDrill.answered) return;
+    kDrill.answered = true;
+    const ok = btn.dataset.id === cur.id;
+    if (ok) kDrill.score++;
+    box.querySelectorAll(".choice-btn").forEach(b => { b.disabled = true; if (b.dataset.id === cur.id) b.classList.add("correct"); });
+    if (!ok) btn.classList.add("wrong");
+    const fb = document.getElementById("kDrillFb");
+    fb.className = `feedback show ${ok ? "ok" : "err"}`;
+    fb.innerHTML = `${ok ? "✓ 答對了！" : "✗ 正解：" + cur.zh}（${cur.romaji}） <button class="btn btn-outline btn-sm" style="margin-left:8px;" onclick="nextKanaDrill()">下一題 →</button>`;
+  }));
 }
+function nextKanaDrill() { kDrill.idx++; kDrill.answered = false; renderKanaDrill(); }
 
-function nextKanaDrill() {
-  kDrill.idx++;
-  kDrill.answered = false;
-  renderKanaDrill();
-}
-
-// ============================================================
-// TAB 2: PARTICLE で
-// ============================================================
 function renderParticleRules() {
   const el = document.getElementById("particleRules");
   el.innerHTML = LESSON_DATA.particleRules.map(r => `
     <div class="rule-card">
-      <span class="rule-badge ${r.exc ? "exc" : ""}">${r.badge}</span>
-      <div style="font-size:0.86rem;font-weight:700;margin-bottom:4px;">${r.formula}</div>
-      <div class="jp" style="font-size:1rem;font-weight:800;margin-bottom:2px;">${r.ex}</div>
-      <div style="font-size:0.8rem;color:var(--ink-muted);margin-bottom:6px;">${r.zh}</div>
-      <button class="speak-btn" data-tts="${r.tts}">🔊 聽例句</button>
+      ${r.img ? `<img class="rule-img" src="${r.img}" alt="${r.ex}">` : ""}
+      <div class="rule-card-body">
+        <span class="rule-badge ${r.exc ? "exc" : ""}">${r.badge}</span>
+        <div style="font-size:0.84rem;font-weight:700;">${r.formula}</div>
+        <div class="jp" style="font-size:0.98rem;font-weight:800;">${r.ex}</div>
+        <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:6px;">${r.zh}</div>
+        <button class="speak-btn" style="align-self:flex-start;margin-top:auto;" data-tts="${r.tts}">🔊 聽例句</button>
+      </div>
     </div>`).join("");
   bindSpeakButtons(el);
 }
@@ -1871,17 +1287,10 @@ function renderParticleDrills() {
     return `
       <div class="particle-item">
         <div style="font-size:0.74rem;color:var(--ink-muted);font-weight:700;">第 ${i + 1} 題 · <span class="obj-tag">${p.obj}</span></div>
-        <div class="particle-sentence jp">
-          ${p.before}<span class="blank-slot ${picked ? (isOk ? "ok" : "err") : ""}">${picked || "＿"}</span>${p.after}
-        </div>
+        <div class="particle-sentence jp">${p.before}<span class="blank-slot ${picked ? (isOk ? "ok" : "err") : ""}">${picked || "＿"}</span>${p.after}</div>
         <div style="font-size:0.84rem;color:var(--ink-muted);">${p.zh}</div>
         <div class="chip-row">
-          ${p.options.map(opt => {
-            let cls = "particle-chip";
-            if (picked === opt) cls += isOk ? " correct" : " wrong";
-            else if (picked && opt === p.ans) cls += " correct";
-            return `<button class="${cls}" onclick="pickParticle('${p.id}','${opt}')">${opt}</button>`;
-          }).join("")}
+          ${p.options.map(opt => `<button class="particle-chip ${picked === opt ? (isOk ? "correct" : "wrong") : (picked && opt === p.ans ? "correct" : "")}" onclick="pickParticle('${p.id}','${opt}')">${opt}</button>`).join("")}
           <button class="speak-btn" data-tts="${p.fullTts}">🔊 聽完整句</button>
         </div>
         ${picked ? `<div class="feedback show ${isOk ? "ok" : "err"}">${isOk ? "✓ 正確！" : "✗ 正解是「" + p.ans + "」。"}${p.note}</div>` : ""}
@@ -1889,76 +1298,41 @@ function renderParticleDrills() {
   }).join("");
   bindSpeakButtons(el);
 }
-
 function pickParticle(id, opt) {
-  state.particleAns[id] = opt;
-  saveState();
-  renderParticleDrills();
-  renderProgress();
+  state.particleAns[id] = opt; saveState(); renderParticleDrills(); renderProgress();
   const item = LESSON_DATA.particleDrills.find(x => x.id === id);
   if (item) speak(item.fullTts);
 }
 
-// ============================================================
-// TAB 3: PRICE TABLES & RANDOM TRAINER
-// ============================================================
 function renderPriceTables() {
   const hBody = document.querySelector("#hundredsTable tbody");
-  hBody.innerHTML = LESSON_DATA.hundreds.map(h => `
-    <tr class="${h.irr ? "irregular" : ""}">
-      <td>${formatYen(h.num)}${h.irr ? '<span class="star-tag">★音變</span>' : ""}</td>
-      <td class="jp">${h.kana}</td>
-      <td><button class="speak-btn" data-tts="${h.kana}えん">🔊</button></td>
-    </tr>`).join("");
+  hBody.innerHTML = LESSON_DATA.hundreds.map(h => `<tr class="${h.irr ? "irregular" : ""}"><td>${formatYen(h.num)}${h.irr ? '<span class="star-tag">★音變</span>' : ""}</td><td class="jp">${h.kana}</td><td><button class="speak-btn" data-tts="${h.kana}えん">🔊</button></td></tr>`).join("");
   const tBody = document.querySelector("#thousandsTable tbody");
-  tBody.innerHTML = LESSON_DATA.thousands.map(t => `
-    <tr class="${t.irr ? "irregular" : ""}">
-      <td>${formatYen(t.num)}${t.irr ? '<span class="star-tag">★</span>' : ""}</td>
-      <td class="jp">${t.kana}${t.note ? ` <span style="font-size:0.72rem;color:var(--ink-muted);">(${t.note})</span>` : ""}</td>
-      <td><button class="speak-btn" data-tts="${t.kana}えん">🔊</button></td>
-    </tr>`).join("");
-  bindSpeakButtons(hBody);
-  bindSpeakButtons(tBody);
+  tBody.innerHTML = LESSON_DATA.thousands.map(t => `<tr class="${t.irr ? "irregular" : ""}"><td>${formatYen(t.num)}${t.irr ? '<span class="star-tag">★</span>' : ""}</td><td class="jp">${t.kana}${t.note ? ` <span style="font-size:0.72rem;color:var(--ink-muted);">(${t.note})</span>` : ""}</td><td><button class="speak-btn" data-tts="${t.kana}えん">🔊</button></td></tr>`).join("");
+  bindSpeakButtons(hBody); bindSpeakButtons(tBody);
 }
 
-let priceMode = "read";
-let curPrice = 3800;
-let priceRevealed = false;
-let priceListenAns = null;
-let priceListenOptions = [];
-
+let priceMode = "read", curPrice = 3800, priceRevealed = false, priceListenAns = null, priceListenOptions = [];
 function pickRandomPrice() {
-  if (Math.random() < 0.6) {
-    return LESSON_DATA.featuredPrices[Math.floor(Math.random() * LESSON_DATA.featuredPrices.length)];
-  }
-  const t = Math.floor(Math.random() * 12) * 1000;
-  const h = Math.floor(Math.random() * 10) * 100;
-  const d = (Math.random() < 0.5 ? 5 : 0) * 10;
-  return Math.max(100, t + h + d);
+  if (Math.random() < 0.6) return LESSON_DATA.featuredPrices[Math.floor(Math.random() * LESSON_DATA.featuredPrices.length)];
+  return Math.max(100, Math.floor(Math.random() * 12) * 1000 + Math.floor(Math.random() * 10) * 100 + (Math.random() < 0.5 ? 50 : 0));
 }
-
 function nextPrice() {
-  curPrice = pickRandomPrice();
-  priceRevealed = false;
-  priceListenAns = null;
+  curPrice = pickRandomPrice(); priceRevealed = false; priceListenAns = null;
   if (priceMode === "listen") {
     const set = new Set([curPrice]);
-    const alts = [curPrice + 300, Math.max(100, curPrice - 300), curPrice + 500, Math.max(100, curPrice - 500), curPrice + 1000, Math.max(100, curPrice - 1000), 3800, 650, 8300];
-    while (set.size < 4) {
-      set.add(alts[Math.floor(Math.random() * alts.length)]);
-    }
+    const alts = [curPrice + 300, Math.max(100, curPrice - 300), curPrice + 500, Math.max(100, curPrice - 500), curPrice + 1000, 3800, 650, 8300];
+    while (set.size < 4) set.add(alts[Math.floor(Math.random() * alts.length)]);
     priceListenOptions = [...set].sort(() => Math.random() - 0.5);
   }
   renderPriceTrainer();
   if (priceMode === "listen") speak(priceToSpeech(curPrice));
 }
-
 function renderPriceTrainer() {
   const box = document.getElementById("priceTrainer");
   const kana = numberToJaKana(curPrice) + " えん";
   if (priceMode === "read") {
-    box.innerHTML = `
-      <div style="font-size:0.84rem;color:var(--ink-muted);font-weight:700;">先試著大聲唸出這個金額，再點擊下方確認：</div>
+    box.innerHTML = `<div style="font-size:0.84rem;color:var(--ink-muted);font-weight:700;">先試著大聲唸出這個金額，再點擊下方確認：</div>
       <div class="price-display">${formatYen(curPrice)}</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
         <button class="btn btn-primary btn-sm" onclick="revealPrice()">${priceRevealed ? "已顯示讀音" : "顯示讀音＋發音"}</button>
@@ -1966,88 +1340,98 @@ function renderPriceTrainer() {
       </div>
       ${priceRevealed ? `<div class="feedback show ok" style="text-align:center;font-size:1.15rem;margin-top:12px;"><span class="jp">${kana}</span></div>` : ""}`;
   } else {
-    box.innerHTML = `
-      <div style="font-size:0.84rem;color:var(--ink-muted);font-weight:700;">聽音辨識：點擊喇叭聽店員報價，選出正確金額！</div>
-      <div style="text-align:center;margin:14px 0;">
-        <button class="btn btn-accent" data-tts="${priceToSpeech(curPrice)}" id="playListenPrice">🔊 播放店員報價（${state.rate}×）</button>
-      </div>
-      <div class="choice-grid">
-        ${priceListenOptions.map(val => {
-          let cls = "choice-btn";
-          if (priceListenAns !== null) {
-            if (val === curPrice) cls += " correct";
-            else if (val === priceListenAns) cls += " wrong";
-          }
-          return `<button class="${cls}" ${priceListenAns !== null ? "disabled" : ""} onclick="pickListenPrice(${val})">${formatYen(val)}</button>`;
-        }).join("")}
-      </div>
+    box.innerHTML = `<div style="font-size:0.84rem;color:var(--ink-muted);font-weight:700;">聽音辨識：點擊喇叭聽店員報價，選出正確金額！</div>
+      <div style="text-align:center;margin:14px 0;"><button class="btn btn-secondary" data-tts="${priceToSpeech(curPrice)}">🔊 播放店員報價（${state.rate}×）</button></div>
+      <div class="choice-grid">${priceListenOptions.map(val => `<button class="choice-btn ${priceListenAns !== null ? (val === curPrice ? "correct" : (val === priceListenAns ? "wrong" : "")) : ""}" ${priceListenAns !== null ? "disabled" : ""} onclick="pickListenPrice(${val})">${formatYen(val)}</button>`).join("")}</div>
       ${priceListenAns !== null ? `<div class="feedback show ${priceListenAns === curPrice ? "ok" : "err"}">${priceListenAns === curPrice ? "✓ 聽懂了！" : "✗ 正解：" + formatYen(curPrice)}（<span class="jp">${kana}</span>）</div>` : ""}`;
   }
   bindSpeakButtons(box);
 }
-
-function revealPrice() {
-  priceRevealed = true;
-  renderPriceTrainer();
-  speak(priceToSpeech(curPrice));
-}
-
-function pickListenPrice(val) {
-  priceListenAns = val;
-  renderPriceTrainer();
-}
-
-document.getElementById("priceModeRead").addEventListener("click", () => {
-  priceMode = "read";
-  document.getElementById("priceModeRead").classList.add("active");
-  document.getElementById("priceModeListen").classList.remove("active");
-  nextPrice();
-});
-document.getElementById("priceModeListen").addEventListener("click", () => {
-  priceMode = "listen";
-  document.getElementById("priceModeListen").classList.add("active");
-  document.getElementById("priceModeRead").classList.remove("active");
-  nextPrice();
-});
+function revealPrice() { priceRevealed = true; renderPriceTrainer(); speak(priceToSpeech(curPrice)); }
+function pickListenPrice(val) { priceListenAns = val; renderPriceTrainer(); }
+document.getElementById("priceModeRead").addEventListener("click", () => { priceMode = "read"; document.getElementById("priceModeRead").classList.add("active"); document.getElementById("priceModeListen").classList.remove("active"); nextPrice(); });
+document.getElementById("priceModeListen").addEventListener("click", () => { priceMode = "listen"; document.getElementById("priceModeListen").classList.add("active"); document.getElementById("priceModeRead").classList.remove("active"); nextPrice(); });
 document.getElementById("newPriceBtn").addEventListener("click", nextPrice);
 
-// ============================================================
-// TAB 4: RESCUE PHRASES & DIALOGUE + SHADOWING MODE
-// ============================================================
-function renderRescue() {
-  const el = document.getElementById("rescueGrid");
-  el.innerHTML = LESSON_DATA.rescue.map(r => `
-    <div class="rescue-card">
-      <div>
-        <div class="jp" style="font-size:0.98rem;font-weight:800;">${r.jp}</div>
-        <div style="font-size:0.8rem;color:var(--ink-muted);">${r.zh}</div>
-      </div>
-      <button class="speak-btn" data-tts="${r.tts}">🔊</button>
-    </div>`).join("");
-  bindSpeakButtons(el);
+// TAB 4: 3-TURN SCENARIOS
+const scHidden = {};
+function renderScenarios() {
+  const grid = document.getElementById("scenarioGrid");
+  grid.innerHTML = LESSON_DATA.scenarios.map((sc, si) => {
+    const isBlur = !!scHidden[sc.id];
+    return `
+      <div class="scenario-card" id="sc-${sc.id}">
+        <div class="scenario-head">
+          <div class="scenario-title"><span class="scenario-num">情境 ${si + 1}</span>${sc.title}</div>
+          <div class="scenario-actions">
+            <button class="pill-btn ${isBlur ? "active" : ""}" onclick="toggleScenarioBlur('${sc.id}')">🙈 ${isBlur ? "顯示核心句" : "遮住我的核心句"}</button>
+            <button class="btn btn-primary btn-sm" onclick="playScenario('${sc.id}')">▶ 播放整段情境</button>
+          </div>
+        </div>
+        <div class="scenario-turns">
+          ${sc.turns.map((t, ti) => `
+            <div class="sc-turn ${t.role === "you" ? "core" : ""}" id="sc-${sc.id}-t${ti}">
+              <span class="sc-role ${t.role}">${t.label}</span>
+              <div class="sc-body">
+                <div class="sc-jp jp ${t.role === "you" && isBlur ? "blurred" : ""}" onclick="this.classList.toggle('revealed')">${t.jp}</div>
+                <div class="sc-zh">${t.zh}</div>
+              </div>
+              <button class="speak-btn" data-tts="${t.tts}">🔊</button>
+            </div>`).join("")}
+        </div>
+        <div class="sc-prelearn">
+          <span class="prelearn-label">✨ 順便預習</span>
+          ${sc.prelearn.map(p => `<span class="prelearn-chip">${p}</span>`).join("")}
+        </div>
+      </div>`;
+  }).join("");
+  bindSpeakButtons(grid);
+}
+
+function toggleScenarioBlur(id) { scHidden[id] = !scHidden[id]; renderScenarios(); }
+
+function playScenario(id) {
+  stopShadowing();
+  const sc = LESSON_DATA.scenarios.find(x => x.id === id);
+  if (!sc) return;
+  const token = ++scPlayToken;
+  document.querySelectorAll(".sc-turn.playing").forEach(el => el.classList.remove("playing"));
+  let idx = 0;
+  function step() {
+    if (token !== scPlayToken) return;
+    document.querySelectorAll(".sc-turn.playing").forEach(el => el.classList.remove("playing"));
+    if (idx >= sc.turns.length) return;
+    const row = document.getElementById(`sc-${id}-t${idx}`);
+    if (row) row.classList.add("playing");
+    speak(sc.turns[idx].tts, {
+      onend: () => {
+        if (token !== scPlayToken) return;
+        idx++;
+        setTimeout(step, 700);
+      }
+    });
+  }
+  step();
 }
 
 function renderDialogue() {
   const el = document.getElementById("dialogueList");
   el.innerHTML = LESSON_DATA.dialogue.map((line, i) => {
     const blur = state.roleplay && line.role === "you";
-    return `
-      <div class="dlg-line" id="dlg-${i}">
-        <span class="dlg-speaker ${line.role}">${line.speaker}</span>
-        <div class="dlg-body">
-          <div class="dlg-jp jp ${blur ? "blurred" : ""}" onclick="this.classList.toggle('revealed')">${line.display}</div>
-          <div class="dlg-zh">${line.zh}</div>
-          ${blur ? `<div class="roleplay-tip">輪到你了！看中文說出口後，點擊日文區顯示答案</div>` : ""}
-        </div>
-        <button class="speak-btn" data-tts="${line.tts}">🔊</button>
-      </div>`;
+    return `<div class="dlg-line" id="dlg-${i}">
+      <span class="dlg-speaker ${line.role}">${line.speaker}</span>
+      <div class="dlg-body">
+        <div class="dlg-jp jp ${blur ? "blurred" : ""}" onclick="this.classList.toggle('revealed')">${line.display}</div>
+        <div class="dlg-zh">${line.zh}</div>
+        ${blur ? `<div class="roleplay-tip">輪到你了！看中文說出口後，點擊日文區顯示答案</div>` : ""}
+      </div>
+      <button class="speak-btn" data-tts="${line.tts}">🔊</button>
+    </div>`;
   }).join("");
   bindSpeakButtons(el);
 }
-
 document.getElementById("roleplayToggle").addEventListener("click", () => {
-  state.roleplay = !state.roleplay;
-  saveState();
+  state.roleplay = !state.roleplay; saveState();
   document.getElementById("roleplayToggle").classList.toggle("active", state.roleplay);
   document.getElementById("roleplayToggle").textContent = `🎭 角色扮演：${state.roleplay ? "開" : "關"}`;
   renderDialogue();
@@ -2059,28 +1443,17 @@ function setShadowButtons(running, paused) {
   document.getElementById("shadowPauseBtn").textContent = paused ? "▶ 繼續" : "⏸ 暫停";
   document.getElementById("shadowStopBtn").disabled = !running;
 }
-
-function highlightDlg(idx) {
-  document.querySelectorAll(".dlg-line").forEach((el, i) => el.classList.toggle("active-line", i === idx));
-  const target = document.getElementById(`dlg-${idx}`);
-  if (target) target.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
 function runShadowStep() {
   if (!shadowRunning || shadowPaused) return;
   if (shadowIndex >= LESSON_DATA.dialogue.length) {
-    stopShadowing();
-    document.getElementById("shadowStatus").textContent = "✓ 跟讀完成！做得很好！";
-    return;
+    stopShadowing(); document.getElementById("shadowStatus").textContent = "✓ 跟讀完成！做得很好！"; return;
   }
   const line = LESSON_DATA.dialogue[shadowIndex];
-  highlightDlg(shadowIndex);
-  const barWrap = document.getElementById("shadowBarWrap");
-  const bar = document.getElementById("shadowBar");
-  barWrap.classList.remove("show");
-  bar.style.width = "0%";
+  document.querySelectorAll(".dlg-line").forEach((el, i) => el.classList.toggle("active-line", i === shadowIndex));
+  document.getElementById(`dlg-${shadowIndex}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  const barWrap = document.getElementById("shadowBarWrap"), bar = document.getElementById("shadowBar");
+  barWrap.classList.remove("show"); bar.style.width = "0%";
   document.getElementById("shadowStatus").textContent = `▶ 第 ${shadowIndex + 1}/${LESSON_DATA.dialogue.length} 句（${line.speaker}）播放中…`;
-
   speak(line.tts, {
     onend: () => {
       if (!shadowRunning || shadowPaused) return;
@@ -2091,265 +1464,111 @@ function runShadowStep() {
       clearInterval(shadowTimer);
       shadowTimer = setInterval(() => {
         if (!shadowRunning || shadowPaused) return;
-        const elapsed = Date.now() - startTime;
-        const pct = Math.min(100, (elapsed / gapMs) * 100);
+        const pct = Math.min(100, ((Date.now() - startTime) / gapMs) * 100);
         bar.style.width = `${pct}%`;
-        if (elapsed >= gapMs) {
-          clearInterval(shadowTimer);
-          shadowIndex++;
-          runShadowStep();
-        }
+        if (pct >= 100) { clearInterval(shadowTimer); shadowIndex++; runShadowStep(); }
       }, 80);
     }
   });
 }
-
 function stopShadowing() {
-  shadowRunning = false;
-  shadowPaused = false;
-  clearInterval(shadowTimer);
+  shadowRunning = false; shadowPaused = false; clearInterval(shadowTimer);
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   document.querySelectorAll(".dlg-line.active-line").forEach(el => el.classList.remove("active-line"));
   document.getElementById("shadowBarWrap").classList.remove("show");
   document.getElementById("shadowStatus").textContent = "準備就緒（每句播完會留時間讓你開口跟讀）";
   setShadowButtons(false, false);
 }
-
 document.getElementById("shadowStartBtn").addEventListener("click", () => {
-  if (shadowPaused) {
-    shadowPaused = false;
-    setShadowButtons(true, false);
-    runShadowStep();
-    return;
-  }
-  shadowRunning = true;
-  shadowPaused = false;
-  shadowIndex = 0;
-  setShadowButtons(true, false);
-  runShadowStep();
+  scPlayToken++; document.querySelectorAll(".sc-turn.playing").forEach(el => el.classList.remove("playing"));
+  if (shadowPaused) { shadowPaused = false; setShadowButtons(true, false); runShadowStep(); return; }
+  shadowRunning = true; shadowPaused = false; shadowIndex = 0; setShadowButtons(true, false); runShadowStep();
 });
-
 document.getElementById("shadowPauseBtn").addEventListener("click", () => {
   if (!shadowRunning) return;
-  shadowPaused = !shadowPaused;
-  clearInterval(shadowTimer);
+  shadowPaused = !shadowPaused; clearInterval(shadowTimer);
   if (shadowPaused && "speechSynthesis" in window) window.speechSynthesis.cancel();
   setShadowButtons(true, shadowPaused);
   document.getElementById("shadowStatus").textContent = shadowPaused ? "⏸ 已暫停，按「繼續」從目前這句接續" : "▶ 繼續跟讀…";
   if (!shadowPaused) runShadowStep();
 });
-
 document.getElementById("shadowStopBtn").addEventListener("click", stopShadowing);
 
-// ============================================================
-// TAB 5: 6-QUESTION QUIZ & COPY FOR ANTIGRAVITY
-// ============================================================
 function renderQuiz() {
   const el = document.getElementById("quizList");
   el.innerHTML = LESSON_DATA.quiz.map((q, idx) => {
     if (q.type === "mcq") {
-      const picked = state.quizAns[q.id];
-      const isOk = picked === q.ans;
-      return `
-        <div class="quiz-q">
-          <div class="quiz-header">
-            <span class="quiz-title">Q${idx + 1}. ${q.prompt}</span>
-            <span class="obj-tag">${q.obj}</span>
-          </div>
-          ${q.tts ? `<div style="margin-bottom:8px;"><button class="speak-btn" data-tts="${q.tts}">🔊 聽題目／發音</button></div>` : ""}
-          <div class="choice-grid">
-            ${q.options.map((opt, oi) => {
-              let cls = "choice-btn";
-              if (picked !== undefined) {
-                if (oi === q.ans) cls += " correct";
-                else if (oi === picked) cls += " wrong";
-              }
-              return `<button class="${cls}" ${picked !== undefined ? "disabled" : ""} onclick="answerQuiz('${q.id}', ${oi})">${opt}</button>`;
-            }).join("")}
-          </div>
-          ${picked !== undefined ? `<div class="feedback show ${isOk ? "ok" : "err"}">${isOk ? "✓ 答對了！" : "✗ 再記一下："} ${q.explain}</div>` : ""}
-        </div>`;
-    } else {
-      return `
-        <div class="quiz-q">
-          <div class="quiz-header">
-            <span class="quiz-title">Q${idx + 1}. ${q.prompt}</span>
-            <span class="obj-tag">${q.obj}</span>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;">
-            <button class="speak-btn" data-tts="${q.tts}">🔊 聽示範解答</button>
-            <span class="jp" style="font-size:0.9rem;color:var(--ink-muted);">示範：${q.modelJp}</span>
-          </div>
-          <div class="chip-row">
-            <button class="btn ${state.quizSelf === true ? "btn-matcha" : "btn-outline"} btn-sm" onclick="rateQuizSelf(true)">✓ 我能流暢說出</button>
-            <button class="btn ${state.quizSelf === false ? "btn-accent" : "btn-outline"} btn-sm" onclick="rateQuizSelf(false)">↻ 還需要多練習</button>
-          </div>
-        </div>`;
+      const picked = state.quizAns[q.id], isOk = picked === q.ans;
+      return `<div class="quiz-q">
+        <div class="quiz-header"><span class="quiz-title">Q${idx + 1}. ${q.prompt}</span><span class="obj-tag">${q.obj}</span></div>
+        ${q.tts ? `<div style="margin-bottom:8px;"><button class="speak-btn" data-tts="${q.tts}">🔊 聽題目／發音</button></div>` : ""}
+        <div class="choice-grid">${q.options.map((opt, oi) => `<button class="choice-btn ${picked !== undefined ? (oi === q.ans ? "correct" : (oi === picked ? "wrong" : "")) : ""}" ${picked !== undefined ? "disabled" : ""} onclick="answerQuiz('${q.id}', ${oi})">${opt}</button>`).join("")}</div>
+        ${picked !== undefined ? `<div class="feedback show ${isOk ? "ok" : "err"}">${isOk ? "✓ 答對了！" : "✗ 再記一下："} ${q.explain}</div>` : ""}
+      </div>`;
     }
+    return `<div class="quiz-q">
+      <div class="quiz-header"><span class="quiz-title">Q${idx + 1}. ${q.prompt}</span><span class="obj-tag">${q.obj}</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;">
+        <button class="speak-btn" data-tts="${q.tts}">🔊 聽示範解答</button>
+        <span class="jp" style="font-size:0.9rem;color:var(--ink-muted);">示範：${q.modelJp}</span>
+      </div>
+      <div class="chip-row">
+        <button class="btn ${state.quizSelf === true ? "btn-secondary" : "btn-outline"} btn-sm" onclick="rateQuizSelf(true)">✓ 我能流暢說出</button>
+        <button class="btn ${state.quizSelf === false ? "btn-primary" : "btn-outline"} btn-sm" onclick="rateQuizSelf(false)">↻ 還需要多練習</button>
+      </div>
+    </div>`;
   }).join("");
   bindSpeakButtons(el);
   renderQuizSummary();
 }
-
-function answerQuiz(id, oi) {
-  state.quizAns[id] = oi;
-  saveState();
-  renderQuiz();
-  renderProgress();
-}
-
-function rateQuizSelf(ok) {
-  state.quizSelf = ok;
-  saveState();
-  renderQuiz();
-  renderProgress();
-}
-
-document.getElementById("retryQuizBtn").addEventListener("click", () => {
-  state.quizAns = {};
-  state.quizSelf = null;
-  saveState();
-  renderQuiz();
-  renderProgress();
-});
-
-function computeObjectiveStatus() {
-  const status = {};
-  // TRV-06 (Q1 & Q2)
-  if (state.quizAns.q1 !== undefined && state.quizAns.q2 !== undefined) {
-    status["TRV-06"] = (state.quizAns.q1 === 1 && state.quizAns.q2 === 2) ? "強項" : "加強重點";
-  } else status["TRV-06"] = "未完成";
-
-  // L05-02 (Q3)
-  if (state.quizAns.q3 !== undefined) status["L05-02"] = state.quizAns.q3 === 2 ? "強項" : "加強重點";
-  else status["L05-02"] = "未完成";
-
-  // L06-03 (Q4)
-  if (state.quizAns.q4 !== undefined) status["L06-03"] = state.quizAns.q4 === 0 ? "強項" : "加強重點";
-  else status["L06-03"] = "未完成";
-
-  // L03-04 (Q5)
-  if (state.quizAns.q5 !== undefined) status["L03-04"] = state.quizAns.q5 === 1 ? "強項" : "加強重點";
-  else status["L03-04"] = "未完成";
-
-  // TRV-08 (Q6)
-  if (state.quizSelf !== null) status["TRV-08"] = state.quizSelf ? "強項" : "加強重點";
-  else status["TRV-08"] = "未完成";
-
-  return status;
-}
-
-function buildResultText() {
-  const status = computeObjectiveStatus();
-  let correct = 0;
-  const lines = [];
-  LESSON_DATA.quiz.forEach((q, i) => {
-    if (q.type === "mcq") {
-      const ok = state.quizAns[q.id] === q.ans;
-      if (ok) correct++;
-      lines.push(`Q${i + 1} (${q.obj}): ${state.quizAns[q.id] === undefined ? "未作答" : (ok ? "✓ 正確" : "✗ 錯誤")}`);
-    } else {
-      if (state.quizSelf === true) correct++;
-      lines.push(`Q${i + 1} (${q.obj}): ${state.quizSelf === null ? "未評分" : (state.quizSelf ? "✓ 流暢說出" : "↻ 需多練")}`);
-    }
-  });
-  const kDone = LESSON_DATA.katakana.filter(k => state.kanaMastered[k.id]).length;
-  return `T01 課後測驗結果（${correct}/6 通過）
-片假名已熟記：${kDone}/24
-${lines.join("\n")}
-
-建議更新 dashboard.md：
-${LESSON_DATA.objectives.map(o => `- ${o}: ${status[o]}`).join("\n")}
-
-請幫我更新 dashboard.md 並準備下一課 T02（點餐數詞與動詞て形／拍照許可）！`;
-}
+function answerQuiz(id, oi) { state.quizAns[id] = oi; saveState(); renderQuiz(); renderProgress(); }
+function rateQuizSelf(ok) { state.quizSelf = ok; saveState(); renderQuiz(); renderProgress(); }
+document.getElementById("retryQuizBtn").addEventListener("click", () => { state.quizAns = {}; state.quizSelf = null; saveState(); renderQuiz(); renderProgress(); });
 
 function renderQuizSummary() {
   const sum = document.getElementById("quizSummary");
   const answeredCount = LESSON_DATA.quiz.filter(q => q.type === "mcq" ? state.quizAns[q.id] !== undefined : state.quizSelf !== null).length;
-  if (answeredCount === 0) {
-    sum.style.display = "none";
-    return;
-  }
+  if (answeredCount === 0) { sum.style.display = "none"; return; }
   const status = computeObjectiveStatus();
   let correct = 0;
-  LESSON_DATA.quiz.forEach(q => {
-    if (q.type === "mcq" && state.quizAns[q.id] === q.ans) correct++;
-    if (q.type === "self" && state.quizSelf === true) correct++;
+  const lines = LESSON_DATA.quiz.map((q, i) => {
+    if (q.type === "mcq") { const ok = state.quizAns[q.id] === q.ans; if (ok) correct++; return `Q${i + 1} (${q.obj}): ${state.quizAns[q.id] === undefined ? "未作答" : (ok ? "✓ 正確" : "✗ 錯誤")}`; }
+    if (state.quizSelf === true) correct++;
+    return `Q${i + 1} (${q.obj}): ${state.quizSelf === null ? "未評分" : (state.quizSelf ? "✓ 流暢說出" : "↻ 需多練")}`;
   });
-  const reportText = buildResultText();
+  const kDone = LESSON_DATA.katakana.filter(k => state.kanaMastered[k.id]).length;
+  const reportText = `T01 課後測驗結果（${correct}/6 通過）\n片假名已熟記：${kDone}/24\n${lines.join("\n")}\n\n建議更新 dashboard.md：\n${LESSON_DATA.objectives.map(o => `- ${o}: ${status[o]}`).join("\n")}\n\n請幫我更新 dashboard.md！`;
   sum.style.display = "block";
-  sum.innerHTML = `
-    <div style="font-size:1.15rem;font-weight:800;">測驗總結：${correct} / 6 通過（已作答 ${answeredCount}/6）</div>
-    <div class="obj-result-grid">
-      ${LESSON_DATA.objectives.map(o => {
-        const s = status[o];
-        const cls = s === "強項" ? "strength" : (s === "加強重點" ? "focus" : "pending");
-        return `<div class="obj-result-card"><span>${o}</span><span class="status-pill ${cls}">${s}</span></div>`;
-      }).join("")}
-    </div>
+  sum.innerHTML = `<div style="font-size:1.15rem;font-weight:800;">測驗總結：${correct} / 6 通過（已作答 ${answeredCount}/6）</div>
+    <div class="obj-result-grid">${LESSON_DATA.objectives.map(o => `<div class="obj-result-card"><span>${o}</span><span class="status-pill ${status[o] === "強項" ? "strength" : (status[o] === "加強重點" ? "focus" : "pending")}">${status[o]}</span></div>`).join("")}</div>
     <button class="btn btn-primary" onclick="copyReport()">📋 複製測驗結果貼給 Antigravity</button>
-    <span id="copyMsg" style="margin-left:8px;font-size:0.84rem;font-weight:700;color:var(--matcha);"></span>
+    <span id="copyMsg" style="margin-left:8px;font-size:0.84rem;font-weight:700;color:var(--secondary);"></span>
     <textarea class="copy-box" id="reportTextarea" readonly>${reportText}</textarea>`;
 }
-
 function copyReport() {
-  const ta = document.getElementById("reportTextarea");
-  const msg = document.getElementById("copyMsg");
+  const ta = document.getElementById("reportTextarea"), msg = document.getElementById("copyMsg");
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(ta.value).then(() => {
-      msg.textContent = "✓ 已複製！直接貼回對話即可。";
-    }).catch(() => fallbackCopy(ta, msg));
-  } else {
-    fallbackCopy(ta, msg);
-  }
+    navigator.clipboard.writeText(ta.value).then(() => { msg.textContent = "✓ 已複製！直接貼回對話即可。"; }).catch(() => fallbackCopy(ta, msg));
+  } else fallbackCopy(ta, msg);
 }
-
 function fallbackCopy(ta, msg) {
-  ta.focus();
-  ta.select();
-  try {
-    document.execCommand("copy");
-    msg.textContent = "✓ 已複製！直接貼回對話即可。";
-  } catch {
-    msg.textContent = "請手動全選下方文字複製。";
-  }
+  ta.focus(); ta.select();
+  try { document.execCommand("copy"); msg.textContent = "✓ 已複製！直接貼回對話即可。"; } catch { msg.textContent = "請手動全選下方文字複製。"; }
 }
-
 function bindSpeakButtons(root) {
-  root.querySelectorAll(".speak-btn[data-tts]").forEach(btn => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      speak(btn.dataset.tts, { btn });
-    });
-  });
+  root.querySelectorAll(".speak-btn[data-tts]").forEach(btn => btn.addEventListener("click", (e) => { e.stopPropagation(); speak(btn.dataset.tts, { btn }); }));
 }
 
-// ============================================================
-// INIT
-// ============================================================
 function renderAll() {
-  applyTheme();
-  applySpeed();
+  applyTheme(); applySpeed();
   document.getElementById("blindToggle").textContent = `👁 盲讀提示：${state.blindMode ? "開" : "關"}`;
   document.getElementById("roleplayToggle").classList.toggle("active", state.roleplay);
   document.getElementById("roleplayToggle").textContent = `🎭 角色扮演：${state.roleplay ? "開" : "關"}`;
-  renderWarmup();
-  renderKanaFilters();
-  renderKanaGrid();
-  startKanaDrill();
-  renderParticleRules();
-  renderParticleDrills();
-  renderPriceTables();
-  renderPriceTrainer();
-  renderRescue();
-  renderDialogue();
-  renderQuiz();
-  applyMode();
-  renderProgress();
+  renderWarmup(); renderKanaFilters(); renderKanaGrid(); startKanaDrill();
+  renderParticleRules(); renderParticleDrills(); renderPriceTables(); renderPriceTrainer();
+  renderScenarios(); renderDialogue(); renderQuiz(); applyMode(); renderProgress();
   switchTab(state.activeTab || "warmup");
 }
-
 renderAll();
 </script>
 </body>
